@@ -562,7 +562,7 @@ body.kgon #area{bottom:calc(178px + env(safe-area-inset-bottom,0px))}
   <div id="wm-list"></div>
   <p class="wm-foot">Spawning somewhere also makes it where you come back after a wipeout.</p></aside></div></div>
 
-<section id="pause" class="overlay" hidden><div class="card"><p class="eyebrow">Paused · Build 29</p><h2>Take a breather</h2><p class="pause-keys" id="pause-keys">C or CAM changes the camera. M opens the island map. R puts you back on the road. N turns the music on or off.</p><div class="pm"><button id="b-resume" class="btn primary">Resume</button><button id="b-pmap" class="btn">Island map</button><button id="b-pcam" class="btn">Camera</button><button id="b-pmus" class="btn">Music</button><button id="b-ptp" class="btn">Trackpad controls</button><button id="b-pkg" class="btn">Key guide</button><button id="b-preal" class="btn">Realistic characters</button><button id="b-menu2" class="btn">Quit to main menu</button></div></div></section>
+<section id="pause" class="overlay" hidden><div class="card"><p class="eyebrow">Paused · Build 30</p><h2>Take a breather</h2><p class="pause-keys" id="pause-keys">C or CAM changes the camera. M opens the island map. R puts you back on the road. N turns the music on or off.</p><div class="pm"><button id="b-resume" class="btn primary">Resume</button><button id="b-pmap" class="btn">Island map</button><button id="b-pcam" class="btn">Camera</button><button id="b-pmus" class="btn">Music</button><button id="b-ptp" class="btn">Trackpad controls</button><button id="b-pkg" class="btn">Key guide</button><button id="b-preal" class="btn">Realistic characters</button><button id="b-menu2" class="btn">Quit to main menu</button></div></div></section>
 <section id="results" class="overlay" hidden><div class="card"><p class="eyebrow">Results</p><h2 id="res-title"></h2><div id="res-body"></div><div class="row"><button id="b-again" class="btn primary">Go again</button><button id="b-menu" class="btn">Menu</button></div></div></section>
 
 <script>
@@ -887,7 +887,7 @@ for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=B.x0+i*cX,z=B.z0+j*cZ,m=maskA
  HG[j*GW+i]=h}
 {const hx=(SITE.chickenbox.x+SITE.stopshop.x)/2,hz=(SITE.chickenbox.z+SITE.stopshop.z)/2;const fx=(hx-B.x0)/cX,fz=(hz-B.z0)/cZ,i0=Math.round(fx),j0=Math.round(fz),H0=HG[j0*GW+i0];
  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=B.x0+i*cX,z=B.z0+j*cZ,d=Math.hypot(x-hx,z-hz);if(d<200){const w=1-sm(90,190,d);HG[j*GW+i]=lerp(HG[j*GW+i],H0,w)}}}
-var BLUFF=null,DEEPH=null,DEEPV=null,UWH=null,TN_CEIL=null;
+var BLUFF=null,DEEPH=null,DEEPV=null,UWH=null,TN_CEIL=null,S30=null;
 function groundH(x,z){if(UWH&&UWH.on&&x>UWH.x0&&x<UWH.x1&&z>UWH.z0&&z<UWH.z1){const v=UWH.at(x,z);if(v===v)return v}if(BLUFF&&BLUFF.on&&x>BLUFF.x0&&x<BLUFF.x1&&z>BLUFF.z0&&z<BLUFF.z1){const v=BLUFF.at(x,z);if(v===v)return v}if(SBEACH&&SBEACH.on&&x>SBEACH.x0&&x<SBEACH.x1&&z>SBEACH.z0&&z<SBEACH.z1){const v=SBEACH.at(x,z);if(v===v)return v}if(DEEPH&&DEEPH.on&&x>DEEPH.x0&&x<DEEPH.x1&&z>DEEPH.z0&&z<DEEPH.z1){const v=DEEPH.at(x,z);if(v===v)return v}return groundH0(x,z)}
 function groundH0(x,z){const fx=(x-B.x0)/cX,fz=(z-B.z0)/cZ,i=Math.floor(fx),j=Math.floor(fz);if(i<0||j<0||i>=GW-1||j>=GH-1)return -8;
  const tx=fx-i,tz=fz-j,a=HG[j*GW+i],b=HG[j*GW+i+1],c=HG[(j+1)*GW+i],d=HG[(j+1)*GW+i+1];return lerp(lerp(a,b,tx),lerp(c,d,tx),tz)}
@@ -4257,7 +4257,7 @@ gl_FragColor=vec4(c,a);
   const beam=new T.Mesh((()=>{const cg=new T.CylinderGeometry(.18,4.2,24,16,1,true);cg.translate(0,-12,0);cg.rotateX(-Math.PI/2);return cg})(),new T.MeshBasicMaterial({color:'#fff3d6',transparent:true,opacity:.07,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false}));
   beam.position.set(0,-1.0,1.3);beam.rotation.x=.28;beam.visible=false;body.add(beam);
   const lampG=new T.Sprite(glowM('#fff3d6',.9));lampG.scale.set(1.6,1.6,1);lampG.position.set(0,-1.0,1.36);lampG.visible=false;body.add(lampG);
-  return{g,body,seat:V3(0,-1.08,0),seatY:-1.08,ws:[],glass,props,beam,lampG}}
+  {const R_={g,body,seat:V3(0,-1.08,.35),seatY:-1.08,ws:[],glass,props,beam,lampG,SM};if(S30)S30.dressSub(R_);return R_}}
  /* ---- the sub itself ---- */
  class Sub{constructor(home){this.kind='sub';this.spec={name:'Moon Snail',paint:'#f2c53d',jeep:'#efe3c4',key:'sub'};this.j=makeSubModel();scene.add(this.j.g);this.c=null;this.player=false;this.home=home;
    this.p=V3();this.vx=this.vz=this.vy=0;this.h=0;this.st=0;this.si=0;this.pitch=0;this.roll=0;this.dead=0;this.capsized=0;this.boostT=0;this.ammo=0;this.reload=0;this.surface='water';this.air=false;this.light=false;this.pingCool=0;this.prop=0}
@@ -4287,7 +4287,7 @@ gl_FragColor=vec4(c,a);
    this.sync(dt)}
   sync(dt){const g=this.j.g;g.position.copy(this.p);g.rotation.order='YXZ';g.rotation.set(this.pitch,this.h,this.roll);this.j.props.forEach((p,i)=>p.rotation.z=this.prop*(i?1:-1));
    this.j.beam.visible=this.j.lampG.visible=this.light&&this===PCAR;if(this.c){if(this.c.npc)poseNPCSeated(this.c);else{poseSeated(this.c,this.si||0,CLOCK);this.c.aR.sh.rotation.set(-1.0+(this.si||0)*.25,0,-.15);this.c.aL.sh.rotation.set(-.8,0,.1)}}}
-  shoot(){if(this===SUB&&KR.cannon()){KR.fire(this);return}if(this.pingCool>0)return;this.pingCool=1.6;ping(this)}
+  shoot(){if(this===SUB&&KR.cannon()){KR.fire(this);return}if(S30&&S30.pilotFire(this))return;if(this.pingCool>0)return;this.pingCool=1.6;ping(this)}
   toggleLight(){this.light=!this.light;sfx('beep',.35);toast(this.light?'Searchlight on':'Searchlight off')}
   damage(){}}
  /* ---- sonar: a ring of sound that lights up the places and any pearls around you ---- */
@@ -4567,8 +4567,8 @@ gl_FragColor=vec4(c,a);
     for(let s=0;s<=SN;s++){const ang=s/SN*TAU,cs=Math.cos(ang),sn=Math.sin(ang),dx=_n.x*cs+_bn.x*sn,dy=_n.y*cs+_bn.y*sn,dz=_n.z*cs+_bn.z*sn,k=off+(i*(SN+1)+s)*3;
      aPos[k]=P.x+dx*r;aPos[k+1]=P.y+dy*r;aPos[k+2]=P.z+dz*r;aNor[k]=dx;aNor[k+1]=dy;aNor[k+2]=dz}}}
   // ---- the bubble cannon ----
-  const cannon=()=>K.stage>=SHARKS&&K.stage<=MERS;
-  function fire(s){if(K.cd>0)return;K.cd=.25;let d;if(VR.on&&VR.rAim&&VR.rAimOk)d=_d.copy(VR.rAim.d);else{camera.getWorldDirection(_d);d=_d}
+  const cannon=()=>{const s=K.stage||K.ns||0;return s>=SHARKS&&s<=MERS};
+  function fire(s,dd,free){if(K.cd>0&&!free)return;if(!free)K.cd=.25;let d;if(dd)d=_d.copy(dd);else if(VR.on&&VR.rAim&&VR.rAimOk)d=_d.copy(VR.rAim.d);else{camera.getWorldDirection(_d);d=_d}
    const from=_a.copy(s.p).add(_e2.set(0,-.45,0)).addScaledVector(d,1.75);
    // a gentle aim helper: a bubble heading close to something it can spook goes straight for it
    let best=null,bs=VR.on?.25:.42;for(const t of TG){if(!t.on)continue;const c=t.pos();_b.subVectors(c,from);const L=_b.length();if(L>46||L<.5)continue;const an=Math.acos(clamp(_b.dot(d)/L,-1,1));if(an<bs){bs=an;best={t,L}}}
@@ -4612,11 +4612,329 @@ gl_FragColor=vec4(c,a);
   // the mission marker: on 'Sconset Beach, beside the shore end of the Moon Snail's pontoon
   function spot(){if(!PONT)return[MOOR?MOOR.x:LX,MOOR?MOOR.z:LZ];const sx=PONT.x-Math.sin(PONT.a)*PONT.len/2,sz=PONT.z-Math.cos(PONT.a)*PONT.len/2;
    for(let r=0;r<40;r+=2)for(const s of[1,-1]){const x=sx-Math.sin(PONT.a)*(4+r)+Math.cos(PONT.a)*6*s,z=sz-Math.cos(PONT.a)*(4+r)-Math.sin(PONT.a)*6*s;if(!isWater(x,z,.2)&&!pointInCollider(x,z))return[x,z]}return[sx,sz]}
-  return{start,tick,clean,hud,spot,cannon,fire,K,LX,LZ,LY,get glass(){return K.glass},get fog(){return K.fog},AS,SH,OR,ARMS,MER,KB,TG,startSharks,startOrcas,startRise,startMer}})();
+    // ---- co-op: the host runs the kraken; a friend riding along sees its body, the sharks and orcas, the ship and the mermaids ----
+  const NS={st:0,b:V3(),r:[0,0,0],bOk:false,sh:V3(),shr:[0,0,0],shOk:false};
+  const r2k=v=>Math.round(v*100)/100;
+  function netGet(){if(K.stage<1)return null;const fish=L=>L.map(o=>o.gone?0:[r2k(o.p.x),r2k(o.p.y),r2k(o.p.z),r2k(o.d.x),r2k(o.d.y),r2k(o.d.z),r2k(o.spd)]);const tr=g=>[g.position.x,g.position.y,g.position.z,g.rotation.x,g.rotation.y,g.rotation.z].map(r2k);
+   return{s:K.stage,b:KB.g.visible?tr(KB.g):0,sh:fish(SH),or:fish(OR),sp:SHIP.g.visible?tr(SHIP.g):0,m:MER.map(m=>m.g.visible?[r2k(m.g.position.x),r2k(m.g.position.y),r2k(m.g.position.z)]:0)}}
+  function netSet(m){if(!m){if(NS.st){clean();K.ns=0}NS.st=0;NS.bOk=NS.shOk=false;return}
+   if(!NS.st){load();KG.visible=true;lure.forEach(g=>g.visible=false);pillar.visible=false;tag.visible=false}
+   if(m.s!==NS.st){if(m.s===RISE)play('kraken_roar',.8,1,'boom');if(m.s===SHARKS)toast(`SHARKS! ${fireWord()} fires bubbles`);if(m.s===MERS)play('mermaid_song',.6,1,'whoop')}
+   NS.st=m.s;K.ns=m.s;
+   if(Array.isArray(m.b)){if(!AS.got.kraken)standIn();KB.g.visible=true;NS.b.set(m.b[0],m.b[1],m.b[2]);NS.r=[m.b[3],m.b[4],m.b[5]];if(!NS.bOk){KB.g.position.copy(NS.b);KB.g.rotation.set(NS.r[0],NS.r[1],NS.r[2]);NS.bOk=true;frame()}}else{KB.g.visible=false;NS.bOk=false}
+   [[SH,m.sh],[OR,m.or]].forEach(([A,L])=>A.forEach((o,i)=>{const q=Array.isArray(L)?L[i]:0;if(!q){if(!o.gone)out(o);return}o.np=o.np||V3();o.np.set(q[0],q[1],q[2]);
+    if(o.gone){o.p.copy(o.np);o.f.off=false;o.gone=false;o.f.g.visible=true}o.d.set(q[3],q[4],q[5]);if(o.d.lengthSq()<1e-4)o.d.set(0,0,1);o.d.normalize();o.spd=q[6]}));
+   if(Array.isArray(m.sp)){SHIP.g.visible=true;NS.sh.set(m.sp[0],m.sp[1],m.sp[2]);NS.shr=[m.sp[3],m.sp[4],m.sp[5]];if(!NS.shOk){SHIP.g.position.copy(NS.sh);NS.shOk=true}}else{SHIP.g.visible=false;NS.shOk=false}
+   MER.forEach((mm,i)=>{const q=Array.isArray(m.m)?m.m[i]:0;if(!q){mm.g.visible=false;return}mm.np=mm.np||V3();mm.np.set(q[0],q[1],q[2]);if(!mm.g.visible){mm.g.position.copy(mm.np);mm.g.visible=true}})}
+  function netFrame(dt){if(!NS.st){bubbles(dt);return}const k=1-Math.exp(-6*dt);
+   if(KB.g.visible&&NS.bOk){KB.g.position.lerp(NS.b,k);KB.g.rotation.set(lerp(KB.g.rotation.x,NS.r[0],k),KB.g.rotation.y+angWrap(NS.r[1]-KB.g.rotation.y)*k,lerp(KB.g.rotation.z,NS.r[2],k));frame()}
+   [SH,OR].forEach(A=>A.forEach(o=>{if(o.gone||!o.np)return;o.p.addScaledVector(o.d,o.spd*dt);if(o.p.distanceTo(o.np)>12)o.p.copy(o.np);else o.p.lerp(o.np,k);show(o)}));
+   if(SHIP.g.visible&&NS.shOk){SHIP.g.position.lerp(NS.sh,k);SHIP.g.rotation.set(NS.shr[0],NS.shr[1],NS.shr[2])}
+   MER.forEach(mm=>{if(mm.g.visible&&mm.np){mm.g.position.lerp(mm.np,k);mm.g.lookAt(camera.position.x,mm.g.position.y,camera.position.z)}});
+   rings(dt);bubbles(dt)}
+return{start,tick,clean,hud,spot,cannon,fire,netGet,netSet,netFrame,K,LX,LZ,LY,get glass(){return K.glass},get fog(){return K.fog},AS,SH,OR,ARMS,MER,KB,TG,startSharks,startOrcas,startRise,startMer}})();
  function hud(c){const dft=Math.round(c.depth*REAL*3.28),where=PLACES.find(p=>Math.hypot(p.x-c.p.x,p.z-c.p.z)<p.r);$('surf').textContent=c.depth<.4?'On the surface':`Depth ${dft} ft${where?' · '+where.name:''}`;
   $('ammo').textContent=c===SUB&&KR.K.stage>=2?`Glass ${Math.ceil(KR.glass)}% · bubble cannon · Light ${c.light?'on':'off'}`:`${c.pingCool>0?'Sonar charging':'Sonar ready'} · Light ${c.light?'on':'off'}`}
  function enterToast(){seaLoad();toast(IS_TOUCH?'Moon Snail · GO to move · wheel turns · UP rise · DIVE down · FIRE sonar · LIGHT searchlight':GP.on?(VR.on?'Right trigger go · left trigger back · right stick up rise, down dive · right grip sonar · left grip searchlight · B out at the surface':`${GP.rt} go · ${GP.lt} back · right stick up rise, down dive · RB sonar · LB searchlight`):TPK()?'Slide up to go · sideways to turn · ↑ rise · ↓ dive · ← sonar':'Moon Snail · W go · S back · A/D turn · Space rise · Shift dive · click sonar · G searchlight · E out at the surface')}
  function surfaceToast(){toast(IS_TOUCH?'Come up to the surface first: hold UP':GP.on?(VR.on?'Come up to the surface first: right stick up':'Come up to the surface first: right stick up'):'Come up to the surface first: hold Space')}
+ /* ---------- Build 30: the crew sub (pilot, torpedoes, sonar), rival subs and the Sub Showdown, sunken treasure,
+    riding along in a friend's car, boat, helicopter or sub, and a toy drone that flies and dives ----------
+    Kid-friendly all the way: torpedoes are big foam bubbles, a rival sub that gets "bubbled" floats up and heads home. */
+ S30=(function(){
+  const r2=v=>Math.round(v*100)/100,TORP_SP=22,TORP_LIFE=3.2,LEASH=150,BATT=75,RHP=5;
+  const SV=(()=>{let s={};try{s=JSON.parse(localStorage.getItem('ack-b30')||'{}')||{}}catch(e){}s.chest=s.chest||{};s.skin=s.skin||{};return s})();
+  const save30=()=>{try{localStorage.setItem('ack-b30',JSON.stringify(SV))}catch(e){}};
+  const _v=V3(),_w=V3(),_u=V3(),_q=new T.Quaternion();
+  const fireW=()=>IS_TOUCH?'FIRE':VR.on?'Right grip':GP.on?GP.rb:'Click';
+  const droneW=()=>IS_TOUCH?'SWAP':VR.on?'Right stick click':GP.on?'Right stick click':'B';
+  const swapW=()=>IS_TOUCH?'NADE':VR.on?'Left grip':GP.on?'LB':'G';
+  const host=()=>!coopGuest();
+  /* ---- skins: the slots that cosmetic packs fill later (a sub's hull, band and shell; the drone's body) ---- */
+  const SUBSKINS={moon:{hull:'#efe3c4',band:'#f2c53d'},prep:{hull:'#f4f1ea',band:'#e8735a',shell:'#d9c7b0',shell2:'#1d2a4a'},sea:{hull:'#7c9a63',band:'#2f5a2c',shell:'#5a7a3c',shell2:'#3d5a2a',dark:'#22301c'}};
+  const DRONESKINS={gold:'#f2c53d',coral:'#ff7f6a',ice:'#9fe3ff'};
+  function skinSub(j,s){if(!j||!j.SM||!s)return;const sw={};for(const k in s){const m0=j.SM[k];if(!m0||!m0.clone)continue;const m=m0.clone();if(m.color)m.color.set(s[k]);sw[m0.uuid]=m;j.SM[k]=m}
+   j.body.traverse(o=>{if(o.isMesh&&o.material&&sw[o.material.uuid])o.material=sw[o.material.uuid]})}
+  /* ---- every Moon Snail gets two crew seats behind the pilot, two torpedo tubes and a sonar screen ---- */
+  const SEATS=[V3(-.62,-1.08,-.48),V3(.62,-1.08,-.48)];
+  const tubeG=(()=>{const g=new T.CylinderGeometry(.13,.13,.9,8);g.rotateX(Math.PI/2);return g})(),dkM=new T.MeshLambertMaterial({color:'#2b2e33'}),ylM=new T.MeshLambertMaterial({color:'#f2c53d'});
+  function dressSub(j){j.crew=SEATS.map(v=>v.clone());
+   [-1,1].forEach(s=>{const t=new T.Mesh(tubeG,dkM);t.position.set(s*.52,-1.5,.72);j.body.add(t);const r=new T.Mesh(new T.TorusGeometry(.14,.035,4,10),ylM);r.position.set(s*.52,-1.5,1.17);j.body.add(r)});
+   const scr=new T.Group();scr.position.set(.62,-.52,-.02);scr.rotation.order='YXZ';scr.rotation.set(-.45,Math.PI,0);j.body.add(scr);
+   scr.add(new T.Mesh(new T.CircleGeometry(.19,18),new T.MeshBasicMaterial({color:'#0b3a29'})));
+   const sw=new T.Mesh((()=>{const g=new T.BoxGeometry(.18,.012,.004);g.translate(.09,0,.002);return g})(),new T.MeshBasicMaterial({color:'#3dff9a'}));scr.add(sw);
+   const bl=new T.Sprite(glowM('#3dff9a',.9));bl.scale.set(.12,.12,1);bl.position.z=.01;bl.visible=false;scr.add(bl);
+   const fr=new T.Mesh(new T.TorusGeometry(.2,.02,4,18),dkM);scr.add(fr);j.sonar={sw,bl};j.ai=null}
+  const POOL=['ethan','kingston','christian','peterson','salt'];
+  // who sits where: the pilot and a friend riding along are never doubled up; the free seats go to the crew in order (torpedoes first)
+  function crewKeys(pilot,other,otherSeat){const L=POOL.filter(k=>k!==pilot&&k!==other&&DRIVERS.some(d=>d.key===k)),out=[null,null];let i=0;for(let s=0;s<2;s++)if(s!==otherSeat)out[s]=L[i++]||null;return out}
+  const crewName=k=>{const d=k&&DRIVERS.find(x=>x.key===k);return d?d.name:'Crew'};
+  function crewChar(j,k){j.ai=j.ai||{};if(j.ai[k])return j.ai[k];const sp=DRIVERS.find(d=>d.key===k)||DRIVERS[0],c=makeChar(sp);j.body.add(c.g);c.g.visible=false;return j.ai[k]=c}
+  function poseCrew(j,keys,dt){if(!j||!j.crew)return;if(j.sonar){j.sonar.sw.rotation.z-=dt*2.4;if(j.sonar.bl.visible){j.sonar.bl.material.opacity-=dt*.5;if(j.sonar.bl.material.opacity<=0)j.sonar.bl.visible=false}}
+   if(!keys[0]&&!keys[1]&&!j.ai)return;const on=new Set();keys.forEach((k,i)=>{if(!k)return;const c=crewChar(j,k);on.add(c);c.g.position.copy(j.crew[i]);c.g.visible=true;poseSeated(c,0,CLOCK+i);c.aR.sh.rotation.set(-1.1,0,-.1);c.aL.sh.rotation.set(-1.0,0,.1)});
+   if(j.ai)for(const k in j.ai)if(!on.has(j.ai[k]))j.ai[k].g.visible=false}
+  function sonarBlip(j){if(j&&j.sonar){j.sonar.bl.visible=true;j.sonar.bl.material.opacity=.95;j.sonar.bl.position.set((Math.random()-.5)*.2,(Math.random()-.5)*.2,.01)}}
+  /* ---- foam bubble torpedoes ---- */
+  const TP=[],tGeo=(()=>{const g=new T.CapsuleGeometry(.14,.55,3,8);g.rotateX(Math.PI/2);return g})(),TM={crew:new T.MeshLambertMaterial({color:'#ffd23f',emissive:'#4a3600'}),rival:new T.MeshLambertMaterial({color:'#ff8a6a',emissive:'#4a1a10'}),sea:new T.MeshLambertMaterial({color:'#7fd36a',emissive:'#183a10'})};
+  let NETN=0;const NETQ=[],EVQ=[];let EVN=0;
+  function torp(o,d,team,opt={}){let t=TP.find(q=>!q.live);if(!t){if(TP.length>=18)return null;t={m:new T.Mesh(tGeo,TM.crew),p:V3(),v:V3(),live:false};t.m.frustumCulled=false;root.add(t.m);TP.push(t)}
+   _v.copy(d);if(_v.lengthSq()<1e-6)_v.set(0,0,1);_v.normalize();t.live=true;t.team=team;t.age=0;t.vis=!!opt.vis;t.small=!!opt.small;t.p.copy(o);t.v.copy(_v).multiplyScalar(opt.sp||TORP_SP);
+   t.m.material=TM[opt.col||team]||TM.crew;t.m.scale.setScalar(t.small?.55:1);t.m.visible=true;t.m.position.copy(o);t.m.lookAt(o.x+_v.x,o.y+_v.y,o.z+_v.z);sfx('pop',t.small?.25:.4);
+   if(host()&&!opt.vis&&opt.nq!==false){NETN++;NETQ.push([NETN,r2(o.x),r2(o.y),r2(o.z),r2(_v.x),r2(_v.y),r2(_v.z),team==='rival'?(opt.col==='sea'?2:1):0,t.small?1:0]);if(NETQ.length>10)NETQ.shift()}return t}
+  function burst(p,n=5){for(let k=0;k<n;k++)puff(p.x+(Math.random()-.5),p.y+(Math.random()-.5),p.z+(Math.random()-.5),'#e9fbff',.7+Math.random()*.6,1,1.2);sfx('pop',.45)}
+  function torpTick(dt){for(const t of TP){if(!t.live)continue;t.age+=dt;_w.copy(t.p);t.p.addScaledVector(t.v,dt);if(t.p.y>-.35){t.p.y=-.35;t.v.y=Math.min(0,t.v.y)}
+    t.m.position.copy(t.p);if(Math.random()<.35)puff(t.p.x-t.v.x*.03,t.p.y,t.p.z-t.v.z*.03,'#e9fbff',.25,.8,.9);
+    let done=t.age>TORP_LIFE||t.p.y<groundH(t.p.x,t.p.z)+.25,hitP=null;
+    if(!done){const R=t.small?1.4:2.3;
+     if(t.team==='crew'){for(const rv of RV){if(rv.st!=='ok'||!rv.j.g.visible)continue;if(rv.p.distanceTo(t.p)<R){done=true;hitP=t.p;if(!t.vis&&host())rivalHit(rv,t.small?.5:1);break}}
+      if(!done&&!t.vis&&KR.cannon())for(const g of KR.TG){if(!g.on)continue;const c=g.pos();if(c.distanceTo(t.p)<(g.r||1.5)+.6){done=true;hitP=t.p;g.hit(t.p.clone());break}}}
+     else{const s=SUB;if(s&&crewOn()&&s.p.distanceTo(t.p)<2.1){done=true;hitP=t.p;if(!t.vis)hullHit(8)}
+      else if(DR.on&&DR.sea&&DR.p.distanceTo(t.p)<1.3){done=true;hitP=t.p;if(!t.vis)droneHit()}
+      else if(RIDE.on&&RIDE.kind==='sub'&&RIDE.R&&RIDE.R.p.distanceTo(t.p)<2.1){done=true;hitP=t.p}}}
+    if(done){t.live=false;t.m.visible=false;burst(hitP||t.p,hitP?7:3)}}}
+  /* ---- the crew sub: who's in it, and the hull ---- */
+  const crewOn=()=>!!SUB&&(PCAR===SUB);
+  // Ethan's shots at the kraken's sharks, orcas and suckers are the same bubbles the pilot fires (they never use up the pilot's reload)
+  const DEEPV_FIRE=d=>{if(SUB)KR.fire(SUB,d.clone(),true)};
+  const CR={keys:['ethan','kingston'],tgT:1.5,pgT:5,friendSeat:-1,hull:100,quiet:0,sayT:0,hullT:0};
+  function hullHit(n){CR.hull=Math.max(0,CR.hull-n);CR.quiet=8;if(PCAR===SUB){shake=Math.max(shake,.25);sfx('land',.5)}if(VR.on&&VR.buzz){VR.buzz('left',.5,150);VR.buzz('right',.5,150)}
+   if(CR.hull>0){if(CR.sayT<=0){CR.sayT=4;crewSay(crewName(CR.keys[0]||CR.keys[1]),`We got bubbled! Hull ${Math.ceil(CR.hull)}%`,'#d8b45a')}return}
+   CR.hull=100;const A=OPEN.active;if(A&&A.type==='subwar'){missionFail('The rival subs bubbled the Moon Snail. The tow boat brought you home.')}
+   if(SUB){SUB.respawn();toast('So many bubbles the Moon Snail popped up! The tow boat brought it home to ’Sconset Beach')}}
+  function crewFire(s,d,small){const o=_u.copy(s.p).add(_w.set(0,-.9,0)).addScaledVector(d,2.2);return torp(o,d,'crew',{small})}
+  // aim helper: lead the nearest thing in front
+  function leadDir(from,to,vel,sp,out){const L=from.distanceTo(to);out.copy(to);if(vel)out.addScaledVector(vel,L/sp);return out.sub(from).normalize()}
+  function pilotFire(s){if(s!==SUB)return false;if(CR.fireCool>0)return true;
+   // the pilot's fire button sends a torpedo when there's a rival sub around; otherwise it's the sonar ping it always was
+   let best=null,bd=1e9;const f=_w.set(Math.sin(s.h),0,Math.cos(s.h));for(const rv of RV){if(rv.st!=='ok'||!rv.j.g.visible)continue;_v.subVectors(rv.p,s.p);const L=_v.length();if(L>90)continue;const a=_v.normalize().dot(f);if(a>.55&&L<bd){bd=L;best=rv}}
+   const near=RV.some(rv=>rv.st==='ok'&&rv.p.distanceTo(s.p)<130),war=OPEN.active&&OPEN.active.type==='subwar';if(!best&&!near&&!war)return false;
+   CR.fireCool=.6;let d;if(best)d=leadDir(_u.copy(s.p),best.p,best.v,TORP_SP,_v.clone());else if(VR.on&&VR.rAim&&VR.rAimOk)d=VR.rAim.d.clone();else{d=V3();camera.getWorldDirection(d)}
+   if(coopGuest()){torp(_u.copy(s.p).addScaledVector(d,2.2),d,'crew',{vis:true});return true}crewFire(s,d);return true}
+  /* ---- sunken treasure the sonar finds ---- */
+  const CH=[];let chestInit=false;
+  function makeChests(){chestInit=true;const rr=mulberry(3030),base=PLACES.length?PLACES:[{x:MOOR.x,z:MOOR.z}];
+   const wood=new T.MeshLambertMaterial({color:'#6b4527'}),gold=new T.MeshLambertMaterial({color:'#e8b43a',emissive:'#3a2a00'});
+   for(let i=0;i<10;i++){let x=0,z=0,y=0,ok=false;for(let k=0;k<30&&!ok;k++){const b=base[(i+k)%base.length],a=rr()*TAU,rd=25+rr()*70;x=b.x+Math.cos(a)*rd;z=b.z+Math.sin(a)*rd;y=G(x,z);ok=y<-7}
+    if(!ok)continue;const g=new T.Group();g.position.set(x,y+.25,z);g.rotation.y=rr()*TAU;g.rotation.z=(rr()-.5)*.3;
+    const bx=new T.Mesh(new T.BoxGeometry(.9,.5,.6),wood);g.add(bx);const lid=new T.Mesh(new T.CylinderGeometry(.3,.3,.9,8,1,false,0,Math.PI),wood);lid.rotation.z=Math.PI/2;lid.position.y=.25;g.add(lid);
+    [-.3,.3].forEach(s=>{const bd=new T.Mesh(new T.BoxGeometry(.06,.82,.64),gold);bd.position.set(s,.15,0);g.add(bd)});const lk=new T.Mesh(new T.BoxGeometry(.12,.14,.05),gold);lk.position.set(0,.2,.32);g.add(lk);
+    const gl=new T.Sprite(glowM('#ffd27a',.8));gl.scale.set(3,3,1);gl.position.y=.6;gl.visible=false;g.add(gl);
+    const tg=tagSprite('TREASURE','#ffd27a');tg.visible=false;root.add(tg);root.add(g);CH.push({i,x,y,z,g,gl,tg,rev:0})}}
+  const chestGot=c=>{const t=SV.chest[c.i];return t&&Date.now()-t<10*60*1000};
+  function revealNear(p,r){let n=0,best=null,bd=1e9;for(const c of CH){if(chestGot(c))continue;const d=Math.hypot(c.x-p.x,c.z-p.z);if(d<r){c.rev=25;n++;if(d<bd){bd=d;best=c}}}return{n,best,bd}}
+  function chestTick(dt){if(!CH.length)return;const me=ME();if(!me)return;
+   for(const c of CH){const got=chestGot(c);if(c.rev>0)c.rev-=dt;const d=Math.hypot(c.x-me.p.x,c.z-me.p.z);c.g.visible=!got&&d<(c.rev>0?160:30);c.gl.visible=c.g.visible&&c.rev>0;
+    if(c.gl.visible)c.gl.material.opacity=.5+.35*Math.sin(CLOCK*3+c.i);c.tg.visible=c.gl.visible&&d<220&&d>8;if(c.tg.visible){c.tg.position.set(c.x,c.y+3.2,c.z);const k=Math.max(1,c.tg.position.distanceTo(camera.position)/60);c.tg.scale.set(9*k,1.1*k,1)}
+    if(got||!host())continue;
+    // the pilot scoops it up by touching it with the sub; the drone can grab it too
+    const sub=crewOn()&&Math.hypot(c.x-SUB.p.x,c.z-SUB.p.z)<3.4&&Math.abs(SUB.p.y-c.y)<3.4,dr=DR.on&&DR.sea&&DR.p.distanceTo(c.g.position)<2.2;if(sub||dr)takeChest(c,dr)}}
+  function takeChest(c,byDrone){const first=!SV.chest['f'+c.i];SV.chest[c.i]=Date.now();SV.chest['f'+c.i]=1;save30();const n=first?150:60;addCash(n,'Sunken treasure');sfx('go',.6);burst(c.g.position,8);
+   crewSay(crewName(CR.keys[1]||CR.keys[0]),byDrone?'The drone grabbed a treasure chest! Ice cream on me!':'TREASURE! We got it! Ice cream on me!','#9fe3ff',true);if(coopTogether()){EVN++;EVQ.push([EVN,'chest',n]);if(EVQ.length>8)EVQ.shift()}}
+  /* ---- the sonar seat ---- */
+  function sonarPing(s,who){if(!s)return;ping(s);sonarBlip(s.j);const ch=revealNear(s.p,130);let rv=null,rd=1e9;for(const R of RV){if(R.st!=='ok')continue;const d=R.p.distanceTo(s.p);if(d<160){R.tagT=8;if(d<rd){rd=d;rv=R}}}
+   if(!who)return;const ft=m=>Math.round(m*REAL*3.28);
+   if(rv)crewSay(who,`Ping! ${rv.spec.name}’s sub, ${ft(rd)} ft ${dirWord(s,rv.p)}!`,'#9fe3ff');else if(ch.best)crewSay(who,`Ping! Treasure chest ${ft(ch.bd)} ft ${dirWord(s,ch.best)}!`,'#9fe3ff');}
+  /* ---- rival subs: Chad and Brad's, and Captain Seaweed's crew's ---- */
+  const RV=[];const bubG=new T.SphereGeometry(2.3,16,10),bubM=new T.MeshLambertMaterial({color:'#cdf3ff',transparent:true,opacity:.35,depthWrite:false});
+  const RSPEC=[{id:'prep',name:'Chad and Brad',tag:'CHAD + BRAD',col:'#e8735a',torp:'rival',npc:()=>makeNPC({prep:true,look:'chad',shirt:PREP_LOOK.chad[1],pants:'#d9675a'})},
+   {id:'sea',name:'Captain Seaweed’s crew',tag:'SEAWEED CREW',col:'#3fae5a',torp:'sea',npc:()=>makeNPC({pirate:true,kelp:true,band:'#3f8f3a',shirt:'#2c4a33',pants:'#3a3326'})}];
+  function makeRivals(){const base=PLACES.length>2?[PLACES[1],PLACES[PLACES.length-1]]:[{x:MOOR.x+Math.sin(MOOR.h)*160,z:MOOR.z+Math.cos(MOOR.h)*160},{x:MOOR.x+Math.sin(MOOR.h+.8)*220,z:MOOR.z+Math.cos(MOOR.h+.8)*220}];
+   RSPEC.forEach((sp,i)=>{const j=makeSubModel();skinSub(j,SUBSKINS[sp.id]);root.add(j.g);const c=sp.npc();j.body.add(c.g);c.g.position.copy(j.seat);c.npc=true;poseNPCSeated(c);
+    const tag=nameSprite(sp.tag,sp.col);tag.position.y=3.2;tag.visible=false;j.g.add(tag);const bub=new T.Mesh(bubG,bubM);bub.visible=false;j.g.add(bub);
+    const b=base[i]||base[0],R={i,spec:sp,j,c,tag,bub,p:V3(b.x,-8,b.z),home:V3(b.x,-8,b.z),v:V3(),h:i*2,pitch:0,roll:0,hp:RHP,st:'ok',t:0,cool:2+i,ang:i*Math.PI,tagT:0,prop:0,to:V3(),toH:0};
+    R.p.y=Math.max(G(R.p.x,R.p.z)+4,-14);R.home.y=R.p.y;RV.push(R)});
+   // guest: remote rivals start where the host's are
+  }
+  function rivalHome(R){const b=R.home;R.p.set(b.x+(Math.random()-.5)*20,b.y,b.z+(Math.random()-.5)*20);R.p.y=Math.min(-4,Math.max(G(R.p.x,R.p.z)+4,b.y));R.v.set(0,0,0);R.hp=RHP;R.st='ok';R.bub.visible=false;R.j.g.visible=true}
+  function rivalTarget(R){if(krakenOn())return null;const s=SUB,cand=[];if(s&&(crewOn()||RIDE_HOSTED())&&s.p.y<-1.5)cand.push({p:s.p,v:V3(s.vx,s.vy,s.vz),sub:true});if(DR.on&&DR.sea)cand.push({p:DR.p,v:DR.v,drone:true});
+   let best=null,bd=1e9;const reach=OPEN.active&&OPEN.active.type==='subwar'&&R.mission?600:110;for(const c of cand){const d=c.p.distanceTo(R.p);if(d<reach&&d<bd){bd=d;best=c}}return best}
+  const krakenOn=()=>KR.K.stage>=1;
+  const RIDE_HOSTED=()=>CR.friendSeat>=0;
+  function steerTo(R,to,spd,dt){_v.subVectors(to,R.p);const L=_v.length();if(L>.5)_v.multiplyScalar(spd/L);else _v.set(0,0,0);R.v.lerp(_v,1-Math.exp(-1.6*dt));
+   const nx=R.p.x+R.v.x*dt,nz=R.p.z+R.v.z*dt,fl=G(nx,nz)+1.8;if(fl>-1.4){R.v.x*=-.5;R.v.z*=-.5}else{R.p.x=nx;R.p.z=nz}R.p.y+=R.v.y*dt;
+   const f2=G(R.p.x,R.p.z)+1.8;if(R.p.y<f2)R.p.y=f2;if(R.p.y>-1.6)R.p.y=-1.6}
+  function rivalAI(R,dt){R.prop+=dt*8;
+   if(R.st==='bub'){R.t-=dt;R.p.y=lerp(R.p.y,-.6,1-Math.exp(-.7*dt));R.v.multiplyScalar(Math.exp(-dt));R.bub.visible=true;R.bub.scale.setScalar(1+.06*Math.sin(CLOCK*6));R.h+=dt*.8;if(Math.random()<.3)puff(R.p.x,R.p.y+1,R.p.z,'#e9fbff',.5,1,1.5);
+    if(R.t<=0){R.st='gone';R.t=OPEN.active&&OPEN.active.type==='subwar'?9999:40;R.j.g.visible=false;R.bub.visible=false}return}
+   if(R.st==='gone'){R.t-=dt;if(R.t<=0)rivalHome(R);return}
+   const me=ME();if(!me)return;const far=R.p.distanceTo(me.p)>400;R.j.g.visible=!far;if(far&&!R.mission)return;
+   const T_=rivalTarget(R);R.cool-=dt;
+   if(T_){const d=T_.p.distanceTo(R.p);R.ang+=dt*(.35+R.i*.1)*(R.i?-1:1);const rad=d>60?d*.6:20+R.i*4;_w.set(T_.p.x+Math.cos(R.ang)*rad,T_.p.y+1.2+Math.sin(CLOCK*.7+R.i)*1.5,T_.p.z+Math.sin(R.ang)*rad);steerTo(R,_w,d>60?8:6,dt);
+    const want=Math.atan2(T_.p.x-R.p.x,T_.p.z-R.p.z);R.h+=angWrap(want-R.h)*(1-Math.exp(-2.5*dt));
+    if(R.cool<=0&&d<55){R.cool=3.6+Math.random()*1.6;const sp=TORP_SP*.85,d0=leadDir(_u.copy(R.p).add(_v.set(0,-.9,0)),T_.p,T_.v,sp,V3());d0.x+=(Math.random()-.5)*.12;d0.y+=(Math.random()-.5)*.08;d0.z+=(Math.random()-.5)*.12;
+     torp(_u.copy(R.p).add(_v.set(0,-.9,0)).addScaledVector(d0,2.2),d0,'rival',{sp,col:R.spec.torp});if(R.sayT===undefined||CLOCK-R.sayT>12){R.sayT=CLOCK;feed(`<b>${R.spec.name}:</b> ${R.i?'Arr, bubble the snail!':'Torpedo, bro! Heads up!'}`,R.spec.col,true)}}}
+   else{R.ang+=dt*.12;_w.set(R.home.x+Math.cos(R.ang)*40,R.home.y+Math.sin(CLOCK*.3+R.i)*2,R.home.z+Math.sin(R.ang)*40);steerTo(R,_w,4,dt);if(R.v.lengthSq()>.2){const want=Math.atan2(R.v.x,R.v.z);R.h+=angWrap(want-R.h)*(1-Math.exp(-1.5*dt))}}}
+  function rivalSync(R,dt){const g=R.j.g;g.position.copy(R.p);g.rotation.order='YXZ';R.pitch=lerp(R.pitch,clamp(-R.v.y*.06,-.2,.2),1-Math.exp(-3*dt));g.rotation.set(R.pitch,R.h,R.roll);R.j.props.forEach((p,i)=>p.rotation.z=R.prop*(i?1:-1));
+   if(R.tagT>0)R.tagT-=dt;R.tag.visible=(R.tagT>0||R.st==='bub'||(OPEN.active&&OPEN.active.type==='subwar'))&&g.visible;if(R.c)poseNPCSeated(R.c)}
+  function rivalHit(R,n){if(R.st!=='ok')return;R.hp-=n;R.tagT=6;sfx('cp',.4);if(R.hp>0){if(Math.random()<.4)crewSay(crewName(CR.keys[0]||CR.keys[1]),`Direct hit on ${R.spec.name}!`,'#d8b45a');return}
+   R.st='bub';R.t=6;R.v.set(0,1,0);burst(R.p,10);sfx('whoop',.5);toast(`${R.spec.name}’s sub got bubbled! It’s floating up and heading home.`);
+   const A=OPEN.active;if(A&&A.type==='subwar'&&R.mission){A.k=(A.k||0)+1;missionHud();if(A.k>=2)A.win=1.5}else{const n2=40;addCash(n2,'Bubbled a rival sub');if(coopTogether()){EVN++;EVQ.push([EVN,'bub',n2]);if(EVQ.length>8)EVQ.shift()}}
+   crewSay(crewName(CR.keys[1]||CR.keys[0]),R.i?'Bye bye, Seaweed crew!':'See ya, Chad and Brad!','#9fe3ff',true)}
+  /* ---- the Sub Showdown mission ---- */
+  function spot(){const s=KR.spot();if(!PONT)return[s[0]+8,s[1]];const a=PONT.a;return[s[0]+Math.cos(a)*7,s[1]-Math.sin(a)*7]}
+  function subwarStart(A,M){if(!SUB){toast('The Moon Snail isn’t in the water today.');return false}if(!RV.length)makeRivals();A.k=0;A.stage=0;A.t=0;A.away=0;A.bcn=PCAR===SUB?null:beacon(SUB.home.x,SUB.home.z,'#7ff3ff','MOON SNAIL SUB');CR.hull=100;
+   RV.forEach(R=>{R.mission=true;R.st='gone';R.t=1e9;R.j.g.visible=false});showMissionCard('Sub Showdown',`Get in the Moon Snail and dive. ${crewName(CR.keys[0])} is on torpedoes and ${crewName(CR.keys[1])} is on sonar. Bubble both rival subs!`);return true}
+  function subwarTick(A,dt){A.t+=dt;if(A.bcn){A.bcn.cyl.rotation.y+=dt;A.bcn.g.visible=PCAR!==SUB}
+   if(A.stage===0){if(PCAR===SUB&&SUB.p.y<-3){A.stage=1;const f=Math.atan2(SUB.p.x-MOOR.x,SUB.p.z-MOOR.z);RV.forEach((R,i)=>{const a=f+(i?.7:-.7);R.p.set(SUB.p.x+Math.sin(a)*110,0,SUB.p.z+Math.cos(a)*110);R.p.y=Math.min(-4,G(R.p.x,R.p.z)+5);R.hp=RHP;R.st='ok';R.v.set(0,0,0);R.j.g.visible=true;R.bub.visible=false;R.tagT=10});
+     crewSay(crewName(CR.keys[1]||CR.keys[0]),'Two subs on sonar! Chad and Brad on the left, the Seaweed crew on the right!','#9fe3ff',true);sonarBlip(SUB.j);missionHud()}else if(Math.floor(A.t)!==Math.floor(A.t-dt))missionHud();return}
+   if(PCAR!==SUB&&!(coopTogether()&&CR.friendSeat>=0)){A.away+=dt;if(A.away>25){missionFail('You left the Moon Snail, and the rival subs got away.');return}}else A.away=0;
+   if(A.win!==undefined){A.win-=dt;if(A.win<=0){toast('Both rival subs are bubbled! The ocean is ours!');missionDone();return}}
+   if(Math.floor(A.t*2)!==Math.floor((A.t-dt)*2))missionHud()}
+  function subwarHud(A){if(A.stage===0)return PCAR!==SUB?'Walk out the pontoon at ’Sconset Beach and get in the Moon Snail':'Dive! The rival subs are out past the pontoon';
+   const near=RV.filter(R=>R.st==='ok').map(R=>`${R.spec.name} ${Math.round(R.p.distanceTo(SUB.p))} m ${dirWord(SUB,R.p)}`).join(' · ');return`Bubble the rival subs: ${A.k||0} of 2 · Hull ${Math.ceil(CR.hull)}%${near?' · '+near:''}`}
+  function subwarClean(A){if(A.bcn)drop(A.bcn.g);RV.forEach(R=>{R.mission=false;if(R.st==='gone')R.t=20})}
+  /* ---- the drone: flies, and dives when it hits the water ---- */
+  const DR={on:false,p:V3(),v:V3(),yaw:0,sea:false,batt:BATT,hp:3,fireT:0,ret:false,down:0,j:null,cam:V3(),camOk:false,edge:0,pup:null};
+  function droneModel(col){const g=new T.Group(),body=new T.MeshLambertMaterial({color:col||'#f2c53d'}),wt=new T.MeshLambertMaterial({color:'#f4f1ea'});
+   const b=new T.Mesh(new T.BoxGeometry(.42,.14,.5),body);g.add(b);const dome=new T.Mesh(new T.SphereGeometry(.16,10,6,0,TAU,0,Math.PI/2),new T.MeshLambertMaterial({color:'#bfe8ff',transparent:true,opacity:.75}));dome.position.set(0,.07,.06);g.add(dome);
+   const rot=[];[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>{const a=new T.Mesh(new T.BoxGeometry(.05,.04,.46),dkM);a.position.set(sx*.17,0,sz*.17);a.rotation.y=sx*sz>0?-Math.PI/4:Math.PI/4;g.add(a);
+    const pr=new T.Mesh(new T.BoxGeometry(.34,.012,.05),wt);pr.position.set(sx*.33,.09,sz*.33);g.add(pr);rot.push(pr);const gd=new T.Mesh(new T.TorusGeometry(.19,.016,4,14),body);gd.rotation.x=Math.PI/2;gd.position.set(sx*.33,.07,sz*.33);g.add(gd)});
+   const gun=new T.Mesh(new T.CylinderGeometry(.03,.03,.22,6),dkM);gun.rotation.x=Math.PI/2;gun.position.set(0,-.1,.25);g.add(gun);
+   const led=new T.Sprite(glowM('#7ff3ff',.9));led.scale.set(.35,.35,1);led.position.set(0,0,.28);g.add(led);g.scale.setScalar(1.5);g.visible=false;scene.add(g);return{g,rot,led,body}}
+  function droneSkin(k){const c=DRONESKINS[k]||k;if(DR.j&&c)DR.j.body.color.set(c)}
+  function anchor(){if(PCAR)return{p:PCAR.p,h:PCAR.h,kind:PCAR.kind};if(RIDE.on&&RIDE.R)return{p:RIDE.R.p,h:RIDE.R.h,kind:RIDE.kind};return null}
+  const flying=()=>DR.on;
+  function droneToggle(){const a=anchor();if(!a)return;if(DR.on){DR.ret=true;toast('Drone coming home');return}
+   if(DR.down>0){toast(`The drone is charging · ${Math.ceil(DR.down)} s`);return}if(!DR.j){DR.j=droneModel(DRONESKINS[SV.skin.drone]||DRONESKINS.gold)}
+   const f=_v.set(Math.sin(a.h),0,Math.cos(a.h));DR.on=true;DR.ret=false;DR.batt=BATT;DR.hp=3;DR.fireT=.3;DR.edge=0;DR.yaw=a.h;DR.v.set(0,0,0);
+   if(a.p.y<-1.2){DR.sea=true;DR.p.copy(a.p).addScaledVector(f,2.6).add(_w.set(0,1.2,0))}else{DR.sea=false;DR.p.copy(a.p).add(_w.set(0,a.kind==='heli'?-1.5:2.6,0)).addScaledVector(f,a.kind==='heli'?2:-.5)}
+   DR.j.g.visible=true;DR.j.g.position.copy(DR.p);DR.camOk=false;sfx('beep',.5);
+   toast(`Drone up! W/S and A/D fly it, Space climbs, Shift drops${DR.sea?'':' (drop into the water to dive)'} · ${fireW()} fires · ${droneW()} brings it home`.replace('W/S and A/D fly it, Space climbs, Shift drops',VR.on||GP.on?'Left stick flies it, right stick up and down climbs and drops':IS_TOUCH?'Steer and gas fly it':'W/S and A/D fly it, Space climbs, Shift drops'));
+   if(PCAR&&!RIDE.on&&!coopTogether())crewSay(crewName(CR.keys[0]||CR.keys[1]),PCAR.kind==='sub'?'I got the controls, go get ’em!':'I got the wheel, go get ’em!','#d8b45a',true)}
+  function dock(msg){DR.on=false;DR.ret=false;if(DR.j)DR.j.g.visible=false;DR.down=DR.batt<=0?8:1.2;if(msg)toast(msg)}
+  function droneHit(){DR.hp--;burst(DR.p,4);if(DR.hp>0){toast(`Drone hit! ${DR.hp} left`);return}DR.on=false;DR.ret=false;if(DR.j)DR.j.g.visible=false;DR.down=10;toast('Your drone got bubbled! It’s recharging (10 s)')}
+  function droneTargets(){const L=[];for(const E of OPEN.pirates)if(E.dead<=0&&E.p)L.push({p:_mk(E.p,1.1),v:null,o:E});for(const P of OPEN.preps)if(P.car)L.push({p:_mk(P.car.p,.9),v:V3(P.car.vx||0,0,P.car.vz||0),o:P.car});for(const b of OPEN.pboats)if(b.capsized<=0)L.push({p:_mk(b.p,1),v:V3(b.vx||0,0,b.vz||0),o:b});
+   if(coopGuest()&&COOP.pup)COOP.pup.forEach(U=>{if(U.st===0&&U.to)L.push({p:_mk(U.to,1.1),v:null,o:U})});if(coopGuest()&&COOP.cars)COOP.cars.forEach(C=>{if(C.to)L.push({p:_mk(C.to,.9),v:null,o:C})});return L}
+  const _mk=(p,y)=>V3(p.x,p.y+y,p.z);
+  function droneDrive(dt,inp0){if(inp0)inp0.fire=0;if(!DR.on)return;const a=anchor();if(!a){dock();return}const I=heliInput();DR.batt-=dt;
+   if(DR.batt<=0&&!DR.ret){DR.ret=true;toast('Drone battery low · it’s flying home')}else if(DR.batt<10&&DR.batt+dt>=10)toast('Drone battery 10 s');
+   let tv=_v,vy=0;const f=_w.set(Math.sin(DR.yaw),0,Math.cos(DR.yaw));
+   if(DR.ret){_u.copy(a.p).add(_mk(ZERO3,a.p.y<-1.2?1.4:2.4));_u.sub(DR.p);const L=_u.length();if(L<2.2){dock(DR.batt<=0?'Drone docked · charging':'Drone docked');return}tv.copy(_u).multiplyScalar(Math.min(DR.sea?9:16,L*2)/L);DR.yaw+=angWrap(Math.atan2(_u.x,_u.z)-DR.yaw)*(1-Math.exp(-4*dt))}
+   else{DR.yaw+=(+I.steer||0)*2.3*dt;const fw=(+I.gas||0)-(+I.brake||0),sp=DR.sea?9:16;tv.set(f.x*fw*sp,0,f.z*fw*sp);vy=((I.hand?1:0)-(I.down?1:0))*(DR.sea?4:7);tv.y=vy}
+   DR.v.lerp(tv,1-Math.exp(-3*dt));const n=_u.copy(DR.p).addScaledVector(DR.v,dt);
+   // air: stay over the ground and out of buildings; water: below the surface, above the sea floor
+   const gh=groundH(n.x,n.z);if(DR.sea){if(n.y>-.25){if(I.hand&&!DR.ret){DR.sea=false;FX.splash(n.x,.1,n.z,10,3);sfx('splat',.5);n.y=.4;DR.v.y=4}else n.y=-.25}if(n.y<gh+.6)n.y=gh+.6}
+   else{if(n.y<0&&gh<-.3){DR.sea=true;FX.splash(n.x,.1,n.z,12,3);sfx('splat',.5);toast('Drone diving! It fires mini torpedoes under water')}
+    const fl=Math.max(gh,-.2)+.45;if(!DR.sea&&n.y<fl)n.y=fl;if(n.y>gh+70)n.y=gh+70;if(n.y<gh+8){const hit=collide(n,.6,n.y);if(hit){const vn=DR.v.x*hit.x+DR.v.z*hit.z;if(vn<0){DR.v.x-=hit.x*vn*1.5;DR.v.z-=hit.z*vn*1.5}n.x=DR.p.x;n.z=DR.p.z}}}
+   DR.p.copy(n);const hd=Math.hypot(DR.p.x-a.p.x,DR.p.z-a.p.z);if(hd>LEASH){const k=LEASH/hd;DR.p.x=a.p.x+(DR.p.x-a.p.x)*k;DR.p.z=a.p.z+(DR.p.z-a.p.z)*k;if(CLOCK-DR.edge>4){DR.edge=CLOCK;toast('The drone is at the edge of its range')}}
+   const g=DR.j.g;g.position.copy(DR.p);g.rotation.order='YXZ';const fw=(+I.gas||0)-(+I.brake||0);g.rotation.set(lerp(g.rotation.x,fw*.28,1-Math.exp(-5*dt)),DR.yaw,lerp(g.rotation.z,-(+I.steer||0)*.25,1-Math.exp(-5*dt)));
+   DR.j.rot.forEach((r,i)=>r.rotation.y+=dt*(DR.sea?8:40)*(i%2?1:-1));DR.j.led.material.opacity=DR.batt<10?(Math.sin(CLOCK*10)>0?.9:.2):.9;
+   if(!DR.sea&&Math.random()<.1)puff(DR.p.x,DR.p.y-.3,DR.p.z,'#ffffff',.25,.4,-.5);if(DR.sea&&Math.random()<.3)puff(DR.p.x,DR.p.y,DR.p.z,'#e9fbff',.2,.8,1);
+   DR.fireT-=dt;if(I.fire&&DR.fireT<=0&&!DR.ret)droneShoot(f)}
+  function droneShoot(f){const o=_u.copy(DR.p).addScaledVector(f,.55).add(_v.set(0,-.18,0));let aim=null;
+   if(!DR.sea){let best=null,bs=.65;for(const t of droneTargets()){_v.subVectors(t.p,o);const L=_v.length();if(L>75||L<1)continue;_v.y=0;const an=Math.acos(clamp(_v.normalize().dot(f),-1,1));if(an<bs){bs=an;best=t}}
+    if(best)aim=leadDir(o,best.p,best.v,100,V3());else{aim=V3(f.x,-.18,f.z).normalize()}
+    DR.fireT=.16;const dir=aim,oo=o.clone();fireBall(PCAR||PL,oo,dir,40,(PL&&PL.spec&&PL.spec.paint)||'#ffd23f',false,false,{fast:true});if(typeof netShot==='function')netShot(oo,dir,40);mflash(oo,'#fff1c4',.4);return}
+   // under water: mini torpedoes at rival subs, sharks, and the kraken's suckers
+   let best=null,bd=1e9;for(const R of RV){if(R.st!=='ok')continue;const L=R.p.distanceTo(o);if(L<60&&L<bd){bd=L;best={p:R.p,v:R.v}}}
+   if(KR.cannon())for(const g of KR.TG){if(!g.on)continue;const c=g.pos(),L=c.distanceTo(o);if(L<45&&L<bd){bd=L;best={p:c,v:g.vel?g.vel():null}}}
+   aim=best?leadDir(o,best.p,best.v,TORP_SP,V3()):f.clone();DR.fireT=.7;
+   if(coopGuest()){torp(o,aim,'crew',{small:true,vis:true});coopSend({t:'ct',o:[r2(o.x),r2(o.y),r2(o.z)],d:[r2(aim.x),r2(aim.y),r2(aim.z)],s:1});return}torp(o.clone(),aim,'crew',{small:true})}
+  const ZERO3=V3();
+  function droneCam(dt){const f=_w.set(Math.sin(DR.yaw),0,Math.cos(DR.yaw));const want=_u.copy(DR.p).addScaledVector(f,-3.4).add(_v.set(0,1.25,0));const gh=groundH(want.x,want.z)+.5;if(want.y<gh)want.y=gh;if(DR.sea&&want.y>-.6)want.y=-.6;if(!DR.sea&&DR.p.y>.3&&want.y<.3)want.y=.3;
+   if(!DR.camOk){DR.cam.copy(want);DR.camOk=true}else DR.cam.lerp(want,1-Math.exp(-(VR.on?4:7)*dt));camera.position.copy(DR.cam);camera.up.set(0,1,0);camera.lookAt(_v.copy(DR.p).addScaledVector(f,6).add(_w.set(0,.3,0)));sunFollow(DR.p)}
+  // a friend's drone, from what they send
+  function friendDrone(fp,dt){const d=fp&&fp.dr;if(!d){if(DR.pup)DR.pup.g.visible=false;return}if(!DR.pup)DR.pup=droneModel('#9fe3ff');const g=DR.pup.g;const to=_v.set(d[0],d[1],d[2]);if(!g.visible||g.position.distanceTo(to)>20)g.position.copy(to);else g.position.lerp(to,1-Math.exp(-12*dt));
+   g.visible=true;g.rotation.set(0,d[3]||0,0);DR.pup.rot.forEach((r,i)=>r.rotation.y+=dt*(d[4]?8:40)*(i%2?1:-1))}
+  /* ---- riding along: hop in a friend's car, boat, helicopter or sub ---- */
+  const RIDE={on:false,R:null,kind:null,seat:0,yaw:0,pitch:0,yt:0,cam:V3(),camOk:false,fireT:0,near:null,subHid:false};
+  function friendR(){return coopTogether()?NET.remotes.get('friend'):null}
+  const VKINDS={car:1,boat:1,heli:1,sub:1};
+  function seatLocal(j,kind,seat,out){if(kind==='sub'&&j.crew)return out.copy(j.crew[seat|0]);const s=j.seat||ZERO3;
+   if(kind==='car')return out.set(-s.x,j.seatY!==undefined?j.seatY:s.y,s.z);if(kind==='heli')return out.set(-s.x,s.y,s.z);if(kind==='boat')return out.set(.75,s.y-.4,s.z-1.3);return out.copy(s)}
+  function rideStart(R){RIDE.on=true;RIDE.R=R;RIDE.kind=R.kind;RIDE.seat=0;RIDE.yaw=0;RIDE.pitch=0;RIDE.camOk=false;RIDE.fireT=.3;PL.swim=false;if(PL.vy!==undefined)PL.vy=0;
+   if(R.kind==='sub'&&SUB){SUB.j.g.visible=false;RIDE.subHid=true}
+   const nm=R.spec.name;sfx('beep',.6);toast(R.kind==='sub'?`You hopped in the Moon Snail with ${nm}! You’re on torpedoes · ${fireW()} fires · ${swapW()} swaps to sonar · ${droneW()} launches the drone`:`You hopped in with ${nm}! ${fireW()} shoots foam darts · ${droneW()} launches the drone · ${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} hops out`)}
+  function rideStop(msg){if(!RIDE.on)return;const R=RIDE.R;RIDE.on=false;if(DR.on)dock();if(R&&R.j){const s=Math.sin(R.h),c=Math.cos(R.h),side=R.kind==='heli'?4:3;PL.p.set(R.p.x+c*side,R.p.y,R.p.z-s*side);const top=surfaceY(PL.p.x,PL.p.z,PL.p.y+1);if(R.kind!=='sub'&&PL.p.y<top)PL.p.y=top}
+   if(RIDE.subHid&&SUB){SUB.j.g.visible=true;SUB.respawn()}RIDE.subHid=false;RIDE.R=null;if(PL&&PL.c){PL.c.g.quaternion.identity();PL.c.g.rotation.set(0,PL.yaw||0,0)}if(msg)toast(msg)}
+  const riding=()=>RIDE.on;
+  function aimDir30(out){if(VR.on&&VR.rAim&&VR.rAimOk)return out.copy(VR.rAim.d);camera.getWorldDirection(out);return out}
+  function rideTick(dt){const R=RIDE.R;if(!R||friendR()!==R||R.kind!==RIDE.kind||!VKINDS[R.kind]){rideStop(`${coopFriendName()} hopped out`);return}
+   RIDE.fireT-=dt;
+   if(nadeInput){nadeInput=false;if(RIDE.kind==='sub'){RIDE.seat^=1;sfx('beep',.4);feed(RIDE.seat?'<b>Sonar seat</b> · fire pings the sonar':'<b>Torpedo seat</b> · fire sends a foam torpedo','#9fe3ff',true)}}
+   if(DR.on){droneDrive(dt,null);return}const inp=driveInput();
+   if(!inp.fire||RIDE.fireT>0)return;const d=aimDir30(V3());
+   if(RIDE.kind==='sub'){const s=SUB;if(!s)return;
+    if(RIDE.seat===1){RIDE.fireT=2;sonarPing(s,null);coopSend({t:'cs'});return}
+    if(KR.cannon()){RIDE.fireT=.3;KR.fire(s,d,true);coopSend({t:'ct',k:1,d:[r2(d.x),r2(d.y),r2(d.z)]});return}
+    RIDE.fireT=.8;const o=_u.copy(s.p).add(_v.set(0,-.9,0)).addScaledVector(d,2.2);torp(o,d,'crew',{vis:true});coopSend({t:'ct',o:[r2(o.x),r2(o.y),r2(o.z)],d:[r2(d.x),r2(d.y),r2(d.z)]});return}
+   // car, boat or helicopter: foam darts from the passenger seat, clear of the vehicle
+   RIDE.fireT=.18;const o=_u.copy(PL.p).add(_v.set(0,.95,0)).addScaledVector(d,RIDE.kind==='heli'?4:3.6),oo=o.clone();fireBall(PL,oo,d,60,(PL.spec&&PL.spec.paint)||'#ffd23f',false,false,{fast:true});if(typeof netShot==='function')netShot(oo,d,60);mflash(oo,'#fff1c4',.4)}
+  function placeRider(dt){const R=RIDE.R;if(!R||!R.j)return;R.g.updateMatrixWorld(true);const wp=seatLocal(R.j,RIDE.kind,RIDE.seat,_w);R.j.body.localToWorld(wp);PL.p.copy(wp);const c=PL.c;if(!c)return;
+   c.g.position.copy(wp);R.j.body.getWorldQuaternion(_q);c.g.quaternion.copy(_q);c.g.visible=!(DR.on===false&&false);poseSeated(c,0,CLOCK);PL.yaw=R.h+RIDE.yaw;
+   if(RIDE.kind==='sub'&&SUB){SUB.p.copy(R.p);SUB.h=R.h;SUB.pitch=0;SUB.roll=0;SUB.vx=R.vx||0;SUB.vz=R.vz||0;SUB.vy=0;SUB.sync(0);SUB.j.g.visible=false}}
+  function rideCam(dt){const R=RIDE.R;if(look.dx||look.dy){RIDE.yaw-=look.dx*.0035;RIDE.pitch=clamp(RIDE.pitch-look.dy*.0025,-.4,.7);RIDE.yt=1.8;look.dx=look.dy=0}else if((RIDE.yt-=dt)<=0){RIDE.yaw*=Math.exp(-2*dt);RIDE.pitch*=Math.exp(-2*dt)}
+   const k=RIDE.kind,dist=k==='heli'?14:k==='boat'?10:k==='sub'?7.5:8,hg=k==='heli'?5:k==='boat'?3.8:k==='sub'?2.2:3.1,oh=R.h+RIDE.yaw,f=_w.set(Math.sin(oh),0,Math.cos(oh));
+   const want=_u.copy(R.p).addScaledVector(f,-dist).add(_v.set(0,hg+RIDE.pitch*6,0));const fl=groundH(want.x,want.z)+1.2;if(want.y<fl)want.y=fl;if(k==='sub'&&R.p.y<-1.2&&want.y>-.7)want.y=-.7;
+   if(!RIDE.camOk){RIDE.cam.copy(want);RIDE.camOk=true}else RIDE.cam.lerp(want,1-Math.exp(-(VR.on?3.5:6)*dt));camera.position.copy(RIDE.cam);camera.up.set(0,1,0);camera.lookAt(_v.copy(R.p).addScaledVector(f,5).add(_w.set(0,k==='sub'?.2:1.2,0)));sunFollow(R.p);
+   if(PL&&PL.c)PL.c.g.visible=true}
+  /* ---- the HUD line ---- */
+  let hudEl=null,hudS='';
+  function hud(){if(!hudEl){hudEl=document.createElement('div');hudEl.id='crew30';hudEl.style.cssText='position:fixed;left:50%;top:58px;transform:translateX(-50%);z-index:30;pointer-events:none;font:600 13px/1.35 system-ui,sans-serif;color:#fff;background:rgba(8,20,30,.55);padding:5px 12px;border-radius:12px;white-space:nowrap;display:none';document.body.appendChild(hudEl)}
+   let s='';if(MODE==='open'){const parts=[];
+    if(crewOn()){const fs=CR.friendSeat;parts.push(`Crew: ${fs===0?coopFriendName():crewName(CR.keys[0])} on torpedoes · ${fs===1?coopFriendName():crewName(CR.keys[1])} on sonar`);parts.push(`Hull ${Math.ceil(CR.hull)}%`)}
+    else if(RIDE.on){parts.push(RIDE.kind==='sub'?`You’re on ${RIDE.seat?'sonar':'torpedoes'} with ${coopFriendName()} · ${swapW()} swaps`:`Riding with ${coopFriendName()} · ${fireW()} shoots`);if(RIDE.kind==='sub'&&NETH!==null)parts.push(`Hull ${NETH}%`)}
+    if(DR.on)parts.push(`Drone ${DR.sea?'diving':'flying'} · battery ${Math.max(0,Math.ceil(DR.batt))} s${DR.ret?' · coming home':''}`);else if((PCAR||RIDE.on)&&DR.down>0)parts.push(`Drone charging ${Math.ceil(DR.down)} s`);
+    s=parts.join(' · ')}
+   if(s!==hudS){hudS=s;hudEl.textContent=s;hudEl.style.display=s?'block':'none'}}
+  /* ---- co-op: what the host shares, and what a guest sends back ---- */
+  let NETH=null,lastQ=0,lastEv=0;
+  function net(){if(!RV.length&&!CH.length&&KR.K.stage<1)return null;const z={};
+   if(RV.length)z.r=RV.map(R=>[r2(R.p.x),r2(R.p.y),r2(R.p.z),r2(R.h),R.st==='ok'?0:R.st==='bub'?1:2,R.tagT>0?1:0]);
+   if(NETQ.length)z.q=NETQ.slice(-6);if(EVQ.length)z.ev=EVQ.slice(-4);
+   let rv=0,gt=0;CH.forEach((c,i)=>{if(c.rev>0)rv|=1<<i;if(chestGot(c))gt|=1<<i});z.cr=rv;z.cg=gt;if(CR.friendSeat>=0||crewOn())z.h=Math.ceil(CR.hull);
+   const k=KR.netGet();if(k)z.k=k;return z}
+  function netApply(z){if(!z){return}if(!RV.length&&SUB)makeRivals();if(!chestInit&&SUB)makeChests();
+   if(Array.isArray(z.r))RV.forEach((R,i)=>{const q=z.r[i];if(!q)return;R.to.set(q[0],q[1],q[2]);R.toH=q[3];const st=q[4]===0?'ok':q[4]===1?'bub':'gone';if(st==='bub'&&R.st!=='bub'){burst(R.p,10);sfx('whoop',.5)}if(st==='ok'&&R.st!=='ok')R.p.copy(R.to);R.st=st;R.tagT=q[5]?2:R.tagT;R.net=performance.now()});
+   if(Array.isArray(z.q))for(const e of z.q){if(e[0]<=lastQ&&lastQ-e[0]<1000)continue;lastQ=e[0];torp(V3(e[1],e[2],e[3]),V3(e[4],e[5],e[6]),e[7]?'rival':'crew',{vis:true,small:!!e[8],col:e[7]===2?'sea':e[7]===1?'rival':'crew'})}
+   if(Array.isArray(z.ev))for(const e of z.ev){if(e[0]<=lastEv&&lastEv-e[0]<1000)continue;lastEv=e[0];if(e[1]==='chest'){addCash(e[2],'Crew treasure');crewSay(crewName(CR.keys[1]||CR.keys[0]),'Treasure for the whole crew!','#9fe3ff',true)}if(e[1]==='bub')addCash(e[2],'Crew bubbled a rival sub')}
+   CH.forEach((c,i)=>{if(z.cr&(1<<i))c.rev=Math.max(c.rev,2);if(z.cg&(1<<i)){if(!chestGot(c)){SV.chest[c.i]=Date.now()}}else if(chestGot(c)&&!SV.chest['f'+c.i])delete SV.chest[c.i]});
+   NETH=z.h!==undefined?z.h:null;KR.netSet(z.k||null)}
+  function coopMsg(m){if(!coopHost()||!SUB)return;const fp=COOP.fp;
+   if(m.t==='cs'){if(CR.friendSeat===1||(fp&&fp.k==='ride'))sonarPing(SUB,null);return}
+   if(m.t==='ct'&&Array.isArray(m.d)){const d=V3(+m.d[0]||0,+m.d[1]||0,+m.d[2]||1);if(d.lengthSq()<1e-6)return;d.normalize();
+    if(m.k===1){if(KR.cannon()&&PCAR===SUB)KR.fire(SUB,d,true);return}
+    const o=Array.isArray(m.o)?V3(+m.o[0]||0,+m.o[1]||0,+m.o[2]||0):SUB.p.clone();if(fp&&fp.x!=null&&Math.hypot(o.x-fp.x,o.z-fp.z)>LEASH+20)return;torp(o,d,'crew',{small:!!m.s,nq:false})}}
+  function pres(P){if(RIDE.on){P.k='ride';P.rv=RIDE.kind;P.rs=RIDE.seat}if(DR.on)P.dr=[r2(DR.p.x),r2(DR.p.y),r2(DR.p.z),r2(DR.yaw),DR.sea?1:0]}
+  /* ---- every frame: before the island moves (inputs) and after everyone has (placing, crew, net) ---- */
+  let DKEY=false;addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.code==='KeyB'&&!e.repeat)DKEY=true});
+  function early(dt){if(DR.down>0)DR.down-=dt;CR.fireCool=(CR.fireCool||0)-dt;CR.sayT-=dt;
+   const inVeh=!!PCAR||RIDE.on;if(inVeh&&(wpnInput==='next'||DKEY)){wpnInput=null;droneToggle()}DKEY=false;
+   if(DR.on&&!anchor())dock();
+   RIDE.near=null;if(RIDE.on){if(enterInput){enterInput=false;rideStop('You hopped out')}return}
+   if(PCAR||!PL||PL.dead>0)return;const R=friendR();if(!R||!R.j||!VKINDS[R.kind])return;const d=Math.hypot(PL.p.x-R.p.x,PL.p.z-R.p.z),dy=Math.abs(PL.p.y-R.p.y);
+   if(dy<(R.kind==='sub'?7:4)&&d<(R.kind==='heli'?6.5:R.kind==='sub'?4.8:R.kind==='boat'?6:5.2)){RIDE.near=R;if(enterInput){enterInput=false;rideStart(R)}}}
+  function late(dt){if(MODE!=='open'){if(RIDE.on)rideStop();if(DR.on)dock();hud();return}
+   if(SUB&&!RV.length)makeRivals();if(SUB&&!chestInit&&PLACES)makeChests();
+   const H=host(),R=friendR(),fp=R&&R.pres;
+   // who's sitting where in my sub
+   CR.friendSeat=-1;if(fp&&fp.k==='ride'&&PCAR&&PCAR.kind===fp.rv){if(PCAR.kind==='sub')CR.friendSeat=fp.rs|0;
+    // put my friend in my passenger seat (their game sends where they sit; here we sit them in it)
+    PCAR.j.g.updateMatrixWorld(true);const wp=seatLocal(PCAR.j,PCAR.kind,fp.rs|0,_w);PCAR.j.body.localToWorld(wp);R.g.position.copy(wp);PCAR.j.body.getWorldQuaternion(_q);R.g.quaternion.copy(_q);if(R.c)poseSeated(R.c,0,CLOCK);R.p.copy(wp)}
+   if(RIDE.on)placeRider(dt);
+   // the crew: AI fill the seats nobody else is in
+   if(SUB){const mine=crewOn(),fs=CR.friendSeat,me=DRIVERS[SEL]&&DRIVERS[SEL].key;CR.keys=crewKeys(me,coopTogether()&&COOP.fp?COOP.fp.d:null,fs);poseCrew(SUB.j,mine?CR.keys:[null,null],dt);
+    if(mine&&H){CR.tgT-=dt;CR.pgT-=dt;
+     if(fs!==0&&CR.tgT<=0){const kr=KR.cannon();CR.tgT=kr?1.1:1.7;let best=null,bd=1e9;
+      if(kr){for(const g of KR.TG){if(!g.on)continue;const c=g.pos(),L=c.distanceTo(SUB.p);if(L<42&&L<bd){bd=L;best={p:c.clone(),v:g.vel?g.vel():null}}}}
+      else for(const rv of RV){if(rv.st!=='ok'||!rv.j.g.visible)continue;const L=rv.p.distanceTo(SUB.p);if(L<70&&L<bd){bd=L;best={p:rv.p,v:rv.v}}}
+      if(best){const o=_u.copy(SUB.p).add(_v.set(0,-.9,0)),d=leadDir(o,best.p,best.v,kr?26:TORP_SP,V3());if(kr)DEEPV_FIRE(d);else crewFire(SUB,d);if(Math.random()<.3)crewSay(crewName(CR.keys[0]||CR.keys[1]),kr?'Bubble torpedo, take that!':'Torpedo away!','#d8b45a')}}
+     if(fs!==1&&CR.pgT<=0&&SUB.p.y<-2){CR.pgT=9;const anyRv=RV.some(rv=>rv.st==='ok'&&rv.p.distanceTo(SUB.p)<160),anyCh=CH.some(c=>!chestGot(c)&&c.rev<=0&&Math.hypot(c.x-SUB.p.x,c.z-SUB.p.z)<130);if(anyRv||anyCh)sonarPing(SUB,crewName(CR.keys[1]))}}
+    // the hull mends slowly while nobody's shooting at you
+    CR.quiet-=dt;if(CR.quiet<=0&&CR.hull<100)CR.hull=Math.min(100,CR.hull+dt*3)}
+   // a friend's sub: their crew rides along too (and leaves my seat free when I'm in it)
+   if(R&&R.kind==='sub'&&R.j&&R.j.crew){const mySeat=RIDE.on&&RIDE.R===R?RIDE.seat:-1,ks=crewKeys(COOP.fp&&COOP.fp.d,DRIVERS[SEL]&&DRIVERS[SEL].key,mySeat);if(RIDE.on)CR.keys=ks;poseCrew(R.j,ks,dt)}
+   friendDrone(fp,dt);
+   // rivals: the host (or a solo player) runs them, a guest shows what the host sends
+   if(H)RV.forEach(Rv=>{rivalAI(Rv,dt);rivalSync(Rv,dt)});else RV.forEach(Rv=>{if(Rv.net&&performance.now()-Rv.net>6000){Rv.j.g.visible=false;return}if(Rv.st==='gone'){Rv.j.g.visible=false;return}Rv.j.g.visible=true;Rv.bub.visible=Rv.st==='bub';
+    const k=1-Math.exp(-8*dt);if(Rv.p.distanceTo(Rv.to)>30)Rv.p.copy(Rv.to);else Rv.p.lerp(Rv.to,k);Rv.h+=angWrap(Rv.toH-Rv.h)*k;Rv.prop+=dt*8;rivalSync(Rv,dt)});
+   torpTick(dt);chestTick(dt);
+   if(!H)KR.netFrame(dt,RIDE.on&&RIDE.kind==='sub');
+   if(RIDE.near&&!RIDE.on&&!PCAR)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · Hop in with ${RIDE.near.spec.name}`};
+   hud()}
+  function cam(dt){if(DR.on){droneCam(dt);return true}if(RIDE.on&&RIDE.R){rideCam(dt);return true}return false}
+  function holdInp(c){return c.kind==='sub'||c.kind==='heli'?{gas:0,brake:0,steer:0,hand:0,down:0}:STOP(c)}
+  return{dressSub,skinSub,crewKeys,pilotFire,early,late,cam,flying,droneDrive,holdInp,riding,rideTick,pres,net,netApply,coopMsg,spot,subwarStart,subwarTick,subwarHud,subwarClean,
+   droneSkin,SUBSKINS,DRONESKINS,RV,CH,DR,RIDE,CR,TP,torp,rivalHit,sonarPing,droneToggle,rideStart,rideStop,takeChest,makeRivals,makeChests,get hull(){return CR.hull}}})();
  return{pre,post,openStart,openTick,hud,enterToast,surfaceToast,pearlStart,pearlClean,pearlHud,pearlTick,krakenStart:KR.start,krakenTick:KR.tick,krakenClean:KR.clean,krakenHud:KR.hud,krakenSpot:KR.spot,KR,onPontoon,makeSubModel,Sub,iceFree:()=>!!SAVE.ice,
   get under(){return UW},get sub(){return SUB},SEAM,seaLoad,JEL,PLACES,PEARLS,TRAPS,LANTERNS,LAMP,BELL,LIFE,MOOR,PONT,CH,root,SAVE,ST,DU}})();
 
@@ -6122,7 +6440,7 @@ function carSep(a,b){const dx=b.p.x-a.p.x,dz=b.p.z-a.p.z;if(Math.abs(dx)>6||Math
   if(o<=0)return null;if(o<best){best=o;const sg=d<0?-1:1;bn=[u[0]*sg,u[1]*sg]}}return{nx:bn[0],nz:bn[1],pen:best}}
 function carPush(list){for(let i=0;i<list.length;i++)for(let k=i+1;k<list.length;k++){const a=list[i],b=list[k],c=carSep(a,b);if(!c)continue;const nx=c.nx,nz=c.nz,push=c.pen/2+.01;a.p.x-=nx*push;a.p.z-=nz*push;b.p.x+=nx*push;b.p.z+=nz*push;
   const rv=(b.vx-a.vx)*nx+(b.vz-a.vz)*nz;if(rv<0){a.vx+=nx*rv*.8;a.vz+=nz*rv*.8;b.vx-=nx*rv*.8;b.vz-=nz*rv*.8;if((a===PCAR||b===PCAR)&&rv<-4)shake=Math.max(shake,.3)}}}
-function updateFree(dt){const inp=driveInput();if(resetInput){PCAR.respawn();resetInput=false;TP.vyaw=null}PCAR.update(dt,inp);if(inp.fire)PCAR.shoot(typeof remoteCars==='function'?aimTarget(PCAR,remoteCars()):null);
+function updateFree(dt){const inp=driveInput();if(resetInput){PCAR.respawn();resetInput=false;TP.vyaw=null}if(S30&&S30.flying()){S30.droneDrive(dt,inp);PCAR.update(dt,S30.holdInp(PCAR))}else PCAR.update(dt,inp);if(inp.fire)PCAR.shoot(typeof remoteCars==='function'?aimTarget(PCAR,remoteCars()):null);
  MAP.sites.forEach(s=>{const d=Math.hypot(PCAR.p.x-s.x,PCAR.p.z-s.z);if(d<34&&!s._seen){s._seen=true;showFact(s);sfx('cp')}if(d>90)s._seen=false})}
 
 /* ---------- on foot: shared ---------- */
@@ -6207,7 +6525,7 @@ function endCTF(team){MODE='battleover';document.exitPointerLock&&document.exitP
 /* ---------- cameras ---------- */
 const camPos=V3(),camLook=V3();let cinA=0,fovKick=0;const ORB={yaw:0,pitch:0,t:0};
 const footCam={d:4.2,sh:.6};
-function updateCamera(dt){const k=1-Math.exp(-6*dt);if(MODE==='open'&&POL.arrest&&arrestCam(dt))return;if(MODE==='open'&&AA.man&&aaCam(dt))return;
+function updateCamera(dt){if(MODE==='open'&&S30&&S30.cam(dt))return;const k=1-Math.exp(-6*dt);if(MODE==='open'&&POL.arrest&&arrestCam(dt))return;if(MODE==='open'&&AA.man&&aaCam(dt))return;
  if(MODE==='menu'||MODE==='raceover'&&!PCAR||MODE==='battleover'&&!PL&&!PCAR){menuCam(dt);return}
  if(FOOT()||MODE==='battleover'&&!PCAR){const f=PL,e=f.eye(),d=aimDir(f);if(f.fp&&f.dead<=0){camera.position.copy(e);camera.lookAt(e.clone().add(d));f.c.g.visible=false;VM.visible=!ESSEX.unarmed();
    {const zw=WPNS[f.wpn||'marker'].zoom,z=ZOOM&&zw&&!VR.on?zw:1,fv=(camera.aspect<1?72:60)/z;if(Math.abs(camera.fov-fv)>.05){camera.fov=fv;camera.updateProjectionMatrix()}if(z>1)VM.visible=false}}
@@ -6535,7 +6853,7 @@ function crewAction(){if(!PL||PCAR||PL.dead>0)return null;
 function prankHit(v){const A=OPEN.active;if(!A||A.type!=='prank'||A.car!==v||A.stage!==1)return;A.hits++;missionHud();if(A.hits<A.count)return;
  A.stage=2;if(A.bcn){drop(A.bcn.g);A.bcn=null}const s=Math.sin(v.h),co=Math.cos(v.h);let n=0;['chad','brad','tucker'].forEach((look,i)=>{if(spawnPirate(v.p.x+co*(5+i*2),v.p.z-s*(5+i*2),{prep:look,nades:i<2,mission:A.id}))n++});
  A.got=0;A.count=n;showMissionCard('Uh oh','Chad and Brad saw the paint job. Splat them!');ALLY.cool=0;ALLY.wake=1;missionHud()}
-function missionCleanup(A){if(!A)return;if(A.ring){drop(A.ring);A.ring=null}if(A.bcn){drop(A.bcn.g);A.bcn=null}if(A.cps){A.cps.forEach(b=>drop(b.g));A.cps=null}if(A.type==='heist'){FERRY.heist=false;bossHud(null)}if(A.type==='chase'&&S23)S23.chaseClean(A);if(A.type==='whale'&&S24)S24.whaleClean(A);if(A.type==='derby'&&S27)S27.derbyClean(A);if(A.type==='bunker'&&S29)S29.bunkerClean(A);if(A.type==='pearls'&&DEEPV)DEEPV.pearlClean(A);if(A.type==='kraken'&&DEEPV)DEEPV.krakenClean(A);
+function missionCleanup(A){if(!A)return;if(A.ring){drop(A.ring);A.ring=null}if(A.bcn){drop(A.bcn.g);A.bcn=null}if(A.cps){A.cps.forEach(b=>drop(b.g));A.cps=null}if(A.type==='heist'){FERRY.heist=false;bossHud(null)}if(A.type==='chase'&&S23)S23.chaseClean(A);if(A.type==='whale'&&S24)S24.whaleClean(A);if(A.type==='derby'&&S27)S27.derbyClean(A);if(A.type==='bunker'&&S29)S29.bunkerClean(A);if(A.type==='pearls'&&DEEPV)DEEPV.pearlClean(A);if(A.type==='kraken'&&DEEPV)DEEPV.krakenClean(A);if(A.type==='subwar'&&S30)S30.subwarClean(A);
  OPEN.pirates.forEach(e=>{if(e.mission===A.id)e.mission=null})}
 /* the Ferry Heist: Captain Seaweed's wild crew take the Eagle; catch her by boat, climb the stern ladder and clear the decks */
 const HEIST_SPOTS=[[-4,-30,1],[4,-27,1],[0,-33,1],[-3,25,1],[3,22,1],[0,28,1],[-5,-19,2],[5,-18,2],[0,14,2]];
@@ -6657,12 +6975,13 @@ const MISSIONS=[
  {id:'mail',name:'’Sconset Mail Run',type:'deliver',repeat:true,at:'po',local:true,desc:'Hal at the post office has a package for a cottage in the village. Faster pays more.'},
  {id:'whales',name:'Whale Watch',type:'whale',at:'whales',desc:'Tess the lifeguard spotted humpbacks off ’Sconset. See a spout, a breach and a tail slap. Watch from her stand, the top of Sankaty Light or the rental skiff, and keep 100 yards back.'},
  {id:'beach',name:'Beach Landing',type:'turf',at:'beach',count:8,sea:true,nades:true,desc:'Captain Seaweed’s crew rowed ashore at ’Sconset Beach to bury their loot in the sand. Splat 8 of them.'},
+ ...(DEEPV?[{id:'subwar',name:'Sub Showdown',type:'subwar',desc:'Chad and Brad bought a submarine, and Captain Seaweed’s crew patched one together out of an old buoy. Take the Moon Snail out with Ethan on torpedoes and Kingston on sonar, and bubble both of them.'}]:[]),
  ...(DEEPV?[{id:'kraken',name:'The Kraken',type:'kraken',desc:'Something huge is waking up in the canyon past the Drowned Lighthouse, and the great whites are gathering. Take the Moon Snail sub down, spook the sharks with its bubble cannon, and don’t let anything crack the glass.'}]:[]),
  {id:'derby',name:'Home Run Derby',type:'derby',at:'derby',desc:'Coach Dee rolled the old pitching machine out at Tom Nevers Field. Hit 3 home runs over the fence in 10 pitches. Swing when the ball gets to the plate.'},
  {id:'tnfield',name:'Field Day',type:'turf',at:'tnfield',count:8,sea:true,nades:true,desc:'Captain Seaweed’s crew dug in at the Tom Nevers ballfields and the old Navy base. Splat 8 of them.'},
  {id:'bunker',name:'Under Tom Nevers',type:'bunker',at:'bunker',desc:'Ray still has the key to the old Kennedy bunker in the mound at Tom Nevers. Get inside, find the way down, cross the glowing cavern and play the whale’s song on the bone organ.'},
  {id:'deliver',name:'Box Delivery',type:'deliver',repeat:true,desc:'Run a hot order from The Box to a house across the island. Faster pays more, but speed where a cop can see you and you get pulled over.'}];
-function missionPos(M){if(M.at&&S29){const s=S29.spot(M.at);if(s)return s}if(M.at&&S27){const s=S27.spot(M.at);if(s)return s}if(M.type==='kraken'&&DEEPV)return DEEPV.krakenSpot();if(M.at&&S24){const s=S24.spot(M.at);if(s)return s}if(M.at&&M.at!=='box'&&S23){const s=S23.spot(M.at);if(s)return s}if(M.type==='boats')return[HARBOR.shore[0]-4,HARBOR.shore[1]+2];if(M.type==='heist')return[HARBOR.shore[0]-5,HARBOR.shore[1]-9];
+function missionPos(M){if(M.at&&S29){const s=S29.spot(M.at);if(s)return s}if(M.at&&S27){const s=S27.spot(M.at);if(s)return s}if(M.type==='kraken'&&DEEPV)return DEEPV.krakenSpot();if(M.type==='subwar'&&S30)return S30.spot();if(M.at&&S24){const s=S24.spot(M.at);if(s)return s}if(M.at&&M.at!=='box'&&S23){const s=S23.spot(M.at);if(s)return s}if(M.type==='boats')return[HARBOR.shore[0]-4,HARBOR.shore[1]+2];if(M.type==='heist')return[HARBOR.shore[0]-5,HARBOR.shore[1]-9];
  let q=M.type==='hold'?[HARBOR.shore[0]-30,HARBOR.shore[1]+4]:M.at==='box'?[HUB.cb.front[0],HUB.cb.front[1]]:null;if(q){for(let r=0;r<200;r+=4){for(let a=0;a<TAU;a+=.5){const x=q[0]+Math.cos(a)*r,z=q[1]+Math.sin(a)*r;if(!isWater(x,z,.2)&&!pointInCollider(x,z)&&(M.type!=='hold'||r>0||1))return[x,z]}}return q}if(M.type==='drive'){const s=HUB.spawn,h=s.h+Math.PI;return[s.x+Math.sin(h)*30,s.z+Math.cos(h)*30]}let p=M.type==='deliver'?[HUB.cb.deck[0],HUB.cb.deck[1]]:LL(M.ll[0],M.ll[1]);
  for(let r=0;r<200;r+=6){let ok=null;for(let a=0;a<TAU;a+=.5){const x=p[0]+Math.cos(a)*r,z=p[1]+Math.sin(a)*r;if(!isWater(x,z,.2)&&!pointInCollider(x,z)){ok=[x,z];break}}if(ok)return ok}return p}
 function buildMarkers(){OPEN.markers.forEach(m=>drop(m.g));OPEN.markers=MISSIONS.map(M=>{const p=missionPos(M),g=new T.Group();g.position.set(p[0],surfaceY(p[0],p[1]),p[1]);scene.add(g);
@@ -6679,6 +6998,7 @@ function missionStart(M){if(coopGuest()){toast('Your friend starts the missions 
  if(M.type==='bunker'&&S29)S29.bunkerStart(A_,M);
  if(M.type==='pearls'&&DEEPV)DEEPV.pearlStart(A_);
  if(M.type==='kraken'&&DEEPV&&!DEEPV.krakenStart(A_)){OPEN.active=null;return}
+ if(M.type==='subwar'&&S30&&!S30.subwarStart(A_,M)){OPEN.active=null;return}
  if(M.type==='hold'){A_.sea=M.sea;A_.zx=mk2.x;A_.zz=mk2.z;A_.secs=M.secs;A_.held=0;A_.out=0;A_.spawnT=1.5;const rg=new T.Mesh(new T.RingGeometry(17.3,18,72),new T.MeshBasicMaterial({color:'#ffcf5a',transparent:true,opacity:.6,side:T.DoubleSide,depthWrite:false}));rg.rotation.x=-Math.PI/2;rg.position.set(A_.zx,surfaceY(A_.zx,A_.zz)+.2,A_.zz);scene.add(rg);A_.ring=rg;ALLY.cool=0;ALLY.wake=1}
  if(M.type==='heist')heistStart(A_,M);
  if(M.type==='kidrace'){const c=[ICE?ICE.x:mk2.x,ICE?ICE.z:mk2.z],P=[];for(let k=0;k<400&&P.length<5;k++){const s=SPOTS[(rnd()*SPOTS.length)|0],d=Math.hypot(s.x-c[0],s.z-c[1]);if(d<60||d>240||isWater(s.x,s.z,-.2)||P.some(q=>Math.hypot(q.x-s.x,q.z-s.z)<55))continue;P.push({x:s.x,z:s.z,a:Math.atan2(s.x-c[0],s.z-c[1])})}
@@ -6702,7 +7022,7 @@ function missionHud(){const el=$('obj');if(!el)return;const A=OPEN.active,list=M
  const goal=OWNER?`<small>${money(CASH)} · you own The Box</small>`:`<small>${money(CASH)} / ${money(PRICE)} · buy The Box</small>`,bar=OWNER?'':`<i class="bar"><u style="width:${Math.min(100,CASH/PRICE*100).toFixed(1)}%"></u></i>`;
  if(!A&&ZED.state==='wave'){el.innerHTML=`${goal}<b>Hospital outbreak</b><span>Wave ${ZED.wave+1} of 3 · ${ZED.list.filter(z=>z.dead<=0).length} zombies left</span>`;return}
  if(!A){el.innerHTML=`${goal}<b>Free roam</b><span>${!OWNER&&CASH>=PRICE?'You can afford it · go buy the Box!':`${done}/${list.length} missions · Box deliveries`}</span>${bar}`;return}
- const prog=A.type==='drive'?`Checkpoint ${Math.min(A.cp+1,CPS.length)}/${CPS.length} · ${fmtT(Math.max(0,A.limit-A.t)).replace(/\.\d+$/,'')} left`:A.type==='boats'?`Pirate boats sunk ${A.got}/${A.count}`:A.type==='deliver'?`${esc(A.addr)} · ${clockStr(A.limit-A.t)} left`:A.type==='hold'?`Hold the pier ${Math.floor(A.held)}/${A.secs}s${A.out>0?' · get back in the ring!':''}`:A.type==='heist'?(A.stage===2?'Take down Captain Seaweed and his crew':`Seaweed crew splatted ${A.got}/${A.count}${A.boarded?'':' · catch the Eagle by boat'}`):A.type==='kidrace'?`Flag ${Math.min(A.cp+1,A.cps.length)}/${A.cps.length} · ${clockStr(Math.max(0,A.limit-A.t))} left`:A.type==='bunker'&&S29?S29.bunkerHud(A):A.type==='derby'&&S27?S27.derbyHud(A):A.type==='whale'&&S24?S24.whaleHud(A):A.type==='pearls'&&DEEPV?DEEPV.pearlHud(A):A.type==='kraken'&&DEEPV?DEEPV.krakenHud(A):A.type==='chase'?`Chad and Brad splatted ${A.got}/2 · ${Math.round(A.left||0)} m from their Land Rover`:A.type==='prank'?(A.stage===1?`Paint on Chad’s Land Rover ${A.hits}/${A.count}`:`Preps splatted ${A.got}/${A.count}`):`${OPEN.pirates.some(e=>e.mission===A.id&&e.prep)?'Preps':'Pirates'} splatted ${A.got}/${A.count}`;
+ const prog=A.type==='drive'?`Checkpoint ${Math.min(A.cp+1,CPS.length)}/${CPS.length} · ${fmtT(Math.max(0,A.limit-A.t)).replace(/\.\d+$/,'')} left`:A.type==='boats'?`Pirate boats sunk ${A.got}/${A.count}`:A.type==='deliver'?`${esc(A.addr)} · ${clockStr(A.limit-A.t)} left`:A.type==='hold'?`Hold the pier ${Math.floor(A.held)}/${A.secs}s${A.out>0?' · get back in the ring!':''}`:A.type==='heist'?(A.stage===2?'Take down Captain Seaweed and his crew':`Seaweed crew splatted ${A.got}/${A.count}${A.boarded?'':' · catch the Eagle by boat'}`):A.type==='kidrace'?`Flag ${Math.min(A.cp+1,A.cps.length)}/${A.cps.length} · ${clockStr(Math.max(0,A.limit-A.t))} left`:A.type==='bunker'&&S29?S29.bunkerHud(A):A.type==='derby'&&S27?S27.derbyHud(A):A.type==='whale'&&S24?S24.whaleHud(A):A.type==='pearls'&&DEEPV?DEEPV.pearlHud(A):A.type==='kraken'&&DEEPV?DEEPV.krakenHud(A):A.type==='subwar'&&S30?S30.subwarHud(A):A.type==='chase'?`Chad and Brad splatted ${A.got}/2 · ${Math.round(A.left||0)} m from their Land Rover`:A.type==='prank'?(A.stage===1?`Paint on Chad’s Land Rover ${A.hits}/${A.count}`:`Preps splatted ${A.got}/${A.count}`):`${OPEN.pirates.some(e=>e.mission===A.id&&e.prep)?'Preps':'Pirates'} splatted ${A.got}/${A.count}`;
  el.innerHTML=`${goal}<b>${esc(A.name)}</b><span>${prog}</span>`}
 function missionTick(dt){const A=OPEN.active,me=ME();if(!me)return;
  if(!A){if(OPEN.markerCool>0)OPEN.markerCool-=dt;for(const m of OPEN.markers){m.cyl.rotation.y+=dt;const d=Math.hypot(me.p.x-m.x,me.p.z-m.z),dc=Math.hypot(camera.position.x-m.x,camera.position.z-m.z);m.g.children[1].material.opacity=.12*clamp((dc-3)/14,0,1);m.g.children[2].visible=dc>12;m.cyl.material.opacity=clamp((dc-3)/9,0,1)*.35;
@@ -6728,6 +7048,7 @@ function missionTick(dt){const A=OPEN.active,me=ME();if(!me)return;
  if(A.type==='whale'&&S24){S24.whaleTick(A,dt);return}
  if(A.type==='pearls'&&DEEPV){DEEPV.pearlTick(A,dt);return}
  if(A.type==='kraken'&&DEEPV){DEEPV.krakenTick(A,dt);return}
+ if(A.type==='subwar'&&S30){S30.subwarTick(A,dt);return}
  if(A.type==='chase'&&S23){if(A.bcn)A.bcn.cyl.rotation.y+=dt;S23.chaseTick(A,dt);return}
  if(A.type==='prank'){if(A.bcn)A.bcn.cyl.rotation.y+=dt;if(Math.hypot(me.p.x-A.car.p.x,me.p.z-A.car.p.z)>700){missionFail('You left Chad’s Land Rover behind.');return}
   if(A.stage===2){const left=OPEN.pirates.filter(e=>e.mission===A.id&&e.dead<=0).length;if(left===0&&A.t>1){missionDone();return}}}
@@ -6756,17 +7077,17 @@ function startOpen(){clearWorld();resetParked();CBX.spawnStaff();MODE='open';OPE
 function playerHit(b){if(b.owner&&b.owner.crew)return;if(ESSEX.plankOn())return;if(b.remote===true&&coopOn())return;if(PCAR||PL.dead>0||OPEN.wasted>0)return;OPEN.hp--;OPEN.sinceHit=0;screenSplat(b.col||'#ff6a13');sfx('splat',1);if(b.remote&&typeof netHitBy==='function')netHitBy(b.owner);
  if(OPEN.hp<=0&&ESSEX.hijack&&ESSEX.aboard(PL.p)){ESSEX.plankStart();return}
  if(OPEN.hp<=0){if(POL.wanted>0&&!POL.jail){OPEN.hp=1;bust();return}OPEN.wasted=3.2;PL.dead=3.2;$('wasted').hidden=false;if(OPEN.active&&OPEN.active.type!=='drive')missionFail('You got splatted.')}}
-function updateOpen(dt){OPEN.prompt=null;ferryTick(dt);
+function updateOpen(dt){OPEN.prompt=null;ferryTick(dt);if(S30)S30.early(dt);
  // health comes back if you stay out of the paint for a while
  OPEN.sinceHit=(OPEN.sinceHit||0)+dt;if(OPEN.hp<4&&OPEN.wasted<=0&&OPEN.sinceHit>7){OPEN.hp++;OPEN.sinceHit=3.5}
  if(enterInput){enterInput=false;const pa=polAction();if(ARMS.open)shopClose();else if(POL.arrest){if(pa)pa.act()}else if(PCAR){if(PCAR.kind==='sub'&&!PCAR.canExit())DEEPV.surfaceToast();else if(PCAR.kind==='heli'&&!PCAR.canExit())toast(IS_TOUCH?'Land first: hold BRAKE to come down':TPK()?'Land first: hold ↓ to come down':'Land first: hold Shift to come down');else{const fb=PCAR.kind==='boat'&&FERRY.hullDist(PCAR.p)<12,eb=!fb&&PCAR.kind==='boat'&&ESSEX.hullDist(PCAR.p)<10;exitVehicle();if(eb&&PL&&!PCAR)ESSEX.climb();if(fb&&PL&&!PCAR){FERRY.climb();if(OPEN.active&&OPEN.active.type==='heist')toast('You jumped aboard the Eagle!')}}}else if(pa)pa.act();else if(PL.dead<=0&&CBX.offer){CBX.takeOffer()}else if(PL.dead<=0&&CBX.talkable){CBX.talk(CBX.talkable)}else if(PL.dead<=0&&SSX.takeable){SSX.take()}else if(PL.dead<=0&&CYN&&CYN.takeable){CYN.take()}else if(PL.dead<=0&&DRT&&DRT.talkable){DRT.interact()}else if(PL.dead<=0&&S23&&S23.talkable){S23.interact()}else if(PL.dead<=0&&S24&&S24.talkable){S24.interact()}else if(PL.dead<=0&&S27&&S27.talkable){S27.interact()}else if(PL.dead<=0&&S29&&S29.talkable){S29.interact()}else if(PL.dead<=0){const v=nearestVehicle();if(v)enterVehicle(v);else{const m=OPEN.markers.find(q=>Math.hypot(PL.p.x-q.x,PL.p.z-q.z)<5.5);if(m&&!OPEN.active)missionStart(m.M)}}}
  if(OPEN.wasted>0){OPEN.wasted-=dt;PL.dead=OPEN.wasted;if(OPEN.wasted<=0){$('wasted').hidden=true;OPEN.hp=4;PL.dead=0;const f=OPEN.home||{x:HUB.cb.front[0],z:HUB.cb.front[1]};PL.spawn({x:f.x,z:f.z});if(f.yaw!==undefined)PL.yaw=f.yaw;toast(/^near /i.test(OPEN.homeName||'')?'Back '+OPEN.homeName.replace(/^Near/,'near'):'Back at '+(OPEN.homeName||'The Box'))}}
- if(PCAR){const inp=POL.arrest?STOP(PCAR):(PCAR.kind==='heli'||PCAR.kind==='sub')?heliInput():driveInput();if(resetInput){PCAR.respawn();resetInput=false;TP.vyaw=null}PCAR.update(dt,inp);
+ if(PCAR){const inp=POL.arrest?STOP(PCAR):(PCAR.kind==='heli'||PCAR.kind==='sub')?heliInput():driveInput();if(resetInput){PCAR.respawn();resetInput=false;TP.vyaw=null}if(S30&&S30.flying()){S30.droneDrive(dt,inp);PCAR.update(dt,S30.holdInp(PCAR))}else PCAR.update(dt,inp);
   if(!PCAR){}else if(PCAR.kind==='sub'){if(inp.fire)PCAR.shoot()}else if(PCAR.kind==='heli'){if(inp.fire)PCAR.shoot();if(nadeInput){nadeInput=false;PCAR.rocket()}}else if(inp.fire){const cands=OPEN.pirates.filter(e=>e.dead<=0).concat(OPEN.preps.map(P=>P.car),OPEN.pboats,OPEN.traffic.map(t=>t.car),typeof remoteCars==='function'?remoteCars():[]);PCAR.shoot(aimTarget(PCAR,cands,.35,80))}
   if(PCAR&&PCAR.kind==='car'&&nadeInput){nadeInput=false;oilDrop(PCAR)}
   if(PCAR&&PCAR.kind==='car'){const bl=[PCAR,...OPEN.veh.filter(v=>v.kind==='car'&&v!==PCAR),...OPEN.preps.map(P=>P.car),...OPEN.traffic.map(t=>t.car),...POL.cops.map(C=>C.car)];carPush(bl)}
   if(PCAR)PL.p.copy(PCAR.p)}
- else{if(AA.man)aaManTick(dt);else if(ESSEX.plankOn())ESSEX.plankTick(dt);else if(ESSEX.helmOn())ESSEX.helmInput(dt);else if(OPEN.wasted<=0&&!POL.arrest&&!ARMS.open)footInput(dt);if(!POL.arrest)PL.sync(dt)}
+ else{if(AA.man)aaManTick(dt);else if(ESSEX.plankOn())ESSEX.plankTick(dt);else if(ESSEX.helmOn())ESSEX.helmInput(dt);else if(S30&&S30.riding())S30.rideTick(dt);else if(OPEN.wasted<=0&&!POL.arrest&&!ARMS.open)footInput(dt);if(!POL.arrest&&!(S30&&S30.riding()))PL.sync(dt)}
  OPEN.veh.forEach(v=>{if(v===PCAR)return;if(v.kind==='boat'||v.kind==='sub'){v.update(dt,{gas:0,brake:0,steer:0})}else if(Math.abs(v.vf)>.3||v.awake>0){v.update(dt,STOP(v));v.awake=(v.awake||0)-dt}});
  OPEN.pboats.forEach(b=>{if(b.capsized>0){b.update(dt,{});return}let tgt=PCAR&&PCAR.kind==='boat'&&Math.hypot(PCAR.p.x-b.p.x,PCAR.p.z-b.p.z)<260?PCAR:null;if(b.raid&&!tgt)tgt=ferryRaidTarget(b);boatAI(b,dt,tgt,.9)});
  parkedTick(dt);trafficTick(dt);pedTick(dt);pirateTick(dt);orcaTick(dt);missionTick(dt);polTick(dt);heliTick(dt);skyGunnery(dt);updateFlak(dt);zedTick(dt);vehicleTargets();SSX.openTick(dt);if(CYN)CYN.openTick(dt);if(DRT)DRT.openTick(dt);if(S23)S23.openTick(dt);if(S24)S24.openTick(dt);if(S27)S27.openTick(dt);if(S29)S29.openTick(dt);if(DEEPV)DEEPV.openTick(dt);
@@ -7877,7 +8198,7 @@ function startHarbor(){clearWorld();MODE='harbor';const order=[SEL,...[0,1,2,3].
 function harborHit(b,bl){if(b.capsized>0||b.immune>0){carSplatVisual(b,bl.col);return}carSplatVisual(b,bl.col);b.immune=2.5;b.spinT=.8;b.spinD=rnd()<.5?1:-1;const o=bl.owner;
  if(o&&o.spec&&HW.score[o.spec.key]!==undefined){HW.score[o.spec.key]++;if(o===PCAR)feed(`You splatted <b>${esc(b.spec.name)}</b>!`,bl.col);else if(b===PCAR){feed(`<b>${esc(o.spec.name)}</b> splatted you`,bl.col);screenSplat(bl.col)}else feed(`${esc(o.spec.name)} splatted ${esc(b.spec.name)}`,bl.col,true);
   if(HW.score[o.spec.key]>=8)endHarbor(o)}}
-function updateHarbor(dt){const inp=driveInput();if(resetInput){PCAR.respawn();resetInput=false;TP.vyaw=null}PCAR.update(dt,inp);if(inp.fire)PCAR.shoot(aimTarget(PCAR,HW.boats.filter(b=>b.capsized<=0),.35,80));
+function updateHarbor(dt){const inp=driveInput();if(resetInput){PCAR.respawn();resetInput=false;TP.vyaw=null}if(S30&&S30.flying()){S30.droneDrive(dt,inp);PCAR.update(dt,S30.holdInp(PCAR))}else PCAR.update(dt,inp);if(inp.fire)PCAR.shoot(aimTarget(PCAR,HW.boats.filter(b=>b.capsized<=0),.35,80));
  HW.boats.forEach(b=>{if(b===PCAR)return;if(b.capsized>0){b.update(dt,{});return}let best=null,bd=1e9;HW.boats.forEach(o=>{if(o===b||o.capsized>0)return;const d=Math.hypot(o.p.x-b.p.x,o.p.z-b.p.z)*(o===PCAR?.85:1);if(d<bd){bd=d;best=o}});
   // flee a hunting orca
   const threat=OPEN.orcas.find(O=>O.target===b&&Math.hypot(O.p.x-b.p.x,O.p.z-b.p.z)<60);boatAI(b,dt,threat?null:best,threat?1:.95);if(threat){b.wp=V3(b.p.x+(b.p.x-threat.p.x)*3,0,b.p.z+(b.p.z-threat.p.z)*3)}});
@@ -9158,7 +9479,7 @@ function netTick(dt){if(!NET.room)return;NET.acc+=dt;if(NET.acc<.075)return;NET.
  else if(PCAR&&MODE==='open'){const c=PCAR;Object.assign(P,{k:c.kind,md:c.kind==='car'?c.model:null,cl:c.kind==='car'?(c.j.col||null):null,x:r2(c.p.x),y:r2(c.p.y),z:r2(c.p.z),h:r3(c.h),s:r2(c.vf),st:r2(c.st),pi:r2(c.pitch),rl:r2(c.roll),dd:null,dn:null})}
  else if(PL&&(FOOT()||MODE==='battleover')){Object.assign(P,{k:'foot',md:null,cl:null,x:r2(PL.p.x),y:r2(PL.p.y),z:r2(PL.p.z),h:r3(PL.yaw),pi:r2(PL.pitch),s:r2(PL.spd),dd:PL.dead>0?1:0,dn:null,sw:PL.swim?1:null})}
  else Object.assign(P,{x:null,y:null,z:null,dn:null});
- P.sh=NET.sh;P.sq=NET.shq&&NET.shq.length?NET.shq:null;NET.shq=[];P.gr=NET.gr;P.hb=NET.hb;P.lob=NET.lob;P.jn=NET.jn;
+ if(S30)S30.pres(P);P.sh=NET.sh;P.sq=NET.shq&&NET.shq.length?NET.shq:null;NET.shq=[];P.gr=NET.gr;P.hb=NET.hb;P.lob=NET.lob;P.jn=NET.jn;
  NET.room.presence(P).catch(()=>{})}
 function remoteList(){return NET.peers.filter(p=>!p.isMe&&p.kind==='viewer'&&p.presence&&p.presence.v===1)}
 function onlinePeers(mode){return remoteList().filter(p=>p.presence.m===mode)}
@@ -9326,6 +9647,7 @@ function coopMsg(m,as){
  if(m.t==='pong')return;
  if(!coopTogether())return;
  if(typeof m.t==='string'&&m.t.length===2&&m.t[0]==='v'){voiceMsg(m);return}
+ if((m.t==='ct'||m.t==='cs')&&S30){S30.coopMsg(m);return}
  if(m.t==='p'&&m.p&&typeof m.p==='object'){const first=!COOP.fp;COOP.fp=m.p;COOP.fpT=performance.now();if(first){coopPeers();renderOnline();coopUI()}else NET.peers[1]&&(NET.peers[1].presence=m.p);return}
  if(m.t==='w'&&COOP.role==='guest'){coopWorld(m);return}
  if(m.t==='f'&&COOP.role==='guest'){coopFoeShotIn(m);return}
@@ -9345,7 +9667,7 @@ function coopPupState(E){return E.dead>0?((E.down-E.dead)<1.6?1:2):0}
 function coopSendWorld(){const e=[],c=[];
  for(const E of OPEN.pirates){if(!E.nid)E.nid=++COOP.nid;e.push([E.nid,E.boss?'boss':E.prep?E.prep:E.sea?'sea':'pir',r2(E.p.x),r2(E.p.y),r2(E.p.z),r2(E.yaw),coopPupState(E),r2(E.spd||0),E.hp|0,E.max|0]);if(e.length>=40)break}
  for(const P of OPEN.preps){const k=P.car;if(!k.nid)k.nid=++COOP.nid;c.push([k.nid,k.model,k.spec.jeep||'#c9ccd1',r2(k.p.x),r2(k.p.y),r2(k.p.z),r3(k.h),r2(k.pitch||0),r2(k.roll||0)])}
- const o=$('obj'),ob=o&&!o.hidden?(o.textContent||'').replace(/\s+/g,' ').trim().slice(0,90):'',m={t:'w',e,c};{const y=ESSEX.net();if(y)m.y=y}if(ob!==COOP.obS){COOP.obS=ob;m.ob=ob}coopSend(m)}
+ const o=$('obj'),ob=o&&!o.hidden?(o.textContent||'').replace(/\s+/g,' ').trim().slice(0,90):'',m={t:'w',e,c};{const y=ESSEX.net();if(y)m.y=y}if(S30){const z=S30.net();if(z)m.z=z}if(ob!==COOP.obS){COOP.obS=ob;m.ob=ob}coopSend(m)}
 function coopFoeShot(owner,o,dir,speed){if(!owner||!COOP.fp||COOP.fp.x==null)return;const id=owner.nid;if(!id||!(owner.tgt&&owner.n||owner.prepAI))return;
  if(Math.hypot(o.x-COOP.fp.x,o.z-COOP.fp.z)>170)return;coopSend({t:'f',i:id,o:[r2(o.x),r2(o.y),r2(o.z)],d:[r3(dir.x),r3(dir.y),r3(dir.z)],s:r2(speed)})}
 function coopKillBy(E,cash,who){if(!coopTogether()||COOP.role!=='host')return;coopSend({t:'k',c:cash,w:E.spec.name});feed(`<b>${esc(coopFriendName())}</b> splatted ${who}`,(DRIVERS.find(d=>COOP.fp&&d.key===COOP.fp.d)||{}).paint||'#ffd23f')}
@@ -9365,7 +9687,7 @@ function coopCar(row){const id=row[0],model=['defender','wagoneer'].includes(row
  C.tgt={owner:C,r:2.3,foe:true,pos:()=>C.p.clone().add(V3(0,.9,0)),hit:b=>{if((C.spl=(C.spl||0)+1)<8)carSplatVisual(C,b.col||'#ff3b30')}};TARGETS.push(C.tgt);COOP.cars.set(id,C);return C}
 function coopDropPup(U,map){drop(U.n.g);if(U.j)drop(U.j.g);const i=TARGETS.indexOf(U.tgt);if(i>=0)TARGETS.splice(i,1);map.delete(U.id)}
 function coopClearPuppets(){[...COOP.pup.values()].forEach(U=>coopDropPup(U,COOP.pup));[...COOP.cars.values()].forEach(C=>coopDropPup(C,COOP.cars));bossHud(null)}
-function coopWorld(m){if(!coopGuest())return;COOP.lastW=performance.now();const seen=new Set(),seenC=new Set();let boss=null;
+function coopWorld(m){if(!coopGuest())return;COOP.lastW=performance.now();if(S30)S30.netApply(m.z);const seen=new Set(),seenC=new Set();let boss=null;
  if(Array.isArray(m.e))for(const r of m.e.slice(0,40)){if(!Array.isArray(r)||typeof r[0]!=='number')continue;seen.add(r[0]);const U=COOP.pup.get(r[0])||coopPuppet(r);const was=U.st;
   U.to.set(+r[2]||0,+r[3]||0,+r[4]||0);U.toYaw=+r[5]||0;U.st=r[6]|0;U.spd=+r[7]||0;if(U.st===1&&was===0){pedSplat(U,'#ff3b30');sfx('splat',.45)}if(U.kind==='boss'&&U.st===0)boss={dead:0,hp:Math.max(0,r[8]|0),max:Math.max(1,r[9]|0)}}
  if(Array.isArray(m.c))for(const r of m.c.slice(0,6)){if(!Array.isArray(r)||typeof r[0]!=='number')continue;seenC.add(r[0]);const C=COOP.cars.get(r[0])||coopCar(r);C.to.set(+r[3]||0,+r[4]||0,+r[5]||0);C.toH=+r[6]||0;C.pi=+r[7]||0;C.rl=+r[8]||0}
@@ -9454,7 +9776,7 @@ function step(dt){pollPad();if(camInput){camInput=false;if(FOOT()&&PL)toggleView
  if(AU.ctx&&MUS.lp){const ct=AU.ctx.currentTime,d=CBX.dist,ins=CBX.inside;MUS.liveT=ins||d<55?1:0;if(MUS.liveT)songLoad();const close=clamp(1-(d-8)/50,0,1),pa=ESSEX.partyAudible();MUS.partyT=pa.on&&pa.close>0?1:0;
   MUS.lp.frequency.setTargetAtTime(MUS.live===2?(pa.inside?9000:400+pa.close*1600):MUS.live?(ins?9000:500+close*1500):5200,ct,.15);
   MUS.crowd.gain.setTargetAtTime(SETTINGS.music&&MUS.live===1?(ins?.055:.02*close)*(1+.8*Math.max(0,Math.sin(ct*.37)*Math.sin(ct*.23))):0,ct,.3);if(MUS.live===1)MUS.beat=MUS.songSrc&&ct>=MUS.songT0?(ct-MUS.songT0)*SONG_BPM/60:(ct-MUS.t0)*LIVE_BPM/60}
- updateRemotes(dt);netTick(dt);coopTick(dt);nightTick();
+ updateRemotes(dt);netTick(dt);coopTick(dt);if(S30&&MODE==='open')S30.late(dt);nightTick();
  updateCamera(dt);if(MODE!=='menu'&&MODE!=='raceover'&&MODE!=='battleover'&&(PCAR||PL))updateHUD()}
 
 /* ================= VR mode (WebXR, Meta Quest) =================
