@@ -829,7 +829,9 @@ const VR={on:false};const VR_HEADSET=!!navigator.xr&&/OculusBrowser|Quest|Pico/i
    STORE_LOCK decides what the plain web link offers once the game is for sale: 'off' (everything, as now), 'vr' (flat game only,
    VR points to the store) or 'all' (just a store screen). STORE_URL is the game's store page, once Meta approves it. */
 const STORE_LOCK='off',STORE_URL='';
-const STORE_APP=(function(){try{if(typeof window.getDigitalGoodsService==='function'||/^android-app:\/\//.test(document.referrer||'')||sessionStorage.getItem('ack-store')==='1'||/[?&]app=quest\b/.test(location.search)){try{sessionStorage.setItem('ack-store','1')}catch(e){}return true}}catch(e){}return false})();
+// the store app runs only on a headset: Chrome on Android phones has getDigitalGoodsService too, and taking that for the
+// store app sent phones straight into VR (a stuck PLAY IN VR screen). ?app=quest still forces it for testing.
+const STORE_APP=(function(){try{const hs=/OculusBrowser|Quest|Pico/i.test(navigator.userAgent);if(!hs&&!/[?&]app=quest\b/.test(location.search)){try{sessionStorage.removeItem('ack-store')}catch(e){}return false}if(/[?&]app=quest\b/.test(location.search)||typeof window.getDigitalGoodsService==='function'||/^android-app:\/\//.test(document.referrer||'')||sessionStorage.getItem('ack-store')==='1'){try{sessionStorage.setItem('ack-store','1')}catch(e){}return true}}catch(e){}return false})();
 const vrLocked=()=>STORE_LOCK!=='off'&&!STORE_APP;
 const canvas=document.getElementById('gl');
 const renderer=new T.WebGLRenderer({canvas,antialias:VR_HEADSET||!GFX.post&&(window.devicePixelRatio||1)<2,powerPreference:'high-performance',stencil:false});
@@ -10245,13 +10247,15 @@ function step(dt){pollPad();if(camInput){camInput=false;if(FOOT()&&PL)toggleView
  function turnLbl(){$('vr-turn').textContent='Turning: '+(snap?'Snap':'Smooth')}turnLbl();
  $('vr-turn').addEventListener('click',()=>{snap=!snap;try{localStorage.setItem('ack-vr-turn',snap?'snap':'smooth')}catch(e){}turnLbl()});
  $('vr-go').addEventListener('click',()=>{enter()});$('vr-back-go').addEventListener('click',()=>{enter()});
- function showBtn(){btn.hidden=!(supported&&!VR.on&&!STORE_APP&&!vrLocked())}
+ // not on phones and tablets: they can't play the Quest VR, and the bar sat on top of the touch buttons (JUMP, NADE)
+ const PHONE=!VR_HEADSET&&(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
+ function showBtn(){btn.hidden=!(supported&&!VR.on&&!STORE_APP&&!vrLocked()&&!PHONE)}
  setInterval(showBtn,500);
  const quest=/OculusBrowser|Quest|Pico/i.test(navigator.userAgent);
  if(xr&&xr.isSessionSupported){xr.isSessionSupported('immersive-vr').then(ok=>{supported=!!ok;showBtn();
    if(ok&&STORE_APP){// the store app opens straight into the headset; the launch tap counts as the tap that starts VR
     if(MODE!=='menu'&&!PAUSED)togglePause();enter()}
-   else if(ok&&!vrLocked()){const m=document.querySelector('#menu .lede');if(m){const p=document.createElement('p');p.className='vr-menu-tip';p.textContent='Headset: tap ENTER VR at the bottom of the screen. The whole game, menus included, works inside VR.';m.after(p)}}
+   else if(ok&&!vrLocked()&&!PHONE){const m=document.querySelector('#menu .lede');if(m){const p=document.createElement('p');p.className='vr-menu-tip';p.textContent='Headset: tap ENTER VR at the bottom of the screen. The whole game, menus included, works inside VR.';m.after(p)}}
    else if(!ok&&quest){note2.textContent='VR is blocked on this page. Open the game from its own link (not inside another page) to play in the headset.';note2.hidden=false;setTimeout(()=>note2.hidden=true,15000)}
   }).catch(e=>{if(quest){note2.textContent='VR is blocked on this page ('+(e&&e.name||'error')+'). Open the game from its own link to play in the headset.';note2.hidden=false}})}
  else if(quest){note2.textContent='This browser page has no VR access. Open the game from a secure (https) link in the Meta Quest Browser.';note2.hidden=false}
