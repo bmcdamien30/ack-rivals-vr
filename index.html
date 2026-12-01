@@ -441,7 +441,7 @@ body.kgon #area{bottom:calc(178px + env(safe-area-inset-bottom,0px))}
   <h2 class="lab">Pick your driver <small>Tap a name to rename</small></h2>
   <div id="drivers"></div>
   <div class="modes">
-   <button id="b-open" class="mode primary"><b>Open Island</b><span>Zombies, a helicopter, pirate ships, cops and bigger guns · save $5,000 to buy The Box</span></button>
+   <button id="b-open" class="mode primary"><b>Open Island</b><span>Zombies, a helicopter, pirate ships, cops and bigger guns · earn $500K to save The Box from granddad Tad</span></button>
    <div class="race-card">
     <button id="b-race" class="mode"><b>Race</b><span id="race-sub">Town Sprint</span></button>
     <div id="routes" class="chips" role="group" aria-label="Race route"></div>
@@ -562,7 +562,7 @@ body.kgon #area{bottom:calc(178px + env(safe-area-inset-bottom,0px))}
   <div id="wm-list"></div>
   <p class="wm-foot">Spawning somewhere also makes it where you come back after a wipeout.</p></aside></div></div>
 
-<section id="pause" class="overlay" hidden><div class="card"><p class="eyebrow">Paused · Build 31</p><h2>Take a breather</h2><p class="pause-keys" id="pause-keys">C or CAM changes the camera. M opens the island map. R puts you back on the road. N turns the music on or off.</p><div class="pm"><button id="b-resume" class="btn primary">Resume</button><button id="b-pmap" class="btn">Island map</button><button id="b-pcam" class="btn">Camera</button><button id="b-pmus" class="btn">Music</button><button id="b-ptp" class="btn">Trackpad controls</button><button id="b-pkg" class="btn">Key guide</button><button id="b-preal" class="btn">Realistic characters</button><button id="b-menu2" class="btn">Quit to main menu</button></div></div></section>
+<section id="pause" class="overlay" hidden><div class="card"><p class="eyebrow">Paused · Build 32</p><h2>Take a breather</h2><p class="pause-keys" id="pause-keys">C or CAM changes the camera. M opens the island map. R puts you back on the road. N turns the music on or off.</p><div class="pm"><button id="b-resume" class="btn primary">Resume</button><button id="b-pmap" class="btn">Island map</button><button id="b-pcam" class="btn">Camera</button><button id="b-pmus" class="btn">Music</button><button id="b-ptp" class="btn">Trackpad controls</button><button id="b-pkg" class="btn">Key guide</button><button id="b-preal" class="btn">Realistic characters</button><button id="b-menu2" class="btn">Quit to main menu</button></div></div></section>
 <section id="results" class="overlay" hidden><div class="card"><p class="eyebrow">Results</p><h2 id="res-title"></h2><div id="res-body"></div><div class="row"><button id="b-again" class="btn primary">Go again</button><button id="b-menu" class="btn">Menu</button></div></div></section>
 
 <script>
@@ -7196,7 +7196,7 @@ function crewAction(){if(!PL||PCAR||PL.dead>0)return null;
 function prankHit(v){const A=OPEN.active;if(!A||A.type!=='prank'||A.car!==v||A.stage!==1)return;A.hits++;missionHud();if(A.hits<A.count)return;
  A.stage=2;if(A.bcn){drop(A.bcn.g);A.bcn=null}const s=Math.sin(v.h),co=Math.cos(v.h);let n=0;['chad','brad','tucker'].forEach((look,i)=>{if(spawnPirate(v.p.x+co*(5+i*2),v.p.z-s*(5+i*2),{prep:look,nades:i<2,mission:A.id}))n++});
  A.got=0;A.count=n;showMissionCard('Uh oh','Chad and Brad saw the paint job. Splat them!');ALLY.cool=0;ALLY.wake=1;missionHud()}
-function missionCleanup(A){if(!A)return;if(A.ring){drop(A.ring);A.ring=null}if(A.bcn){drop(A.bcn.g);A.bcn=null}if(A.cps){A.cps.forEach(b=>drop(b.g));A.cps=null}if(A.type==='heist'){FERRY.heist=false;bossHud(null)}if(A.type==='chase'&&S23)S23.chaseClean(A);if(A.type==='whale'&&S24)S24.whaleClean(A);if(A.type==='derby'&&S27)S27.derbyClean(A);if(A.type==='bunker'&&S29)S29.bunkerClean(A);if(A.type==='pearls'&&DEEPV)DEEPV.pearlClean(A);if(A.type==='kraken'&&DEEPV)DEEPV.krakenClean(A);if(A.type==='subwar'&&S30)S30.subwarClean(A);if(A.type==='planes'&&S31)S31.planesClean(A);
+function missionCleanup(A){if(!A)return;if(A.ring){drop(A.ring);A.ring=null}if(A.bcn){drop(A.bcn.g);A.bcn=null}if(A.cps){A.cps.forEach(b=>drop(b.g));A.cps=null}if(A.type==='heist'){FERRY.heist=false;bossHud(null)}if(A.type==='chase'&&S23)S23.chaseClean(A);if(A.type==='whale'&&S24)S24.whaleClean(A);if(A.type==='derby'&&S27)S27.derbyClean(A);if(A.type==='bunker'&&S29)S29.bunkerClean(A);if(A.type==='pearls'&&DEEPV)DEEPV.pearlClean(A);if(A.type==='kraken'&&DEEPV)DEEPV.krakenClean(A);if(A.type==='subwar'&&S30)S30.subwarClean(A);if(A.type==='planes'&&S31)S31.planesClean(A);if(A.type==='galleon'&&S32)S32.galClean(A);if(A.type==='boathouse'&&S32)S32.raidClean(A);if(A.type==='regatta'&&S32)S32.raceClean(A);
  OPEN.pirates.forEach(e=>{if(e.mission===A.id)e.mission=null})}
 /* the Ferry Heist: Captain Seaweed's wild crew take the Eagle; catch her by boat, climb the stern ladder and clear the decks */
 const HEIST_SPOTS=[[-4,-30,1],[4,-27,1],[0,-33,1],[-3,25,1],[3,22,1],[0,28,1],[-5,-19,2],[5,-18,2],[0,14,2]];
@@ -7303,6 +7303,309 @@ function oilTick(dt){OIL.cool-=dt;if(OIL.left<OIL.max){OIL.regen+=dt;if(OIL.rege
   if(S.t<=0){scene.remove(S.m);OIL.list.splice(i,1)}}}
 function oilClear(){OIL.list.forEach(S=>scene.remove(S.m));OIL.list.length=0}
 /* ---------- missions ---------- */
+// Story settings (Build 32). goal: what Champ and Offie owe granddad Tad. BIG: missions with a set first-time payday
+// (the Lost Galleon's treasure is Part 1's big one); every other story mission splits what's left evenly, so the first
+// clear of every mission adds up to exactly the goal. PART2 turns on the Boathouse Raid and the Mishoon Regatta.
+const STORY={goal:500000,BIG:{galleon:150000},PART2:false};
+if(STORY.PART2)Object.assign(STORY.BIG,{boathouse:50000,regatta:100000});
+/* ---------- Build 32: Save The Box (the summer story, Part 1) ----------
+   Champ and Offie have run The Box for years, but they owe $500K, and the man holding the loan is Chad and Brad's grumpy
+   granddad Tad. If it isn't paid by the end of summer, Tad takes The Box. You earn it on missions, and the big payday is
+   the Lost Galleon: dig through the rockfall at the end of the Tom Nevers Underworld into a hidden sea grotto, splat
+   Captain Seaweed's crew and open the treasure chest on his old ship. Then pay Tad off at the door of The Box.
+   Also here, switched off until Part 2 (STORY.PART2): Tad's boathouse raid and the Mishoon Regatta, a buoy race around the
+   harbor against Chad and Brad. Tad himself and his boathouse stand on the harbor shore in Part 1 as story setup.
+   Original names, ship, flag and signs. */
+const S32=(function(){if(typeof HARBOR==='undefined'||!HARBOR||!HARBOR.shore)return null;const rr=mulberry(3232);
+ const G=(x,z)=>groundH(x,z),V3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
+ const RT=(f,lx,lz)=>[f.x+lx*Math.cos(f.a)+lz*Math.sin(f.a),f.z-lx*Math.sin(f.a)+lz*Math.cos(f.a)];
+ const box=(w,h,d)=>new T.BoxGeometry(w,h,d),cyl=(r1,r2,h,n=8)=>new T.CylinderGeometry(r1,r2,h,n);
+ const cnv=(w,h,fn,rep)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');fn(x,w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;return t};
+ const signTex=(lines,bg,fg,w=512,h=256)=>cnv(w,h,(x,W,H)=>{x.fillStyle=bg;x.fillRect(0,0,W,H);x.strokeStyle=fg;x.lineWidth=10;x.strokeRect(10,10,W-20,H-20);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';
+  const n=lines.length;lines.forEach((l,i)=>{const big=i===0;x.font=`bold ${big?Math.round(H*(n>2?.24:.3)):Math.round(H*.15)}px Barlow Condensed, Arial Narrow, sans-serif`;x.fillText(l,W/2,H*(n===1?.5:(i+.75)/(n+.5)),W-40)})});
+ const COLS=[];const boxCol=(f,lx,lz,hw,hd,top,bot)=>{const p=RT(f,lx,lz);const o={type:'b',x:p[0],z:p[1],c:Math.cos(f.a),s:-Math.sin(f.a),hw,hd,top};if(bot!==undefined)o.bot=bot;addCollider(o);COLS.push(o);return o};
+ const M={trim:mat('#f4f2ea'),wood:mat('#8a7458'),dark:mat('#2b2b2e'),red:mat('#c8322a'),chrome:mat('#c4c8cc'),orange:mat('#f08a2a'),white:mat('#f2efe6'),navy:mat('#25365a'),plank:mat('#9b7b58'),pile:mat('#5a4636'),tarp:mat('#3c5a7a')};
+ const SH=cnv(256,256,(x,w,h)=>{x.fillStyle='#8c8780';x.fillRect(0,0,w,h);const rows=16,rh=h/rows;for(let r=0;r<rows;r++){let px=-(r%2)*9;while(px<w){const sw=12+rr()*16,v=120+rr()*40|0;x.fillStyle=`rgb(${v},${v-4|0},${v-10|0})`;x.fillRect(px+1,r*rh+1,sw-2,rh-2);px+=sw}
+   x.fillStyle='rgba(40,36,32,.45)';x.fillRect(0,r*rh+rh-2,w,2)}},true);
+ const shingleM=new T.MeshLambertMaterial({map:SH,color:'#e2ddd4'}),gableM=new T.MeshLambertMaterial({map:SH,color:'#e2ddd4',side:T.DoubleSide});
+
+ // ---- find Tad's spot: dry land on the harbor shore, the big door facing the water ----
+ const BH=(function(){const s=HARBOR.shore,t=[s[0]+100,s[1]-106];let best=null;
+  for(let r=0;r<90&&!best;r+=3)for(let k=0;k<24&&!best;k++){const a0=k/24*TAU,x=t[0]+Math.cos(a0)*r,z=t[1]+Math.sin(a0)*r;if(isWater(x,z,-.1))continue;
+   let ok=true;for(let i=-8;i<=8&&ok;i+=4)for(let j=-8;j<=8&&ok;j+=4)if(pointInCollider(x+i,z+j))ok=false;if(!ok)continue;
+   let wa=null;for(let q=0;q<48;q++){const a=q/48*TAU,sx=Math.sin(a),cz=Math.cos(a);if(!isWater(x+sx*5,z+cz*5,-.1)&&!isWater(x+sx*8,z+cz*8,-.1)&&isWater(x+sx*14,z+cz*14,-.6)&&isWater(x+sx*20,z+cz*20,-1)){wa=a;break}}
+   if(wa===null)continue;best={x,z,a:wa}}
+  if(!best)return null;let y=-1e9,lo=1e9;for(let i=-6;i<=6;i+=2)for(let j=-7;j<=7;j+=2){const p=RT(best,i,j),g=G(p[0],p[1]);y=Math.max(y,g);lo=Math.min(lo,g)}best.y=y+.15;best.lo=lo;return best})();
+ if(!BH)return null;
+ const BG=new T.Group();scene.add(BG);
+ const add=(g,m,lx,ly,lz,ry=0,par=BG)=>{const me=new T.Mesh(g,m);const p=RT(BH,lx,lz);me.position.set(p[0],BH.y+ly,p[1]);me.rotation.y=BH.a+ry;me.castShadow=!GFX.q2;me.receiveShadow=true;par.add(me);return me};
+ const W=12,D=14,H=4.6,DOOR=6.4;
+ // floor slab and footing down to the ground
+ add(box(W+.6,.3+(BH.y-BH.lo),D+.6),M.wood,0,-(BH.y-BH.lo)/2-.15+.15,0);
+ // walls: back, sides, and the front either side of the big open door (local +z faces the water)
+ const wall=(w,lx,lz,ry)=>add(box(w,H,.3),shingleM,lx,H/2+.15,lz,ry);
+ wall(W,0,-D/2,0);wall(D,-W/2,0,Math.PI/2);wall(D,W/2,0,Math.PI/2);const fw=(W-DOOR)/2;wall(fw,-W/2+fw/2,D/2,0);wall(fw,W/2-fw/2,D/2,0);
+ add(box(DOOR,.9,.3),shingleM,0,H-.3,D/2);
+ // gable roof, ridge running toward the water, white trim
+ const pitch=.55,rw=W/2/Math.cos(pitch)+.5;for(const s of[-1,1]){const r=add(box(rw,.22,D+1),new T.MeshLambertMaterial({color:'#5f5d5a'}),s*W/4,H+.15+Math.tan(pitch)*W/4,0);r.rotation.z=0;r.rotateZ(-s*pitch)}
+ for(const s of[-1,1]){const shp=new T.Shape();shp.moveTo(-W/2,0);shp.lineTo(W/2,0);shp.lineTo(0,Math.tan(pitch)*W/2);shp.lineTo(-W/2,0);const g=new T.ShapeGeometry(shp);add(g,gableM,0,H+.15,s*D/2,s<0?Math.PI:0)}
+ for(const lx of[-W/2,W/2])for(const lz of[-D/2,D/2])add(box(.25,H,.25),M.trim,lx,H/2+.15,lz);
+ add(box(DOOR+.4,.25,.35),M.trim,0,H-.8,D/2+.05);add(box(.6,1.1,.6),M.trim,0,H+.15+Math.tan(pitch)*W/2+.3,0);
+ // sign over the door
+ {const tx=signTex(['TAD’S BOATHOUSE','PRIVATE · KEEP OUT · THIS MEANS YOU'],'#1d2a4a','#f2e6c8',512,160);const m=new T.Mesh(new T.PlaneGeometry(4.6,1.4),new T.MeshLambertMaterial({map:tx}));const p=RT(BH,0,D/2+.2);m.position.set(p[0],BH.y+H+.9,p[1]);m.rotation.y=BH.a;BG.add(m)}
+ // launch ramp from the door down into the water
+ {const len=12,dy=BH.y-.3;const r=add(box(DOOR-.6,.25,len),M.plank,0,-dy/2,D/2+len/2);r.rotation.x=Math.atan2(dy,len);for(let i=0;i<=len;i+=3)for(const s of[-1,1])add(cyl(.16,.16,dy+2.5,6),M.pile,s*(DOOR/2-.4),-(i/len)*dy-1,D/2+i)}
+ // inside: Chad and Brad's covered racing hull, a workbench, and the engine on its stand
+ {const hull=add(box(2.2,1.1,7),M.tarp,-2.6,.85,-.5);const bow=add(cyl(.01,1.1,2,4),M.tarp,-2.6,.85,3.9,0);bow.rotation.x=Math.PI/2;bow.rotation.y=Math.PI/4}
+ add(box(3.6,.15,1),M.wood,3.6,1.05,-5.6);for(const s of[-1,1])add(box(.12,1,.9),M.wood,3.6+s*1.6,.55,-5.6);
+ const ENG=(function(){const g=new T.Group();const blk=new T.Mesh(box(.6,.7,.5),M.dark);blk.position.y=.35;g.add(blk);const cow=new T.Mesh(box(.66,.45,.6),M.red);cow.position.y=.85;g.add(cow);
+  const cap=new T.Mesh(box(.5,.08,.45),M.chrome);cap.position.y=1.1;g.add(cap);const leg=new T.Mesh(box(.18,.9,.22),M.chrome);leg.position.set(0,-.3,-.1);g.add(leg);
+  const prop=new T.Mesh(cyl(.25,.25,.06,3),M.chrome);prop.rotation.x=Math.PI/2;prop.position.set(0,-.7,-.25);g.add(prop);
+  const lbl=new T.Mesh(new T.PlaneGeometry(.6,.2),new T.MeshBasicMaterial({map:signTex(['TP-500'],'#c8322a','#fff',256,80)}));lbl.position.set(0,.85,.31);g.add(lbl);
+  const glow=new T.Mesh(new T.SphereGeometry(1,12,8),new T.MeshBasicMaterial({color:'#ffd23f',transparent:true,opacity:.15,depthWrite:false}));glow.position.y=.4;g.add(glow);g.userData.glow=glow;return g})();
+ const STAND=RT(BH,2.4,-1.5);const standY=BH.y+.15;add(box(1.2,.8,1),M.wood,2.4,.55,-1.5);
+ const engHome=()=>{if(ENG.parent)ENG.parent.remove(ENG);ENG.position.set(STAND[0],standY+1.3,STAND[1]);ENG.rotation.set(0,BH.a,0);ENG.scale.setScalar(1);BG.add(ENG)};engHome();
+ // colliders: the walls (the door stays open) and the hull and bench inside
+ boxCol(BH,0,-D/2,W/2+.15,.25,BH.y+H);boxCol(BH,-W/2,0,.25,D/2,BH.y+H);boxCol(BH,W/2,0,.25,D/2,BH.y+H);boxCol(BH,-W/2+fw/2,D/2,fw/2,.25,BH.y+H);boxCol(BH,W/2-fw/2,D/2,fw/2,.25,BH.y+H);
+ boxCol(BH,-2.6,0,1.15,4.2,BH.y+1.5);boxCol(BH,3.6,-5.6,1.85,.55,BH.y+1.2);boxCol(BH,2.4,-1.5,.65,.55,BH.y+1);
+ if(typeof PLATS!=='undefined')PLATS.push({fx:BH.x,fz:BH.z,c:Math.cos(BH.a),s:Math.sin(BH.a),x0:-W/2,x1:W/2,z0:-D/2,z1:D/2,top:BH.y+.15,lvl:1});
+
+ // ---- people: granddad Tad on his deck ----
+ const TAD={name:'Granddad Tad',col:'#9a7bd0',look:{shirt:'#4a4f6a',pants:'#c9b48a',skin:'#e7b796',hair:'#e8e6e0'},lines:['This is private property. Go on, scram.','Five hundred thousand by the end of summer, or The Box is mine. Champ knows the deal.','Champ says he’ll have my money by Labor Day. I’ll believe it when I count it.'],i:0,n:null};
+ {const p=RT(BH,W/2+2.2,D/2-1);TAD.p=V3(p[0],G(p[0],p[1]),p[1]);TAD.yaw0=BH.a}
+ function tadTick(dt,me){if(!TAD.n){TAD.n=makeNPC(Object.assign({},TAD.look));TAD.tag=nameSprite(TAD.name,TAD.col);TAD.tag.position.set(0,2.15,0);TAD.tag.scale.multiplyScalar(.6);TAD.n.g.add(TAD.tag);TAD.yaw=TAD.yaw0}
+  if(!TAD.n.g.parent)scene.add(TAD.n.g);const d=me?Math.hypot(me.p.x-TAD.p.x,me.p.z-TAD.p.z):1e9;const gone=OPEN.done&&OPEN.done.boathouse;TAD.n.g.visible=d<170&&!(OPEN.active&&OPEN.active.type==='boathouse'&&OPEN.active.stage>=3);if(!TAD.n.g.visible)return d;
+  const want=d<8?Math.atan2(me.p.x-TAD.p.x,me.p.z-TAD.p.z):TAD.yaw0;TAD.yaw+=angWrap(want-TAD.yaw)*(1-Math.exp(-4*dt));TAD.n.g.position.copy(TAD.p);TAD.n.g.rotation.y=TAD.yaw;poseNPC(TAD.n,CLOCK*1.2,0,CLOCK,null);return d}
+
+ // ---- the regatta course: a one-lap buoy loop around the harbor, finishing back at the start ----
+ const nudge=(x,z)=>{if(isWater(x,z,-2.4)&&isWater(x+8,z,-2)&&isWater(x-8,z,-2)&&isWater(x,z+8,-2)&&isWater(x,z-8,-2))return[x,z];for(let r=6;r<220;r+=6)for(let a=0;a<TAU;a+=.4){const px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r;if(isWater(px,pz,-2.4)&&isWater(px+8,pz,-2)&&isWater(px-8,pz,-2)&&isWater(px,pz+8,-2)&&isWater(px,pz-8,-2))return[px,pz]}return[x,z]};
+ const s0=HARBOR.shore,START=nudge(s0[0]+207,s0[1]+52);
+ const LEGS=[[337,-18],[487,-108],[507,22],[387,72],[247,62]].map(o=>nudge(s0[0]+o[0],s0[1]+o[1]));
+ const GATES=LEGS.concat([START]);const HDG0=Math.atan2(LEGS[0][0]-START[0],LEGS[0][1]-START[1]);
+ const CG=new T.Group();CG.visible=false;scene.add(CG);
+ {const bm=new T.MeshLambertMaterial({color:'#ff7a1a',emissive:'#5a2400'}),wm=mat('#f4f2ec');for(const g of LEGS){const b=new T.Mesh(new T.SphereGeometry(1.3,12,8),bm);b.position.set(g[0],.5,g[1]);CG.add(b);const t=new T.Mesh(cyl(.12,.12,3,5),wm);t.position.set(g[0],2,g[1]);CG.add(t)}
+  const nx=Math.cos(HDG0),nz=-Math.sin(HDG0);for(const s of[-1,1]){const b=new T.Mesh(new T.SphereGeometry(1.1,12,8),wm);b.position.set(START[0]+nx*s*14,.5,START[1]+nz*s*14);CG.add(b);const fl=new T.Mesh(new T.PlaneGeometry(1.4,.9),new T.MeshBasicMaterial({color:'#2f74b8',side:T.DoubleSide}));fl.position.set(START[0]+nx*s*14,3.2,START[1]+nz*s*14);CG.add(fl);const p=new T.Mesh(cyl(.08,.08,3.4,5),wm);p.position.set(START[0]+nx*s*14,1.9,START[1]+nz*s*14);CG.add(p)}}
+ const RACERS=[{name:'Chad & Brad',paint:PREP_COL,hull:'#ecebe4',gas:.5,look:{shirt:'#e8735a',pants:'#ecebe4',skin:'#f0c8a6',hair:'#e0c070'}},
+  {name:'Sea Dog',paint:'#2f74b8',hull:'#f4f2ec',gas:.44,look:{shirt:'#2f74b8',pants:'#3a3a3a',skin:'#b07a55'}},
+  {name:'Wauwinet Wind',paint:'#2a9d8f',hull:'#f4f2ec',gas:.4,look:{shirt:'#2a9d8f',pants:'#c9b48a',skin:'#8a5a3c'}}];
+
+ const API={talkable:false,prompt:null,act:null,intro:0,introT:0},mission=id=>MISSIONS.find(m=>m.id===id);
+ const DROP=()=>[HARBOR.shore[0]-4,HARBOR.shore[1]+2];
+ function landNear(x,z){if(!isWater(x,z,-.1)&&!pointInCollider(x,z))return[x,z];for(let r=2;r<60;r+=2)for(let a=0;a<TAU;a+=.5){const px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r;if(!isWater(px,pz,-.1)&&!pointInCollider(px,pz))return[px,pz]}return[x,z]}
+ function spot(at){if(at==='galleon'&&GAL)return landNear(S29.FX-4.2,S29.FZ+5.6);if(at==='boathouse')return landNear(...RT(BH,W/2+5,-3));if(at==='regatta')return landNear(HARBOR.shore[0]-10,HARBOR.shore[1]+12);return null}
+ function locked(M){return M.id==='regatta'&&!(OPEN.done&&OPEN.done.boathouse)||M.id==='galleon'&&(!GAL||!(OPEN.done&&OPEN.done.bunker))}
+ function lockMsg(M){if(M&&M.id==='galleon')return'Finish Under Tom Nevers first. The galleon is past the stone gate, and only the whale’s song opens it.';return'The Mishoon Regatta is the finale. Raid Tad’s boathouse for his racing engine first.'}
+
+ // ---- Boathouse Raid ----
+ function raidStart(A,M){A.stage=1;A.got=0;let n=0;for(let i=0;i<60&&n<6;i++){const a=i/6*TAU+rr()*.5,r=8+rr()*9,p=RT(BH,Math.sin(a)*r,Math.cos(a)*r-2);if(isWater(p[0],p[1],-.1))continue;
+   if(spawnPirate(p[0],p[1],{mission:M.id,prep:['chad','brad','tucker','hunter'][n%4],nades:n<1}))n++}A.count=n;ALLY.cool=0;ALLY.wake=1;
+  crewSay('King Stuart','It’s the night before the regatta. Tad’s crew is guarding the boathouse. Splat them, grab that engine, and get it to our boat at the town pier.','#ffd23f',true)}
+ function grab(){const A=OPEN.active;if(!A||A.type!=='boathouse'||A.stage!==2)return;A.stage=3;A.left=120;BG.remove(ENG);ENG.position.set(0,1.25,-.45);ENG.rotation.set(0,Math.PI,0);ENG.scale.setScalar(.8);ENG.userData.glow.visible=false;PL.c.g.add(ENG);
+  sfx('score',.8);const d=DROP();A.bcn=beacon(d[0],d[1],'#ffcf5a','YOUR CREW’S BOAT');crewSay('Granddad Tad','Hey! That’s my engine! Boys, get it back!','#9a7bd0',true);
+  let n=0;for(let i=0;i<20&&n<2;i++){const p=RT(BH,(rr()-.5)*14,-12-rr()*8);if(!isWater(p[0],p[1],-.1)&&spawnPirate(p[0],p[1],{mission:A.id,prep:n?'brad':'chad'}))n++}missionHud()}
+ function raidTick(A,dt){const me=ME();A.t+=0;if(A.stage===1){const left=OPEN.pirates.filter(e=>e.mission===A.id&&e.dead<=0).length;if(left===0&&A.t>2){A.stage=2;toast('Guards splatted · grab Tad’s racing engine');missionHud()}}
+  if(A.stage===3){A.left-=dt;if(A.left<=0){missionFail('Tad’s grandsons got the engine back');return}if(!PCAR&&ENG.parent!==PL.c.g)PL.c.g.add(ENG);const d=DROP();if(me&&Math.hypot(me.p.x-d[0],me.p.z-d[1])<7){missionDone();return}if(Math.floor(A.left+dt)!==Math.floor(A.left))missionHud()}}
+ function raidHud(A){return A.stage===1?`Tad’s guards splatted ${Math.min(A.got,A.count)}/${A.count}`:A.stage===2?'Grab Tad’s racing engine from the stand':`Get the engine to your crew’s boat at the town pier · ${clockStr(A.left)} left`}
+ function raidClean(A){if(ENG.parent===PL.c.g)PL.c.g.remove(ENG);if(OPEN.done&&OPEN.done.boathouse){if(ENG.parent)ENG.parent.remove(ENG)}else{ENG.userData.glow.visible=true;engHome()}}
+
+ // ---- Mishoon Regatta ----
+ function raceStart(A,M){A.stage=0;A.cp=0;A.limit=0;A.place=1;A.boats=[];A.cd=0;CG.visible=true;
+  const nx=Math.cos(HDG0),nz=-Math.sin(HDG0);RACERS.forEach((R,i)=>{const b=new Boat({name:R.name,paint:R.paint,jeep:R.hull},{color:R.paint,label:true});const n=makeNPC(R.look);n.npc=true;b.seat(n);
+   const o=(i-1)*9+(i>=1?9:0)-4,x=START[0]+nx*o-Math.sin(HDG0)*6,z=START[1]+nz*o-Math.cos(HDG0)*6;b.place(x,z,HDG0);b.cp=0;b.fin=0;b.R=R;A.boats.push(b)});
+  A.bcn=beacon(START[0],START[1],'#ffcf5a','START LINE');
+  crewSay('King Stuart','The Mishoon Regatta! Grab a boat at the town pier and line up at the start buoys out in the harbor. Win the $100K and The Box is saved.','#ffd23f',true)}
+ function aiStep(b,dt,go){if(!go||b.fin){b.update(dt,{gas:0,brake:b.fin?.5:0,steer:0});return}const g=GATES[b.cp],dx=g[0]-b.p.x,dz=g[1]-b.p.z,want=Math.atan2(dx,dz),err=angWrap(want-b.h);
+  const look=GATES[Math.min(b.cp+1,GATES.length-1)];let st=clamp(err*2.2,-1,1);b.update(dt,{gas:b.R.gas*(Math.abs(err)>1.2?.6:1),brake:0,steer:st,analog:true});
+  if(Math.hypot(dx,dz)<22){b.cp++;if(b.cp>=GATES.length){b.fin=CLOCK}}}
+ function raceTick(A,dt){const me=ME(),inBoat=PCAR&&PCAR.kind==='boat';
+  if(A.stage===0){A.boats.forEach(b=>aiStep(b,dt,false));if(inBoat&&Math.hypot(PCAR.p.x-START[0],PCAR.p.z-START[1])<30){A.stage=1;A.cd=3;sfx('beep',.7);toast('Hold at the line…')}missionHud();return}
+  if(A.stage===1){A.boats.forEach(b=>aiStep(b,dt,false));const c0=Math.ceil(A.cd);A.cd-=dt;const c1=Math.ceil(A.cd);if(c1!==c0&&c1>0){sfx('beep',.8);toast(String(c1))}
+   if(A.cd<=0){A.stage=2;A.rt=0;sfx('go');toast('GO!');if(A.bcn){drop(A.bcn.g);A.bcn=null}A.cps=GATES.map((g,i)=>beacon(g[0],g[1],i===GATES.length-1?'#7fe3a0':'#ff7a1a',i===GATES.length-1?'FINISH':`BUOY ${i+1} OF ${LEGS.length}`));A.cps.forEach((b,i)=>b.g.visible=i===0)}missionHud();return}
+  A.rt+=dt;A.boats.forEach(b=>aiStep(b,dt,true));
+  if(inBoat){const g=GATES[A.cp];if(Math.hypot(PCAR.p.x-g[0],PCAR.p.z-g[1])<26){A.cps[A.cp].g.visible=false;A.cp++;sfx('score',.6);if(A.cp>=GATES.length){const ahead=A.boats.filter(b=>b.fin).length;A.place=ahead+1;
+     if(ahead===0){crewSay('King Stuart','You won the Mishoon Regatta! That’s the $100K!','#ffd23f',true);missionDone();return}missionFail(`${A.boats.find(b=>b.fin).R.name} won the regatta · you came in ${['','1st','2nd','3rd','4th'][A.place]}`);return}A.cps[A.cp].g.visible=true}}
+  const prog=b=>b.cp*1e4-Math.hypot(GATES[Math.min(b.cp,GATES.length-1)][0]-b.p.x,GATES[Math.min(b.cp,GATES.length-1)][1]-b.p.z);
+  if(inBoat){const mine=A.cp*1e4-Math.hypot(GATES[A.cp][0]-PCAR.p.x,GATES[A.cp][1]-PCAR.p.z);A.place=1+A.boats.filter(b=>b.fin||prog(b)>mine).length}
+  if(A.boats.every(b=>b.fin)&&A.cp<GATES.length){missionFail('Everyone else crossed the line · try the regatta again');return}
+  if(Math.floor(A.rt)!==Math.floor(A.rt-dt))missionHud()}
+ function raceHud(A){if(A.stage===0)return PCAR&&PCAR.kind==='boat'?'Line up at the start buoys':'Grab a boat at the town pier and line up at the start';if(A.stage===1)return`Starting in ${Math.max(1,Math.ceil(A.cd))}…`;
+  return`Buoy ${Math.min(A.cp+1,LEGS.length)}/${LEGS.length}${A.cp>=LEGS.length?' · FINISH':''} · ${['','1st','2nd','3rd','4th'][A.place]} place${PCAR&&PCAR.kind==='boat'?'':' · get back in a boat!'}`}
+ function raceClean(A){(A.boats||[]).forEach(b=>{if(b.j&&b.j.g.parent)b.j.g.parent.remove(b.j.g)});A.boats=[];CG.visible=false}
+
+ // ---- Part 1 payday: the Lost Galleon. Dig through the rockfall at the end of the Tom Nevers Underworld (Build 29) into a
+ // hidden sea grotto where Captain Seaweed's crew guard an old galleon and its treasure chest. Original ship, flag and names.
+ const GAL=(function(){if(typeof S29==='undefined'||!S29||!UWH)return null;
+  const FY=S29.FY,RING=S29.RING,E0=RING[RING.length-1],FRONT={x:E0.x,z:E0.z+2.6};
+  const CX=3104,CZ=1650,AX=19,AZ=22,LX=3104,LZ=1641,LRX=14,LRZ=7.5,SX=3104,SZ=1641,DECK=FY+2.4,ARRIVE={x:3104,z:1666};
+  const SAVE=(()=>{try{return JSON.parse(localStorage.getItem('ack-galleon')||'{}')||{}}catch(e){return{}}})(),keep=()=>{try{localStorage.setItem('ack-galleon',JSON.stringify(SAVE))}catch(e){}};
+  const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+  const lag=(x,z)=>((x-LX)/LRX)**2+((z-LZ)/LRZ)**2;
+  const inG=(x,z)=>((x-CX)/AX)**2+((z-CZ)/AZ)**2<1.04;
+  const gfloor=(x,z)=>{const e=lag(x,z);return FY+.16*Math.sin(x*.8)*Math.sin(z*.6)*(e>1.3?1:0)-1.15*sm((1.12-e)/.4)};
+  // the cavern floor lookup: the grotto first, then the old cave
+  {const at0=UWH.at;UWH.at=(x,z)=>inG(x,z)?gfloor(x,z):at0(x,z);UWH.x0=Math.min(UWH.x0,CX-AX-3);UWH.x1=Math.max(UWH.x1,CX+AX+3);UWH.z0=Math.min(UWH.z0,CZ-AZ-3)}
+  const GG=new T.Group();GG.visible=false;scene.add(GG);
+  // baked lighting: lanterns on the ship, the glowing lagoon, crystals in the walls
+  const LT=[[SX-6,DECK+2.4,SZ,1,.62,.25,30],[SX+6.4,DECK+2.6,SZ-2.2,1,.6,.25,26],[SX+6.4,DECK+2.6,SZ+2.2,1,.6,.25,26],[SX+4.6,DECK+1,SZ,1.2,.9,.35,10],[LX,FY-.6,LZ,.05,.45,.42,140],[LX-9,FY+.5,LZ+12,.6,.4,.18,40],[3108.5,FY+3,1668,.35,.3,.22,30]];
+  const glow=(x,y,z)=>Math.sin(x*.9+y*1.7)*Math.sin(z*1.3-y*.6)*Math.sin(x*.37-z*.21+y*.5);
+  const tone=(r,g,b)=>[Math.min(1.2,r)**2.2,Math.min(1.2,g)**2.2,Math.min(1.2,b)**2.2];
+  const lit=(x,y,z,nx,ny,nz,c,amb)=>{let k=amb+.22*Math.max(0,nx*.4+ny*.8+nz*.3)+.1*Math.max(0,-nx*.5+ny*.3-nz*.4),r=c.r*k,g=c.g*k,b=c.b*k;
+   for(const L of LT){const f=Math.exp(-((x-L[0])**2+(y-L[1])**2+(z-L[2])**2)/L[6]);r+=L[3]*f*c.r*1.3+L[3]*f*.06;g+=L[4]*f*c.g*1.3+L[4]*f*.06;b+=L[5]*f*c.b*1.3+L[5]*f*.06}return tone(r,g,b)};
+  const bake=()=>{const L=[];return{add(c,g,x,y,z,ry=0,rx=0,rz=0,s,glo){L.push({c,g,x,y,z,ry,rx,rz,s,glo})},
+   build(par,amb=.3){const P=[],C=[],m4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(0,0,0,'YXZ'),nm=new T.Matrix3(),v=new T.Vector3(),n=new T.Vector3(),pv=new T.Vector3(),sc=new T.Vector3(),col=new T.Color();
+    for(const it of L){const g=it.g.index?it.g.toNonIndexed():it.g;e.set(it.rx,it.ry,it.rz,'YXZ');q.setFromEuler(e);m4.compose(pv.set(it.x,it.y,it.z),q,it.s?sc.set(it.s[0],it.s[1],it.s[2]):sc.set(1,1,1));nm.getNormalMatrix(m4);col.set(it.c);
+     const pa=g.attributes.position,na=g.attributes.normal;for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(m4);n.fromBufferAttribute(na,i).applyMatrix3(nm).normalize();P.push(v.x,v.y,v.z);
+      C.push(...(it.glo?[col.r**2.2,col.g**2.2,col.b**2.2]:lit(v.x,v.y,v.z,n.x,n.y,n.z,col,amb)))}}
+    const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('color',new T.Float32BufferAttribute(C,3));geo.computeBoundingSphere();
+    const m=new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,fog:false,side:T.DoubleSide}));par.add(m);return m}}};
+  const q2=GFX.q2,BOX=(w,h,d)=>new T.BoxGeometry(w,h,d),CYL=(a,b,h,n=8)=>new T.CylinderGeometry(a,b,h,n);
+  // a hull piece: a box whose two ends can differ in width, bottom and top
+  const hullPart=(x0,w0,b0,t0,x1,w1,b1,t1)=>{const g=new T.BoxGeometry(1,1,1,1,1,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const a=p.getX(i)<0,y=p.getY(i)<0,z=p.getZ(i);
+    p.setXYZ(i,a?x0:x1,y?(a?b0:b1):(a?t0:t1),z*(a?w0:w1))}g.computeVertexNormals();return g};
+  // ---- the grotto: a dome of rock, a sandy floor and a glowing lagoon ----
+  {const P=[],C=[],I=[],nt=q2?40:56,np=q2?8:11,c=new T.Color();
+   for(let j=0;j<=np;j++){const ph=j/np*Math.PI*.5;for(let i=0;i<=nt;i++){const th=i/nt*TAU,w=1+.07*Math.sin(th*5+j)+.05*Math.sin(th*11-j*2),x=CX+(AX+1.4)*Math.cos(th)*Math.cos(ph)*w,z=CZ+(AZ+1.4)*Math.sin(th)*Math.cos(ph)*w,y=FY-1.6+(13+.8*Math.sin(th*3))*Math.sin(ph)+(j===0?0:.5*Math.sin(th*7+j*1.3));
+     P.push(x,y,z);const v=glow(x,y,z);let r=.17,g=.19,b=.25;if(v>.4){const k=(v-.4)*3;g+=.5*k;b+=.45*k;r+=.04*k}else if(v<-.55){const k=(-.55-v)*3;r+=.4*k;g+=.15*k;b+=.55*k}
+     c.setRGB(r,g,b);const nx=-(x-CX)/AX,nz=-(z-CZ)/AZ,ny=-Math.sin(ph);C.push(...lit(x,y,z,nx,ny,nz,c,.85))}}
+   for(let j=0;j<np;j++)for(let i=0;i<nt;i++){const a=j*(nt+1)+i,b=a+1,d=a+nt+1,e=d+1;I.push(a,b,d,b,e,d)}
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeBoundingSphere();
+   GG.add(new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,fog:false,side:T.DoubleSide})))}
+  {const P=[],C=[],I=[],st=q2?1.4:1,nx=Math.ceil(2*(AX+2)/st),nz=Math.ceil(2*(AZ+2)/st),x0=CX-AX-2,z0=CZ-AZ-2,c=new T.Color(),idx=new Int32Array((nx+1)*(nz+1)).fill(-1);
+   for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const x=x0+i*st,z=z0+j*st;if(((x-CX)/(AX+1.6))**2+((z-CZ)/(AZ+1.6))**2>1.12)continue;const y=inG(x,z)?gfloor(x,z):FY-.2,e=lag(x,z);
+    const sand=e>1.15,k=.5+.5*Math.sin(x*1.3)*Math.sin(z*.9);if(sand)c.setRGB(.42+.06*k,.36+.05*k,.26+.04*k);else c.setRGB(.16,.22+.05*k,.24+.05*k);idx[j*(nx+1)+i]=P.length/3;P.push(x,y,z);C.push(...lit(x,y,z,0,1,0,c,.9))}
+   for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=idx[j*(nx+1)+i],b=idx[j*(nx+1)+i+1],d=idx[(j+1)*(nx+1)+i],e=idx[(j+1)*(nx+1)+i+1];if(a<0||b<0||d<0||e<0)continue;I.push(a,d,b,b,d,e)}
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeBoundingSphere();
+   GG.add(new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,fog:false,side:T.DoubleSide})))}
+  const WATER=new T.Mesh(new T.CircleGeometry(1,q2?28:44),new T.MeshBasicMaterial({color:'#2fb8a8',transparent:true,opacity:.62,depthWrite:false,fog:false}));
+  WATER.rotation.x=-Math.PI/2;WATER.scale.set(LRX*1.02,LRZ*1.02,1);WATER.position.set(LX,FY-.35,LZ);GG.add(WATER);
+  // ---- the galleon: Captain Seaweed's old ship, the Sea Biscuit, run aground in the lagoon long ago ----
+  const K=bake(),W=(lx,lz)=>[SX+lx,SZ+lz],HB=FY-1.25,HW='#4a3423',HT='#6a4a30',GLD='#c9962f',KELP='#2f5a3a';
+  K.add(HW,hullPart(-9.8,.35,FY+.9,DECK+.9,-6,5.2,HB+.4,DECK+.1),SX,0,SZ);
+  K.add(HW,hullPart(-6,5.2,HB+.4,DECK+.1,7,5.7,HB,DECK),SX,0,SZ);
+  K.add(HW,hullPart(7,5.7,HB,DECK,10.2,5.1,HB+.6,DECK+.15),SX,0,SZ);
+  K.add(GLD,hullPart(-9.85,.45,DECK+.55,DECK+.75,-6,5.32,DECK-.25,DECK-.08),SX,0,SZ);
+  K.add(GLD,hullPart(-6,5.32,DECK-.25,DECK-.08,10.25,5.25,DECK-.2,DECK-.03),SX,0,SZ);
+  K.add(KELP,hullPart(-6,5.26,HB+.38,HB+1.1,10.2,5.16,HB+.55,HB+1.1),SX,0,SZ);
+  for(let lx=-4.5;lx<6.6;lx+=2.2)for(const s of[-1,1])K.add('#151210',BOX(.6,.45,.08),SX+lx,DECK-1.05,SZ+s*2.86);
+  K.add('#8a6a48',BOX(16.6,.14,5.2),SX+1.5,DECK-.07,SZ);K.add('#8a6a48',hullPart(-9.4,.3,DECK-.14,DECK+.02,-6.7,5.0,DECK-.14,DECK),SX,0,SZ);
+  for(let lx=-6.5;lx<9.8;lx+=.62)K.add('#6e5238',BOX(.03,.02,5.1),SX+lx,DECK+.005,SZ);
+  // rails, with a gap for the gangplank on the shore side
+  for(const s of[-1,1]){const seg=s>0?[[-6.4,-3.8],[-2.2,6.6]]:[[-6.4,6.6]];for(const[a,b]of seg){K.add(HT,BOX(b-a,.12,.14),SX+(a+b)/2,DECK+.9,SZ+s*2.62);for(let lx=a;lx<=b+.01;lx+=1.1)K.add(HT,BOX(.12,.9,.12),SX+lx,DECK+.45,SZ+s*2.62)}
+   K.add(HT,BOX(3.9,.12,.14),SX-8.1,DECK+1.1,SZ+s*1.45,s*-.62)}
+  // the captain's cabin at the stern, door facing the bow, lanterns on the corners
+  K.add('#5a3e28',BOX(3.6,2.5,5.2),SX+8.4,DECK+1.25,SZ);K.add(GLD,BOX(3.8,.2,5.4),SX+8.4,DECK+2.55,SZ);K.add('#3a281a',BOX(3.7,.25,5.3),SX+8.4,DECK+2.75,SZ);
+  K.add('#1b130d',BOX(.06,1.8,1.1),SX+6.58,DECK+.9,SZ);K.add(GLD,BOX(.07,.12,.12),SX+6.55,DECK+.9,SZ+.35);
+  for(const s of[-1,1]){K.add('#ffcf6a',BOX(.3,.42,.3),SX+6.4,DECK+2.2,SZ+s*2.2,0,0,0,null,true);K.add('#2a2a2a',BOX(.36,.06,.36),SX+6.4,DECK+2.44,SZ+s*2.2);K.add('#e0b050',BOX(.5,.5,.06),SX+8.4,DECK+1.5,SZ+s*2.62,0,0,0,null,true)}
+  K.add('#ffcf6a',BOX(.3,.42,.3),SX-6,DECK+2.2,SZ,0,0,0,null,true);K.add(HT,CYL(.05,.05,1.8,6),SX-6,DECK+1.1,SZ);
+  // masts, yards, the bowsprit and a stern lamp
+  const MASTS=[[-4,10.5],[1,12.5],[8.4,8.6]];
+  for(const[lx,h]of MASTS){const y0=lx>7?DECK+2.85:DECK;K.add('#5c4430',CYL(.2,.26,h,8),SX+lx,y0+h/2,SZ);K.add(HT,BOX(.7,.35,.7),SX+lx,y0+h*.82,SZ);
+   for(const f of[.38,.72])K.add('#5c4430',CYL(.09,.09,f<.5?5.6:4.2,6),SX+lx,y0+h*f,SZ,0,Math.PI/2)}
+  K.add('#5c4430',CYL(.1,.16,5.5,6),SX-11.3,DECK+2.2,SZ,0,0,1.1);
+  // the gangplank from the beach up to the deck
+  const GPX=SX-3,GZ0=SZ+9.2,GZ1=SZ+2.7,GLEN=Math.hypot(GZ0-GZ1,DECK-FY-.05);K.add('#7a5a3c',BOX(1.25,.12,GLEN),GPX,(DECK+FY+.05)/2,(GZ0+GZ1)/2,0,Math.atan2(DECK-FY-.05,GZ0-GZ1));
+  for(let k=1;k<9;k++){const t=k/9;K.add('#5a4230',BOX(1.2,.06,.06),GPX,FY+.05+t*(DECK-FY-.05)+.09,GZ0-t*(GZ0-GZ1))}
+  // the beach: barrels, crates, a rowboat, scattered coins, crystals in the walls, a rope from the roof
+  for(const[x,z,r]of[[3094,1656,0],[3095.2,1657.1,.4],[3112.6,1655,0],[3113.4,1656.4,.9]]){K.add('#6b4a2c',CYL(.42,.38,.95,10),x,gfloor(x,z)+.47,z,r);K.add('#2b2b2b',CYL(.44,.44,.06,10),x,gfloor(x,z)+.72,z)}
+  for(const[x,z,r]of[[3110.8,1659.6,.3],[3111.6,1660.4,.8],[3097,1660.8,1.2]])K.add('#7a5a38',BOX(.9,.8,.9),x,gfloor(x,z)+.4,z,r);
+  {const bx=3091.5,bz=1653.5,y=gfloor(bx,bz);K.add('#7a3b28',hullPart(-1.8,.2,y+.25,y+.8,0,1.3,y+.05,y+.65),bx,0,bz,.5);K.add('#7a3b28',hullPart(0,1.3,y+.05,y+.65,1.6,1.1,y+.15,y+.7),bx,0,bz,.5);K.add('#a07850',BOX(.9,.06,.35),bx,y+.6,bz,.5)}
+  for(let i=0;i<40;i++){const a=rr()*TAU,r=rr()*3.2,x=SX+4.6+Math.cos(a)*r*.5,z=SZ+Math.sin(a)*r*.6;if(Math.abs(z-SZ)>2.3)continue;K.add('#f2c94c',CYL(.09,.09,.025,7),x,DECK+.02+rr()*.03,z,0,(rr()-.5)*.4,0,null,true)}
+  for(let i=0;i<26;i++){const a=rr()*TAU,x=3098+Math.cos(a)*rr()*7,z=1658+Math.sin(a)*rr()*5;if(!inG(x,z)||lag(x,z)<1.2)continue;K.add('#e8b93c',CYL(.09,.09,.025,7),x,gfloor(x,z)+.02,z,0,(rr()-.5)*.4,0,null,true)}
+  for(let i=0;i<(q2?14:22);i++){const th=i/(q2?14:22)*TAU+rr()*.2,ph=.15+rr()*.5,x=CX+(AX+.3)*Math.cos(th)*Math.cos(ph),z=CZ+(AZ+.3)*Math.sin(th)*Math.cos(ph),y=FY-1+12*Math.sin(ph);
+   K.add(i%2?'#c78bff':'#7ff6e0',new T.OctahedronGeometry(.35,0),x,y,z,rr()*3,rr()*3,0,[1,1.8,1],true)}
+  const ROPE={x:3108.4,z:1667.6};K.add('#b59a6a',CYL(.06,.06,13,6),ROPE.x,FY+5.6,ROPE.z);for(let y=FY+.6;y<FY+6;y+=.7)K.add('#a08458',new T.SphereGeometry(.1,6,4),ROPE.x,y,ROPE.z);
+  // the crawl hole back to the cavern, with the rubble you dug out
+  {const hx=ARRIVE.x,hz=CZ+AZ+.2,y=gfloor(hx,hz-1.5);K.add('#07090c',new T.CircleGeometry(1.2,16),hx,y+1.05,hz,Math.PI,0,0,[1,.8,1],true);
+   for(let i=0;i<12;i++){const r=.3+rr()*.5,a=rr()*Math.PI;K.add(i%3?'#4d5361':'#3a3e4a',new T.IcosahedronGeometry(r,0),hx+Math.cos(a)*(1.3+rr()*.8),y+r*.5+rr()*.3,hz-.4-rr()*1.2,rr()*3,rr()*3)}}
+  K.build(GG,.6);
+  // sails and Captain Seaweed's flag (canvas, original art: a green kelp curl and three bubbles on black)
+  const sailT=cnv(128,128,(x,w,h)=>{x.fillStyle='#d9cfae';x.beginPath();x.moveTo(0,0);x.lineTo(w,0);x.lineTo(w,h*.82);for(let i=8;i>=0;i--)x.lineTo(i/8*w,h*(.7+.28*((i*37)%7)/7));x.closePath();x.fill();
+   const gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(60,70,50,0)');gr.addColorStop(1,'rgba(60,70,50,.45)');x.fillStyle=gr;x.fillRect(0,0,w,h);x.globalCompositeOperation='destination-out';
+   for(const[a,b,r]of[[30,40,7],[88,60,10],[60,92,6],[100,24,5]]){x.beginPath();x.arc(a,b,r,0,TAU);x.fill()}x.globalCompositeOperation='source-over';x.strokeStyle='rgba(90,80,60,.6)';x.lineWidth=2;for(let i=1;i<4;i++){x.beginPath();x.moveTo(i*w/4,0);x.lineTo(i*w/4,h*.8);x.stroke()}});
+  const sailM=new T.MeshBasicMaterial({map:sailT,alphaTest:.5,side:T.DoubleSide,color:'#9c9684',fog:false});
+  for(const[lx,h]of MASTS){const y0=lx>7?DECK+2.85:DECK;for(const[f0,f1,wd]of[[.38,.72,lx>7?3.6:4.8],[.72,.95,lx>7?2.6:3.6]]){const sh=h*(f1-f0)-.25,g=new T.PlaneGeometry(wd,sh,6,4),p=g.attributes.position;
+    for(let i=0;i<p.count;i++){const u=p.getX(i)/wd,v=p.getY(i)/sh;p.setZ(i,.5*(1-4*u*u)*(1-v*v)*.9)}g.computeVertexNormals();const m=new T.Mesh(g,sailM);m.rotation.y=Math.PI/2;m.position.set(SX+lx-.15,y0+h*(f0+f1)/2-.1,SZ);GG.add(m)}}
+  const flagT=cnv(128,80,(x,w,h)=>{x.fillStyle='#14181a';x.fillRect(0,0,w,h);x.strokeStyle='#5fd17a';x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(30,64);x.bezierCurveTo(20,30,62,24,58,44);x.bezierCurveTo(55,58,38,52,44,40);x.stroke();
+   x.strokeStyle='#d8f0ff';x.lineWidth=3;for(const[a,b,r]of[[82,30,9],[100,48,6],[86,58,4]]){x.beginPath();x.arc(a,b,r,0,TAU);x.stroke()}});
+  const FLAG=new T.Mesh(new T.PlaneGeometry(1.8,1.1,6,1),new T.MeshBasicMaterial({map:flagT,side:T.DoubleSide,color:'#a8a8a8',fog:false}));FLAG.position.set(SX+1+.95,DECK+12.5+.4,SZ);GG.add(FLAG);
+  // the treasure chest on deck, in front of the cabin: its lid opens on a hinge
+  const CH={x:SX+4.6,z:SZ,y:DECK};const CHG=new T.Group();CHG.position.set(CH.x,CH.y,CH.z);GG.add(CHG);
+  {const k=bake();k.add('#6b4423',BOX(.9,.62,1.25),CH.x,CH.y+.31,CH.z);for(const dz of[-.45,0,.45])k.add(GLD,BOX(.94,.66,.08),CH.x,CH.y+.31,CH.z+dz);k.add('#e7c160',BOX(.06,.2,.16),CH.x-.47,CH.y+.5,CH.z,0,0,0,null,true);k.build(GG,.7)}
+  const LID=new T.Group();LID.position.set(CH.x+.45,CH.y+.62,CH.z);GG.add(LID);
+  {const k=bake();const lg=new T.CylinderGeometry(.45,.45,1.25,12,1,false,0,Math.PI);k.add('#7a4e28',lg,-.45,0,0,Math.PI/2,0,Math.PI/2);for(const dz of[-.45,0,.45])k.add(GLD,new T.CylinderGeometry(.47,.47,.08,12,1,false,0,Math.PI),-.45,0,dz,Math.PI/2,0,Math.PI/2);k.build(LID,.75)}
+  const GOLD=new T.Group();GG.add(GOLD);{const k=bake();for(let i=0;i<34;i++)k.add(i%5?'#f6cf55':'#7fe0ff',i%5?CYL(.1,.1,.03,7):new T.OctahedronGeometry(.08,0),CH.x+(rr()-.5)*.7,CH.y+.6+rr()*.12,CH.z+(rr()-.5)*1.05,rr()*3,(rr()-.5)*.6,0,null,true);k.build(GOLD)}
+  const SHINE=new T.Mesh(new T.CylinderGeometry(.3,.75,4,12,1,true),new T.MeshBasicMaterial({color:'#ffe08a',transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,fog:false,blending:T.AdditiveBlending}));SHINE.position.set(CH.x,CH.y+2.6,CH.z);GG.add(SHINE);
+  // walls, hull and cabin you can't walk through (they sit 30 m under the field, so nothing up top bumps them)
+  const wcol=(x,z,hw,hd,top,bot,a=0)=>{const o={type:'b',x,z,c:Math.cos(a),s:-Math.sin(a),hw,hd,top,bot};addCollider(o);COLS.push(o);return o};
+  {const n=48;for(let i=0;i<n;i++){const t0=i/n*TAU,t1=(i+1)/n*TAU,x0=CX+AX*.97*Math.cos(t0),z0=CZ+AZ*.97*Math.sin(t0),x1=CX+AX*.97*Math.cos(t1),z1=CZ+AZ*.97*Math.sin(t1),L=Math.hypot(x1-x0,z1-z0);
+    wcol((x0+x1)/2,(z0+z1)/2,L/2+.2,.2,FY+14,FY-6,-Math.atan2(z1-z0,x1-x0))}}
+  wcol(SX+1.5,SZ,8.6,2.85,DECK-.05,FY-4);wcol(SX-8,SZ,1.9,1.4,DECK-.05,FY-4);wcol(SX+8.4,SZ,1.85,2.65,DECK+2.9,DECK-.6);wcol(CH.x,CH.z,.5,.68,DECK+.66,DECK-.4);
+  for(const[lx]of MASTS)if(lx<7){const o={type:'c',x:SX+lx,z:SZ,r:.3,top:DECK+12,bot:DECK-.4};addCollider(o);COLS.push(o)}
+  for(const s of[-1,1]){const seg=s>0?[[-6.4,-3.8],[-2.2,6.6]]:[[-6.4,6.6]];for(const[a,b]of seg)wcol(SX+(a+b)/2,SZ+s*2.62,(b-a)/2,.1,DECK+.95,DECK-.3)}
+  PLATS.push({fn:(x,z,y)=>{if(!UWH.on||x<SX-10||x>SX+7||z<SZ-3||z>SZ+10)return -1e9;const lx=x-SX,lz=z-SZ;
+   if(Math.abs(x-GPX)<.7&&z>GZ1-.1&&z<GZ0+.3){const t=Math.max(0,Math.min(1,(GZ0-z)/(GZ0-GZ1))),h=FY+.05+t*(DECK-FY-.05)+.06;if(y===undefined||h<y+1)return h}
+   const hw=lx<-6?2.5*Math.max(0,(lx+9.6)/3.6):2.55;if(lx>-9.6&&lx<6.6&&Math.abs(lz)<hw&&(y===undefined||DECK<y+1.2))return DECK;return -1e9}});
+  // ---- getting in and out ----
+  if(SAVE.open){LID.rotation.z=-1.9}else GOLD.visible=false;
+  const TPX={t:0,go:null};function tp(fn){fadeTo(true);TPX.t=.45;TPX.go=fn}
+  function place(x,z,yaw){PL.p.set(x,groundH(x,z),z);PL.vx=PL.vz=PL.vy=0;PL.yaw=yaw}
+  function toGrotto(){tp(()=>{S29.setCave(true);place(ARRIVE.x,ARRIVE.z,Math.PI);sfx('cp',.6);if(!SAVE.seen){SAVE.seen=1;keep();showMissionCard('The Lost Galleon','A hidden sea grotto, and an old ship that’s been waiting a very long time')}})}
+  function toRockfall(){tp(()=>{S29.setCave(true);place(FRONT.x,FRONT.z,0);sfx('cp',.6)})}
+  const API={on:false,prompt:null,act:null},STEPS=['Ride Ray’s old service lift down to the rockfall','Dig through the rockfall','Splat Captain Seaweed’s crew on the galleon','Splat Captain Seaweed','Open the treasure chest on the galleon','Treasure found!'];
+  const NCREW=6,Q=S29.Q,qs=l=>crewSay(Q.name,l,Q.col,true);
+  function dig(A){A.dig=(A.dig||0)+1;sfx('splat',.9);for(let i=0;i<5;i++)puff(E0.x+(rr()-.5)*2,FY+.6+rr()*1.4,E0.z+1+rr(),'#8a8f9a',1.2,.9,.8);
+   if(A.dig>=3){SAVE.dug=1;keep();sfx('boom',.6);qs('You did it! Through you go. Mind Captain Seaweed’s crew, they’re a grumpy bunch.');A.st=2;A.goT=.7;missionHud()}else{toast(['Crunch! The rocks shift.','Almost! One more good dig.'][A.dig-1]);missionHud()}}
+  function spawnCrew(A){if(A.spawned)return;A.spawned=1;A.got=0;A.crew=[];
+   for(const[x,z]of[[SX-6.5,SZ+.8],[SX-1.5,SZ-1.2],[SX+2.6,SZ+1.4],[SX-8,SZ+15],[SX+6,SZ+13],[SX+11,SZ+17.5]]){const y=surfaceY(x,z,DECK+1);const E=spawnPirate(x,z,{mission:A.id,sea:true,nades:A.crew.length===1,at:{x,z,y}});if(E)A.crew.push(E)}A.count=A.crew.length}
+  function spawnBoss(A){if(A.boss)return;const x=SX+5.8,z=SZ,E=spawnPirate(x,z,{mission:A.id,boss:true,at:{x,z,y:DECK}});if(!E){A.st=4;return}E.hp=E.max=12;E.nades=3;A.boss=E;bossHud(E);
+   crewSay('Captain Seaweed','My crew! My lovely ship! My TREASURE! Nobody touches the Sea Biscuit’s gold!','#5fd17a',true);showMissionCard('Captain Seaweed!','He bursts out of the cabin to guard his treasure')}
+  function openChest(A){if(A.open)return;A.open=1;A.openT=0;SAVE.open=1;keep();sfx('win',.9);for(let i=0;i<10;i++)puff(CH.x+(rr()-.5),CH.y+1+rr(),CH.z+(rr()-.5),i%3?'#ffd77a':'#7ff6e0',1,1.2,1.4);
+   qs('Captain Seaweed’s treasure! That’s '+money(STORY.BIG.galleon||storyPay('galleon'))+' toward The Box!');A.doneT=2.2}
+  function start(A,M){A.st=0;A.dig=0;A.spawned=0;A.open=0;A.boss=null;A.crew=[];A.got=0;A.count=NCREW;LID.rotation.z=0;GOLD.visible=false;SHINE.material.opacity=0;
+   if(S29.GS.t<1){S29.GS.t=1}crewSay('Ray','Quill fixed up the old service lift. It goes right down to the rockfall past the stone gate. Hold on tight!','#7ab0e0',true);
+   tp(()=>{S29.setCave(true);place(FRONT.x,FRONT.z,Math.PI);sfx('cp',.6);A.st=1;missionHud();qs(SAVE.dug?'The tunnel’s still open. Crawl through, the galleon’s waiting.':'Here it is. I hear that ship creaking on the other side. Dig!')})}
+  function tick(A,dt){if(A.goT>0){A.goT-=dt;if(A.goT<=0)toGrotto()}if(TPX.go)return;
+   if(A.st>=1&&!UWH.on){missionFail('You climbed out of the Underworld. Start The Lost Galleon again by the bunker; the tunnel stays dug.');return}
+   const me=ME();if(!me)return;const inGr=inG(me.p.x,me.p.z);
+   if(A.st===2&&inGr)spawnCrew(A);
+   if(A.st===2&&A.spawned&&(A.got>=A.count||A.crew.every(E=>E.dead>0||!OPEN.pirates.includes(E)))){A.st=3;spawnBoss(A);missionHud()}
+   if(A.st===3&&A.boss&&(A.boss.dead>0||!OPEN.pirates.includes(A.boss))){A.st=4;missionHud();qs('He jumped overboard! Quick, the chest on the deck!')}
+   if(A.open){A.openT+=dt;LID.rotation.z=-Math.min(1.9,A.openT*2.4);GOLD.visible=true;SHINE.material.opacity=.35+.15*Math.sin(A.openT*5);A.doneT-=dt;if(A.doneT<=0&&A.st===4){A.st=5;missionDone()}}
+   if(A.st!==A.hs){A.hs=A.st;missionHud()}}
+  function hud(A){const s=A.st||0;return s===1?(SAVE.dug?'Crawl through the rockfall to the grotto':`${STEPS[1]} (${A.dig||0}/3)`):s===2?`${STEPS[2]} (${Math.min(A.got||0,A.count||NCREW)}/${A.count||NCREW})`:STEPS[Math.min(5,s)]}
+  function clean(A){for(const E of(A.crew||[]).concat(A.boss?[A.boss]:[])){drop(E.n.g);const i=TARGETS.indexOf(E.tgt);if(i>=0)TARGETS.splice(i,1);const j=OPEN.pirates.indexOf(E);if(j>=0)OPEN.pirates.splice(j,1)}A.crew=[];if(A.boss)bossHud(null);A.boss=null;
+   if(!A.open){LID.rotation.z=SAVE.open?-1.9:0;GOLD.visible=!!SAVE.open}SHINE.material.opacity=0}
+  // prompts in the cavern go through Build 29's prompt, so this one wins down here
+  function promptTick(){API.on=false;API.prompt=null;API.act=null;GG.visible=UWH.on;if(!UWH.on||!PL||PCAR||PL.dead>0)return;const A=OPEN.active,mine=A&&A.type==='galleon';
+   if(Math.hypot(PL.p.x-E0.x,PL.p.z-E0.z)<3.6){
+    if(SAVE.dug){API.prompt='Crawl through to the galleon';API.act=()=>{if(mine&&A.st<2){A.st=2;missionHud()}toGrotto()}}
+    else if(mine&&A.st===1){API.prompt=`Dig through the rockfall (${(A.dig||0)+1}/3)`;API.act=()=>dig(A)}
+    else{API.prompt='Listen at the rockfall';API.act=()=>{sfx('beep',.3);showMissionCard('Behind the rockfall',OPEN.done&&OPEN.done.bunker?'A slow wooden creak, like an old ship. Start The Lost Galleon by the bunker to dig through.':'A slow wooden creak, like an old ship rocking on the tide.')}}}
+   else if(inG(PL.p.x,PL.p.z)){
+    if(Math.hypot(PL.p.x-ARRIVE.x,PL.p.z-(ARRIVE.z+3.6))<2.2){API.prompt='Crawl back to the cavern';API.act=toRockfall}
+    else if(!mine&&Math.hypot(PL.p.x-ROPE.x,PL.p.z-ROPE.z)<1.6){API.prompt='Climb Quill’s rope up to the bunker';API.act=()=>S29.toBunker()}
+    else if(mine&&A.st===4&&!A.open&&Math.hypot(PL.p.x-CH.x,PL.p.z-CH.z)<2.2&&PL.p.y>DECK-.6){API.prompt='Open the treasure chest';API.act=()=>openChest(A)}
+    else if(mine&&A.st<4&&Math.hypot(PL.p.x-CH.x,PL.p.z-CH.z)<2.2&&PL.p.y>DECK-.6){API.prompt='The chest is locked tight';API.act=()=>toast('Splat Captain Seaweed’s crew first. He has the key!')}}
+   API.on=!!API.act}
+  function frame(dt){if(TPX.t>0){TPX.t-=dt;if(TPX.t<=0&&TPX.go){const f=TPX.go;TPX.go=null;f();fadeTo(false)}}promptTick()}
+  {const dT=Object.getOwnPropertyDescriptor(S29,'talkable'),dP=Object.getOwnPropertyDescriptor(S29,'prompt'),i0=S29.interact;
+   Object.defineProperty(S29,'talkable',{get(){return API.on||dT.get.call(S29)},configurable:true});Object.defineProperty(S29,'prompt',{get(){return API.on?API.prompt:dP.get.call(S29)},configurable:true});
+   S29.interact=function(){if(API.on){if(API.act)API.act()}else i0.call(S29)}}
+  return{start,tick,hud,clean,frame,inG,gfloor,SAVE,CH,ROPE,ARRIVE,FRONT,GG,SX,SZ,DECK,toGrotto,toRockfall,get api(){return API}}})();
+
+ // ---- story beats ----
+ function intro(){if(OWNER)return;factCard('The story · Save The Box','Champ and Offie owe granddad Tad $500K',STORY.PART2?`Tad is Chad and Brad’s grumpy granddad, and if the loan isn’t paid by the end of summer he takes The Box. Win back the island on missions, raid his boathouse for the racing engine, then win the $100K Mishoon Regatta.`:`Tad is Chad and Brad’s grumpy granddad, and if the loan isn’t paid by the end of summer he takes The Box. Win back the island mission by mission, find the lost galleon’s treasure under Tom Nevers, earn the $500K and pay him off at The Box.`,11000)}
+ function after(A){if(!OWNER&&!API.told&&CASH>=DEBT&&!(STORY.PART2&&A.id==='regatta')){API.told=1;setTimeout(()=>{if(!OWNER)factCard('The story · Save The Box','You have the $500K!','Head to the door of The Box and pay off granddad Tad before the end of summer.',9000)},4200)}if(A.id==='boathouse'&&ENG.parent)ENG.parent.remove(ENG);if(A.id==='regatta'&&!OWNER){if(CASH>=DEBT)setTimeout(()=>{if(!OWNER&&CASH>=DEBT)payTad()},4800);else setTimeout(()=>factCard('Almost there','The Box needs '+money(DEBT-CASH)+' more','Finish more missions and Box deliveries, then pay off Tad at the door of The Box.',8000),4800)}}
+
+ const _vis=()=>{const me=ME();if(!me)return;BG.visible=Math.hypot(me.p.x-BH.x,me.p.z-BH.z)<600};
+ function openTick(dt){API.talkable=false;API.prompt=null;API.act=null;const me=ME();_vis();if(GAL)GAL.frame(dt);
+  if(!API.intro){API.introT+=dt;if(API.introT>2.5){API.intro=1;intro()}}
+  const d=tadTick(dt,me);if(!PL||PCAR||PL.dead>0)return;
+  const A=OPEN.active;if(A&&A.type==='boathouse'&&A.stage===2&&Math.hypot(PL.p.x-STAND[0],PL.p.z-STAND[1])<2.6){API.prompt='Grab Tad’s racing engine';API.act=grab}
+  else if(d<4){API.prompt='Talk to Granddad Tad';API.act=()=>crewSay('Granddad Tad',TAD.lines[TAD.i++%TAD.lines.length],TAD.col,true)}
+  API.talkable=!!API.act}
+ return{openTick,spot,locked,lockMsg,GAL,galStart:(A,M)=>GAL&&GAL.start(A,M),galTick:(A,dt)=>GAL&&GAL.tick(A,dt),galHud:A=>GAL?GAL.hud(A):'',galClean:A=>GAL&&GAL.clean(A),raidStart,raidTick,raidHud,raidClean,raceStart,raceTick,raceHud,raceClean,after,intro,get talkable(){return API.talkable},get prompt(){return API.prompt},interact(){if(API.act)API.act()},
+  BH,ENG,STAND,TAD,START,GATES,LEGS,CG,RACERS,COLS,grab}})();
 const MISSIONS=[
  {id:'jetties',name:'Pirates at the Jetties',type:'turf',ll:[41.2962,-70.1052],count:6,desc:'The Coatue Pirates took over Jetties Beach. Splat 6 of them.'},
  {id:'raid',name:'Harbor Raid',type:'boats',count:4,desc:'Grab a boat at the town pier and sink 4 pirate boats. Watch out for orcas.'},
@@ -7323,10 +7626,13 @@ const MISSIONS=[
  {id:'derby',name:'Home Run Derby',type:'derby',at:'derby',desc:'Coach Dee rolled the old pitching machine out at Tom Nevers Field. Hit 3 home runs over the fence in 10 pitches. Swing when the ball gets to the plate.'},
  {id:'tnfield',name:'Field Day',type:'turf',at:'tnfield',count:8,sea:true,nades:true,desc:'Captain Seaweed’s crew dug in at the Tom Nevers ballfields and the old Navy base. Splat 8 of them.'},
  {id:'bunker',name:'Under Tom Nevers',type:'bunker',at:'bunker',desc:'Ray still has the key to the old Kennedy bunker in the mound at Tom Nevers. Get inside, find the way down, cross the glowing cavern and play the whale’s song on the bone organ.'},
+ {id:'galleon',name:'The Lost Galleon',type:'galleon',at:'galleon',lock:true,desc:'Past the stone gate under Tom Nevers, something creaks behind the rockfall. Ride Ray’s old service lift down, dig through, splat Captain Seaweed’s crew and open the treasure chest on his lost galleon. The big payday for saving The Box.'},
  {id:'planes',name:'Plane Spotter',type:'planes',at:'planes',desc:'Juno is filling a plane-spotting notebook at Nobadeer Beach, where the island planes come in low over the sand to land at the airport. Snap 3 planes as they fly over.'},
  {id:'tailgate',name:'Tailgate Takeover',type:'turf',prep:true,at:'tailgate',count:8,nades:true,desc:'Chad and Brad’s crew drove their green wagon onto Nobadeer and took over everybody’s tailgates. Splat 8 of them.'},
+ ...(STORY.PART2?[{id:'boathouse',name:'Boathouse Raid',type:'boathouse',at:'boathouse',desc:'It’s the night before the Mishoon Regatta. Granddad Tad built Chad and Brad a racing engine and locked it in his boathouse on the harbor. Splat his guards, grab the engine and get it to your crew’s boat at the town pier.'},
+ {id:'regatta',name:'Mishoon Regatta',type:'regatta',at:'regatta',lock:true,desc:'The island’s big end-of-summer boat race. Grab a boat, line up at the start and beat Chad and Brad around the harbor buoys. First place wins $100K, enough to save The Box.'}]:[]),
  {id:'deliver',name:'Box Delivery',type:'deliver',repeat:true,desc:'Run a hot order from The Box to a house across the island. Faster pays more, but speed where a cop can see you and you get pulled over.'}];
-function missionPos(M){if(M.at&&S31){const s=S31.spot(M.at);if(s)return s}if(M.at&&S29){const s=S29.spot(M.at);if(s)return s}if(M.at&&S27){const s=S27.spot(M.at);if(s)return s}if(M.type==='kraken'&&DEEPV)return DEEPV.krakenSpot();if(M.type==='subwar'&&S30)return S30.spot();if(M.at&&S24){const s=S24.spot(M.at);if(s)return s}if(M.at&&M.at!=='box'&&S23){const s=S23.spot(M.at);if(s)return s}if(M.type==='boats')return[HARBOR.shore[0]-4,HARBOR.shore[1]+2];if(M.type==='heist')return[HARBOR.shore[0]-5,HARBOR.shore[1]-9];
+function missionPos(M){if(M.at&&S32){const s=S32.spot(M.at);if(s)return s}if(M.at&&S31){const s=S31.spot(M.at);if(s)return s}if(M.at&&S29){const s=S29.spot(M.at);if(s)return s}if(M.at&&S27){const s=S27.spot(M.at);if(s)return s}if(M.type==='kraken'&&DEEPV)return DEEPV.krakenSpot();if(M.type==='subwar'&&S30)return S30.spot();if(M.at&&S24){const s=S24.spot(M.at);if(s)return s}if(M.at&&M.at!=='box'&&S23){const s=S23.spot(M.at);if(s)return s}if(M.type==='boats')return[HARBOR.shore[0]-4,HARBOR.shore[1]+2];if(M.type==='heist')return[HARBOR.shore[0]-5,HARBOR.shore[1]-9];
  let q=M.type==='hold'?[HARBOR.shore[0]-30,HARBOR.shore[1]+4]:M.at==='box'?[HUB.cb.front[0],HUB.cb.front[1]]:null;if(q){for(let r=0;r<200;r+=4){for(let a=0;a<TAU;a+=.5){const x=q[0]+Math.cos(a)*r,z=q[1]+Math.sin(a)*r;if(!isWater(x,z,.2)&&!pointInCollider(x,z)&&(M.type!=='hold'||r>0||1))return[x,z]}}return q}if(M.type==='drive'){const s=HUB.spawn,h=s.h+Math.PI;return[s.x+Math.sin(h)*30,s.z+Math.cos(h)*30]}let p=M.type==='deliver'?[HUB.cb.deck[0],HUB.cb.deck[1]]:LL(M.ll[0],M.ll[1]);
  for(let r=0;r<200;r+=6){let ok=null;for(let a=0;a<TAU;a+=.5){const x=p[0]+Math.cos(a)*r,z=p[1]+Math.sin(a)*r;if(!isWater(x,z,.2)&&!pointInCollider(x,z)){ok=[x,z];break}}if(ok)return ok}return p}
 function buildMarkers(){OPEN.markers.forEach(m=>drop(m.g));OPEN.markers=MISSIONS.map(M=>{const p=missionPos(M),g=new T.Group();g.position.set(p[0],surfaceY(p[0],p[1]),p[1]);scene.add(g);
@@ -7334,7 +7640,7 @@ function buildMarkers(){OPEN.markers.forEach(m=>drop(m.g));OPEN.markers=MISSIONS
   const beam=new T.Mesh(new T.CylinderGeometry(.8,.8,60,10,1,true),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.12,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));beam.position.y=30;g.add(beam);
   const lbl=new T.Sprite(new T.SpriteMaterial({map:textTex([{t:M.name.toUpperCase(),f:'bold 54px Anton, Impact, sans-serif',y:48}],1024,96,{color:'#fff4d6'}),depthWrite:false,transparent:true}));lbl.scale.set(18,1.7,1);lbl.position.y=6.5;g.add(lbl);
   return{M,g,cyl,x:p[0],z:p[1]}})}
-function missionStart(M){if(coopGuest()){toast('Your friend starts the missions while you play together');return}const mk2=OPEN.markers.find(m=>m.M===M);OPEN.active={id:M.id,type:M.type,name:M.name,count:M.count||0,got:0,t:0,limit:M.limit||0};
+function missionStart(M){if(M.lock&&S32&&S32.locked(M)){toast(S32.lockMsg(M));OPEN.markerCool=5;return}if(coopGuest()){toast('Your friend starts the missions while you play together');return}const mk2=OPEN.markers.find(m=>m.M===M);OPEN.active={id:M.id,type:M.type,name:M.name,count:M.count||0,got:0,t:0,limit:M.limit||0};
  if(M.type==='turf'){const p=[mk2.x,mk2.z];let n=0;for(let i=0;i<M.count*8&&n<M.count;i++){const a=i/M.count*TAU+rnd()*.4,r=M.prep?9+rnd()*14:22+rnd()*26;if(spawnPirate(p[0]+Math.cos(a)*r,p[1]+Math.sin(a)*r,{mission:M.id,sea:M.sea,nades:M.nades&&(!M.prep||n<2),prep:M.prep?['chad','brad','tucker','hunter'][n%4]:undefined}))n++}OPEN.active.count=n;if(M.prep){ALLY.cool=0;ALLY.wake=1}}
  const A_=OPEN.active;
  if(M.type==='chase'&&S23)S23.chaseStart(A_,M);
@@ -7342,6 +7648,9 @@ function missionStart(M){if(coopGuest()){toast('Your friend starts the missions 
  if(M.type==='derby'&&S27)S27.derbyStart(A_,M);
  if(M.type==='bunker'&&S29)S29.bunkerStart(A_,M);
  if(M.type==='planes'&&S31)S31.planesStart(A_,M);
+ if(M.type==='galleon'&&S32)S32.galStart(A_,M);
+ if(M.type==='boathouse'&&S32)S32.raidStart(A_,M);
+ if(M.type==='regatta'&&S32)S32.raceStart(A_,M);
  if(M.type==='pearls'&&DEEPV)DEEPV.pearlStart(A_);
  if(M.type==='kraken'&&DEEPV&&!DEEPV.krakenStart(A_)){OPEN.active=null;return}
  if(M.type==='subwar'&&S30&&!S30.subwarStart(A_,M)){OPEN.active=null;return}
@@ -7353,22 +7662,22 @@ function missionStart(M){if(coopGuest()){toast('Your friend starts the missions 
   Object.assign(A_,{car,bcn:beacon(s.x,s.z,'#ffcf5a','PAINT CHAD’S LAND ROVER'),stage:1,hits:0,count:M.count})}
  if(M.type==='boats'){for(let i=0;i<M.count;i++){for(let k=0;k<40;k++){const c=HARBOR.center,x=c[0]+(rnd()-.5)*700,z=c[1]+(rnd()-.5)*450;if(isWater(x,z,-2.5)){spawnPirateBoat(x,z);break}}}if(OPEN.orcas.length<3)spawnOrca(HARBOR.center[0],HARBOR.center[1],600)}
  if(M.type==='drive'){setRoute('sconset');CPVIS.forEach(v=>v.g.visible=true);OPEN.active.cp=0;updateOpenCP()}
- if(M.type==='deliver'){const D=M.local&&S23?S23.pickMail():pickDelivery();if(!D){OPEN.active=null;toast('No orders right now');return}Object.assign(OPEN.active,{dest:D,limit:D.limit,pay:D.pay,addr:D.addr});Object.assign(D,beacon(D.x,D.z,'#ffcf5a','DELIVER · '+D.addr.toUpperCase()))}
+ if(M.type==='deliver'){const D=M.local&&S23?S23.pickMail():pickDelivery();if(!D){OPEN.active=null;toast('No orders right now');return}Object.assign(OPEN.active,{dest:D,limit:D.limit,pay:D.pay*10,addr:D.addr});Object.assign(D,beacon(D.x,D.z,'#ffcf5a','DELIVER · '+D.addr.toUpperCase()))}
  OPEN.markers.forEach(m=>m.g.visible=false);sfx('go');showMissionCard(M.name,M.type==='turf'?M.desc.replace(/Splat \d+/,'Splat '+OPEN.active.count):M.type==='deliver'?`${M.kid?'Kingston needs ice cream taken to':M.local?'Hal needs this package taken to':'Deliver to'} ${OPEN.active.addr} in ${clockStr(OPEN.active.limit)} · ${money(OPEN.active.pay)}, plus a tip if it's still hot`:M.desc);missionHud()}
 function updateOpenCP(){const A=OPEN.active;CPVIS.forEach((v,i)=>{v.g.visible=!!A&&A.type==='drive'&&i>=A.cp;v.lbl.visible=A&&i===A.cp})}
 function missionDone(){const A=OPEN.active;if(!A)return;missionCleanup(A);if(A.type!=='deliver'&&!OPEN.done[A.id])earnSpecial('mission complete: '+A.name,null,4600);let pay,card,title='Mission complete';
  if(A.type==='deliver'){const left=Math.max(0,A.limit-A.t),tip=Math.round(A.pay*.6*left/A.limit/5)*5;pay=A.pay+tip;title='Order delivered';card=`${A.addr} · ${money(A.pay)}${tip?` + ${money(tip)} tip`:''}`;if(A.dest)drop(A.dest.g)}
- else{const first=!OPEN.done[A.id];OPEN.done[A.id]=true;try{localStorage.setItem('ack-missions',JSON.stringify(OPEN.done))}catch(e){}pay=first?500:150;card=`${A.name} · ${money(pay)}${first?'':' (repeat)'}`}
- OPEN.respect+=5;OPEN.active=null;addCash(pay,A.type==='deliver'?'delivery':A.name);sfx('win');showMissionCard(title,card);OPEN.markerCool=6;CPVIS.forEach(v=>v.g.visible=false);buildMarkers();missionHud()}
+ else{const first=!OPEN.done[A.id];OPEN.done[A.id]=true;try{localStorage.setItem('ack-missions',JSON.stringify(OPEN.done))}catch(e){}const sp=!SPAID[A.id];if(sp){SPAID[A.id]=1;try{localStorage.setItem('ack-storypay',JSON.stringify(SPAID))}catch(e){}}pay=sp?storyPay(A.id):1500;card=`${A.name} · ${money(pay)}${sp?'':' (repeat)'}`}
+ OPEN.respect+=5;OPEN.active=null;addCash(pay,A.type==='deliver'?'delivery':A.name);if(S32)S32.after(A);sfx('win');showMissionCard(title,card);OPEN.markerCool=6;CPVIS.forEach(v=>v.g.visible=false);buildMarkers();missionHud()}
 function missionFail(why){const A=OPEN.active;if(!A)return;missionCleanup(A);if(A.dest)drop(A.dest.g);sfx('beep');showMissionCard('Mission failed',why);OPEN.pirates.filter(e=>e.mission===A.id).forEach(e=>e.mission=null);OPEN.active=null;OPEN.markerCool=6;CPVIS.forEach(v=>v.g.visible=false);OPEN.markers.forEach(m=>m.g.visible=true);missionHud()}
 function showMissionCard(t,s){const el=$('mcard');el.querySelector('b').textContent=t;el.querySelector('span').textContent=s;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),4200)}
 function missionHud(){const el=$('obj');if(!el)return;const A=OPEN.active,list=MISSIONS.filter(m=>!m.repeat),done=list.filter(m=>OPEN.done[m.id]).length;
  if(MODE!=='open'){el.hidden=true;return}el.hidden=false;
  if(POL.jail){const J=POL.jail;el.innerHTML=`<small>Nantucket Police · Cell 2</small><b>In custody</b><span>Out in ${clockStr(J.t)} · or shoot the lock off and break out</span>`;return}
- const goal=OWNER?`<small>${money(CASH)} · you own The Box</small>`:`<small>${money(CASH)} / ${money(PRICE)} · buy The Box</small>`,bar=OWNER?'':`<i class="bar"><u style="width:${Math.min(100,CASH/PRICE*100).toFixed(1)}%"></u></i>`;
+ const goal=OWNER?`<small>${money(CASH)} · The Box is saved</small>`:`<small>${money(CASH)} / ${money(PRICE)} · save The Box</small>`,bar=OWNER?'':`<i class="bar"><u style="width:${Math.min(100,CASH/PRICE*100).toFixed(1)}%"></u></i>`;
  if(!A&&ZED.state==='wave'){el.innerHTML=`${goal}<b>Hospital outbreak</b><span>Wave ${ZED.wave+1} of 3 · ${ZED.list.filter(z=>z.dead<=0).length} zombies left</span>`;return}
- if(!A){el.innerHTML=`${goal}<b>Free roam</b><span>${!OWNER&&CASH>=PRICE?'You can afford it · go buy the Box!':`${done}/${list.length} missions · Box deliveries`}</span>${bar}`;return}
- const prog=A.type==='drive'?`Checkpoint ${Math.min(A.cp+1,CPS.length)}/${CPS.length} · ${fmtT(Math.max(0,A.limit-A.t)).replace(/\.\d+$/,'')} left`:A.type==='boats'?`Pirate boats sunk ${A.got}/${A.count}`:A.type==='deliver'?`${esc(A.addr)} · ${clockStr(A.limit-A.t)} left`:A.type==='hold'?`Hold the pier ${Math.floor(A.held)}/${A.secs}s${A.out>0?' · get back in the ring!':''}`:A.type==='heist'?(A.stage===2?'Take down Captain Seaweed and his crew':`Seaweed crew splatted ${A.got}/${A.count}${A.boarded?'':' · catch the Eagle by boat'}`):A.type==='kidrace'?`Flag ${Math.min(A.cp+1,A.cps.length)}/${A.cps.length} · ${clockStr(Math.max(0,A.limit-A.t))} left`:A.type==='planes'&&S31?S31.planesHud(A):A.type==='bunker'&&S29?S29.bunkerHud(A):A.type==='derby'&&S27?S27.derbyHud(A):A.type==='whale'&&S24?S24.whaleHud(A):A.type==='pearls'&&DEEPV?DEEPV.pearlHud(A):A.type==='kraken'&&DEEPV?DEEPV.krakenHud(A):A.type==='subwar'&&S30?S30.subwarHud(A):A.type==='chase'?`Chad and Brad splatted ${A.got}/2 · ${Math.round(A.left||0)} m from their Land Rover`:A.type==='prank'?(A.stage===1?`Paint on Chad’s Land Rover ${A.hits}/${A.count}`:`Preps splatted ${A.got}/${A.count}`):`${OPEN.pirates.some(e=>e.mission===A.id&&e.prep)?'Preps':'Pirates'} splatted ${A.got}/${A.count}`;
+ if(!A){el.innerHTML=`${goal}<b>Free roam</b><span>${!OWNER&&CASH>=PRICE?'You have it all · pay off Tad at The Box!':`${done}/${list.length} missions · Box deliveries`}</span>${bar}`;return}
+ const prog=A.type==='drive'?`Checkpoint ${Math.min(A.cp+1,CPS.length)}/${CPS.length} · ${fmtT(Math.max(0,A.limit-A.t)).replace(/\.\d+$/,'')} left`:A.type==='boats'?`Pirate boats sunk ${A.got}/${A.count}`:A.type==='deliver'?`${esc(A.addr)} · ${clockStr(A.limit-A.t)} left`:A.type==='hold'?`Hold the pier ${Math.floor(A.held)}/${A.secs}s${A.out>0?' · get back in the ring!':''}`:A.type==='heist'?(A.stage===2?'Take down Captain Seaweed and his crew':`Seaweed crew splatted ${A.got}/${A.count}${A.boarded?'':' · catch the Eagle by boat'}`):A.type==='kidrace'?`Flag ${Math.min(A.cp+1,A.cps.length)}/${A.cps.length} · ${clockStr(Math.max(0,A.limit-A.t))} left`:A.type==='galleon'&&S32?S32.galHud(A):A.type==='boathouse'&&S32?S32.raidHud(A):A.type==='regatta'&&S32?S32.raceHud(A):A.type==='planes'&&S31?S31.planesHud(A):A.type==='bunker'&&S29?S29.bunkerHud(A):A.type==='derby'&&S27?S27.derbyHud(A):A.type==='whale'&&S24?S24.whaleHud(A):A.type==='pearls'&&DEEPV?DEEPV.pearlHud(A):A.type==='kraken'&&DEEPV?DEEPV.krakenHud(A):A.type==='subwar'&&S30?S30.subwarHud(A):A.type==='chase'?`Chad and Brad splatted ${A.got}/2 · ${Math.round(A.left||0)} m from their Land Rover`:A.type==='prank'?(A.stage===1?`Paint on Chad’s Land Rover ${A.hits}/${A.count}`:`Preps splatted ${A.got}/${A.count}`):`${OPEN.pirates.some(e=>e.mission===A.id&&e.prep)?'Preps':'Pirates'} splatted ${A.got}/${A.count}`;
  el.innerHTML=`${goal}<b>${esc(A.name)}</b><span>${prog}</span>`}
 function missionTick(dt){const A=OPEN.active,me=ME();if(!me)return;
  if(!A){if(OPEN.markerCool>0)OPEN.markerCool-=dt;for(const m of OPEN.markers){m.cyl.rotation.y+=dt;const d=Math.hypot(me.p.x-m.x,me.p.z-m.z),dc=Math.hypot(camera.position.x-m.x,camera.position.z-m.z);m.g.children[1].material.opacity=.12*clamp((dc-3)/14,0,1);m.g.children[2].visible=dc>12;m.cyl.material.opacity=clamp((dc-3)/9,0,1)*.35;
@@ -7391,6 +7700,9 @@ function missionTick(dt){const A=OPEN.active,me=ME();if(!me)return;
   if(A.t>A.limit){missionFail('Too slow! Kingston says try again.');return}tick2()}
  if(A.type==='bunker'&&S29){S29.bunkerTick(A,dt);return}
  if(A.type==='derby'&&S27){S27.derbyTick(A,dt);return}
+ if(A.type==='galleon'&&S32){S32.galTick(A,dt);return}
+ if(A.type==='boathouse'&&S32){S32.raidTick(A,dt);return}
+ if(A.type==='regatta'&&S32){S32.raceTick(A,dt);return}
  if(A.type==='planes'&&S31){S31.planesTick(A,dt);return}
  if(A.type==='whale'&&S24){S24.whaleTick(A,dt);return}
  if(A.type==='pearls'&&DEEPV){DEEPV.pearlTick(A,dt);return}
@@ -7427,7 +7739,7 @@ function playerHit(b){if(b.owner&&b.owner.crew)return;if(ESSEX.plankOn())return;
 function updateOpen(dt){OPEN.prompt=null;ferryTick(dt);if(S30)S30.early(dt);
  // health comes back if you stay out of the paint for a while
  OPEN.sinceHit=(OPEN.sinceHit||0)+dt;if(OPEN.hp<4&&OPEN.wasted<=0&&OPEN.sinceHit>7){OPEN.hp++;OPEN.sinceHit=3.5}
- if(enterInput){enterInput=false;const pa=polAction();if(ARMS.open)shopClose();else if(POL.arrest){if(pa)pa.act()}else if(PCAR){if(PCAR.kind==='sub'&&!PCAR.canExit())DEEPV.surfaceToast();else if(PCAR.kind==='heli'&&!PCAR.canExit())toast(IS_TOUCH?'Land first: hold BRAKE to come down':TPK()?'Land first: hold ↓ to come down':'Land first: hold Shift to come down');else{const fb=PCAR.kind==='boat'&&FERRY.hullDist(PCAR.p)<12,eb=!fb&&PCAR.kind==='boat'&&ESSEX.hullDist(PCAR.p)<10;exitVehicle();if(eb&&PL&&!PCAR)ESSEX.climb();if(fb&&PL&&!PCAR){FERRY.climb();if(OPEN.active&&OPEN.active.type==='heist')toast('You jumped aboard the Eagle!')}}}else if(pa)pa.act();else if(PL.dead<=0&&CBX.offer){CBX.takeOffer()}else if(PL.dead<=0&&CBX.talkable){CBX.talk(CBX.talkable)}else if(PL.dead<=0&&SSX.takeable){SSX.take()}else if(PL.dead<=0&&CYN&&CYN.takeable){CYN.take()}else if(PL.dead<=0&&DRT&&DRT.talkable){DRT.interact()}else if(PL.dead<=0&&S23&&S23.talkable){S23.interact()}else if(PL.dead<=0&&S24&&S24.talkable){S24.interact()}else if(PL.dead<=0&&S27&&S27.talkable){S27.interact()}else if(PL.dead<=0&&S29&&S29.talkable){S29.interact()}else if(PL.dead<=0&&S31&&S31.talkable){S31.interact()}else if(PL.dead<=0){const v=nearestVehicle();if(v)enterVehicle(v);else{const m=OPEN.markers.find(q=>Math.hypot(PL.p.x-q.x,PL.p.z-q.z)<5.5);if(m&&!OPEN.active)missionStart(m.M)}}}
+ if(enterInput){enterInput=false;const pa=polAction();if(ARMS.open)shopClose();else if(POL.arrest){if(pa)pa.act()}else if(PCAR){if(PCAR.kind==='sub'&&!PCAR.canExit())DEEPV.surfaceToast();else if(PCAR.kind==='heli'&&!PCAR.canExit())toast(IS_TOUCH?'Land first: hold BRAKE to come down':TPK()?'Land first: hold ↓ to come down':'Land first: hold Shift to come down');else{const fb=PCAR.kind==='boat'&&FERRY.hullDist(PCAR.p)<12,eb=!fb&&PCAR.kind==='boat'&&ESSEX.hullDist(PCAR.p)<10;exitVehicle();if(eb&&PL&&!PCAR)ESSEX.climb();if(fb&&PL&&!PCAR){FERRY.climb();if(OPEN.active&&OPEN.active.type==='heist')toast('You jumped aboard the Eagle!')}}}else if(pa)pa.act();else if(PL.dead<=0&&CBX.offer){CBX.takeOffer()}else if(PL.dead<=0&&CBX.talkable){CBX.talk(CBX.talkable)}else if(PL.dead<=0&&SSX.takeable){SSX.take()}else if(PL.dead<=0&&CYN&&CYN.takeable){CYN.take()}else if(PL.dead<=0&&DRT&&DRT.talkable){DRT.interact()}else if(PL.dead<=0&&S23&&S23.talkable){S23.interact()}else if(PL.dead<=0&&S24&&S24.talkable){S24.interact()}else if(PL.dead<=0&&S27&&S27.talkable){S27.interact()}else if(PL.dead<=0&&S29&&S29.talkable){S29.interact()}else if(PL.dead<=0&&S31&&S31.talkable){S31.interact()}else if(PL.dead<=0&&S32&&S32.talkable){S32.interact()}else if(PL.dead<=0){const v=nearestVehicle();if(v)enterVehicle(v);else{const m=OPEN.markers.find(q=>Math.hypot(PL.p.x-q.x,PL.p.z-q.z)<5.5);if(m&&!OPEN.active)missionStart(m.M)}}}
  if(OPEN.wasted>0){OPEN.wasted-=dt;PL.dead=OPEN.wasted;if(OPEN.wasted<=0){$('wasted').hidden=true;OPEN.hp=4;PL.dead=0;const f=OPEN.home||{x:HUB.cb.front[0],z:HUB.cb.front[1]};PL.spawn({x:f.x,z:f.z});if(f.yaw!==undefined)PL.yaw=f.yaw;toast(/^near /i.test(OPEN.homeName||'')?'Back '+OPEN.homeName.replace(/^Near/,'near'):'Back at '+(OPEN.homeName||'The Box'))}}
  if(PCAR){const inp=POL.arrest?STOP(PCAR):(PCAR.kind==='heli'||PCAR.kind==='sub')?heliInput():driveInput();if(resetInput){PCAR.respawn();resetInput=false;TP.vyaw=null}if(S30&&S30.flying()){S30.droneDrive(dt,inp);PCAR.update(dt,S30.holdInp(PCAR))}else PCAR.update(dt,inp);
   if(!PCAR){}else if(PCAR.kind==='sub'){if(inp.fire)PCAR.shoot()}else if(PCAR.kind==='heli'){if(inp.fire)PCAR.shoot();if(nadeInput){nadeInput=false;PCAR.rocket()}}else if(inp.fire){const cands=OPEN.pirates.filter(e=>e.dead<=0).concat(OPEN.preps.map(P=>P.car),OPEN.pboats,OPEN.traffic.map(t=>t.car),typeof remoteCars==='function'?remoteCars():[]);PCAR.shoot(aimTarget(PCAR,cands,.35,80))}
@@ -7437,14 +7749,15 @@ function updateOpen(dt){OPEN.prompt=null;ferryTick(dt);if(S30)S30.early(dt);
  else{if(AA.man)aaManTick(dt);else if(ESSEX.plankOn())ESSEX.plankTick(dt);else if(ESSEX.helmOn())ESSEX.helmInput(dt);else if(S30&&S30.riding())S30.rideTick(dt);else if(OPEN.wasted<=0&&!POL.arrest&&!ARMS.open)footInput(dt);if(!POL.arrest&&!(S30&&S30.riding()))PL.sync(dt)}
  OPEN.veh.forEach(v=>{if(v===PCAR)return;if(v.kind==='boat'||v.kind==='sub'){v.update(dt,{gas:0,brake:0,steer:0})}else if(Math.abs(v.vf)>.3||v.awake>0){v.update(dt,STOP(v));v.awake=(v.awake||0)-dt}});
  OPEN.pboats.forEach(b=>{if(b.capsized>0){b.update(dt,{});return}let tgt=PCAR&&PCAR.kind==='boat'&&Math.hypot(PCAR.p.x-b.p.x,PCAR.p.z-b.p.z)<260?PCAR:null;if(b.raid&&!tgt)tgt=ferryRaidTarget(b);boatAI(b,dt,tgt,.9)});
- parkedTick(dt);trafficTick(dt);pedTick(dt);pirateTick(dt);orcaTick(dt);missionTick(dt);polTick(dt);heliTick(dt);skyGunnery(dt);updateFlak(dt);zedTick(dt);vehicleTargets();SSX.openTick(dt);if(CYN)CYN.openTick(dt);if(DRT)DRT.openTick(dt);if(S23)S23.openTick(dt);if(S24)S24.openTick(dt);if(S27)S27.openTick(dt);if(S29)S29.openTick(dt);if(S31)S31.openTick(dt);if(DEEPV)DEEPV.openTick(dt);
- if(!OPEN.prompt){const pa=polAction();if(pa)OPEN.prompt={t:`${keyE()} · ${pa.t}`}}
+ parkedTick(dt);trafficTick(dt);pedTick(dt);pirateTick(dt);orcaTick(dt);missionTick(dt);polTick(dt);heliTick(dt);skyGunnery(dt);updateFlak(dt);zedTick(dt);vehicleTargets();SSX.openTick(dt);if(CYN)CYN.openTick(dt);if(DRT)DRT.openTick(dt);if(S23)S23.openTick(dt);if(S24)S24.openTick(dt);if(S27)S27.openTick(dt);if(S29)S29.openTick(dt);if(S31)S31.openTick(dt);if(S32)S32.openTick(dt);if(DEEPV)DEEPV.openTick(dt);
+ {const pa=polAction();if(pa)OPEN.prompt={t:`${keyE()} · ${pa.t}`}}
  if(!OPEN.prompt&&PCAR&&PCAR.kind==='boat'&&FERRY.hullDist(PCAR.p)<12)OPEN.prompt={t:`${keyE()} · Jump aboard the Eagle`};
  if(heliCallInput){heliCallInput=false;callHeli()}
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&SSX.takeable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${SSX.unlocked().length?'Restock your weapons':'Take the weapons'}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&CYN&&CYN.takeable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${SSX.unlocked().length?'Restock from Christian’s stash':'Grab Christian’s weapons'}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&DRT&&DRT.talkable&&DRT.prompt)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${DRT.prompt}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S23&&S23.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S23.prompt}`};
+ if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S32&&S32.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S32.prompt}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S31&&S31.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S31.prompt}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S29&&S29.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S29.prompt}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S27&&S27.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S27.prompt}`};
@@ -8170,14 +8483,16 @@ addEventListener('resize',()=>{if(WM.open){wmResize();wmDraw()}});
  $('mini').addEventListener('click',()=>{if(MODE!=='menu')$('bigmap').hidden=false})})();
 
 /* ================= cash, the end goal, and the Nantucket Police ================= */
-/* You earn cash from missions, deliveries, pirates, shifts, darts and Bob. Save $5,000 and The Box is yours.
+/* The story (Build 32): Champ and Offie owe granddad Tad $500K. You earn it on missions, deliveries, pirates, shifts, darts and Bob, with the Lost Galleon's treasure as the big payday, and pay him off at The Box to save it.
    Cops patrol the island and sit in the lot on Fairgrounds Road. Ordinary fast driving is fine; drive reckless where one can see you
    (25+ over the limit, hitting people or cars, ramming a cruiser) and he lights you up. Stop and Officer Bates walks up and writes you a
    ticket (it comes out of your cash), or run. Lose them and it's over. Get caught and Bates cuffs you and drives you to Cell 2:
    pay him $1,000 before you get there, wait out the sentence, or shoot the lock off and fight your way out. */
 let PD=null;// the police station, built further down
-const PRICE=5000,MPHK=2.237*1.25,LIMITS={road:50,street:30,cobble:20};
-let CASH=0,OWNER=false;try{CASH=Math.max(0,parseInt(localStorage.getItem('ack-cash')||'0',10)||0);OWNER=localStorage.getItem('ack-owner')==='1'}catch(e){}
+const DEBT=STORY.goal,PRICE=DEBT,MPHK=2.237*1.25,LIMITS={road:50,street:30,cobble:20};
+let CASH=0,OWNER=false;try{CASH=Math.max(0,parseInt(localStorage.getItem('ack-cash')||'0',10)||0);OWNER=localStorage.getItem('ack-saved')==='1'}catch(e){}
+const SPAID=(()=>{try{return JSON.parse(localStorage.getItem('ack-storypay')||'{}')||{}}catch(e){return{}}})();
+function storyPay(id){if(STORY.BIG[id])return STORY.BIG[id];const big=Object.values(STORY.BIG).reduce((a,b)=>a+b,0),n=MISSIONS.filter(m=>!m.repeat&&!STORY.BIG[m.id]).length||1;return Math.floor((STORY.goal-big)/n/500)*500}
 const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 const clockStr=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const keyE=()=>IS_TOUCH?'ENTER':GP.on?GP.y:TPK()?'→':'E';
@@ -8342,19 +8657,21 @@ const DESK=['“Town streets are 30, the main roads 50 and the cobbles 20. Push 
  '“Pull over when we light you up and it’s just a ticket. Run and get caught, and you’ll be sleeping in Cell 2.”','“Coatue Pirates? Paint all you want. Just don’t paint my officers.”',
  '“Lose us? Break line of sight or just get far away. We only search where we last saw you.”'];
 function deskTalk(){factCard('Desk sergeant','Sgt. Coffin',DESK[POL.deskI++%DESK.length]);sfx('beep',.4)}
-function buyBox(){if(OWNER||CASH<PRICE)return;addCash(-PRICE,'bought The Box');OWNER=true;try{localStorage.setItem('ack-owner','1')}catch(e){}
- showMissionCard('The Box is yours!','Champ hands over the keys. The Box pays you a cut every two minutes you’re on the island.');sfx('win',1);setTimeout(()=>sfx('score',1),500);
+function buyBox(){if(OWNER||CASH<PRICE)return;addCash(-PRICE,'paid off granddad Tad');OWNER=true;try{localStorage.setItem('ack-saved','1')}catch(e){}
+ showMissionCard('The Box is saved!','Tad’s loan is paid off. Champ and Offie give you a key and a cut every two minutes you’re on the island.');sfx('win',1);setTimeout(()=>sfx('score',1),500);
  const d=HUB.cb.door;for(let i=0;i<60;i++)puff(d[0]+(rnd()-.5)*10,groundH(d[0],d[1])+2+rnd()*4,d[1]+(rnd()-.5)*10,['#ffd23f','#ff6a13','#2fa4ff','#ff2f92','#7fe3a0'][i%5],.5+rnd()*.5,2.2,1.5+rnd());
  ownerSign();missionHud()}
+function payTad(){buyBox()}
 function ownerSign(){if(!OWNER||POL.signs.length||!HUB.cb)return;const d=HUB.cb.door,name=(DRIVERS[SEL]&&DRIVERS[SEL].name)||'You';
- const s=new T.Sprite(new T.SpriteMaterial({map:textTex([{t:'UNDER NEW OWNERSHIP',f:'bold 44px Barlow Condensed, Arial Narrow, sans-serif',y:46},{t:name.toUpperCase(),f:'bold 64px Anton, Impact, sans-serif',y:112}],768,140,{color:'#ffd23f',bg:'rgba(9,22,34,.82)'}),depthWrite:false,transparent:true}));
+ const s=new T.Sprite(new T.SpriteMaterial({map:textTex([{t:'THE BOX WAS SAVED BY',f:'bold 44px Barlow Condensed, Arial Narrow, sans-serif',y:46},{t:name.toUpperCase(),f:'bold 64px Anton, Impact, sans-serif',y:112}],768,140,{color:'#ffd23f',bg:'rgba(9,22,34,.82)'}),depthWrite:false,transparent:true}));
  s.scale.set(7,1.28,1);const cb=HUB.cb,q=cb.F?cb.F.P(0,cb.D/2+3):d;s.position.set(q[0],groundH(q[0],q[1])+Math.max(5.4,(cb.H||5)+1.4),q[1]);scene.add(s);POL.signs.push(s)}
 function polAction(){if(MODE!=='open'||!PL)return null;
  if(POL.arrest)return POL.arrest.st==='fade'?null:{t:`Pay Officer Bates $1,000 to let you go${CASH<1000?` (you have ${money(CASH)})`:''}`,act:payBates};
  if(PCAR||PL.dead>0||POL.jail)return null;
+ if(!OWNER&&CASH>=PRICE&&HUB.cb&&Math.hypot(PL.p.x-HUB.cb.door[0],PL.p.z-HUB.cb.door[1])<6)return{t:`Pay off Granddad Tad (${money(PRICE)})`,act:buyBox};
  {const xa=crewAction();if(xa)return xa}
  if(PD&&!PD.alarm&&Math.hypot(PL.p.x-PD.desk.x,PL.p.z-PD.desk.z)<2.3&&Math.abs(PL.p.y-(PD.Y0+PD.FL))<1.2)return POL.wanted>0?{t:`Turn yourself in (${money(totalFine(1))}, no jail)`,act:surrender}:{t:'Talk to Sgt. Coffin',act:deskTalk};
- if(!OWNER&&CASH>=PRICE&&HUB.cb&&Math.hypot(PL.p.x-HUB.cb.door[0],PL.p.z-HUB.cb.door[1])<6)return{t:`Buy The Box (${money(PRICE)})`,act:buyBox};
+ if(!OWNER&&CASH>=PRICE&&HUB.cb&&Math.hypot(PL.p.x-HUB.cb.door[0],PL.p.z-HUB.cb.door[1])<6)return{t:`Pay off Granddad Tad (${money(PRICE)})`,act:buyBox};
  if(ARMS.van&&Math.hypot(PL.p.x-ARMS.van.x,PL.p.z-ARMS.van.z)<3.4)return{t:'Shop for guns at ACK Arms',act:shopOpen};
  {const ea=essexAction();if(ea)return ea}{const fa=ferryAction();if(fa)return fa}if(typeof aaAction==='function'){const a=aaAction();if(a)return a}
  return null}
