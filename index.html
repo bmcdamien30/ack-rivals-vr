@@ -4907,8 +4907,8 @@ const S34=(function(){if(typeof SH34==='undefined'||!SH34)return null;const rr=m
    turtles, perch and bass, swans, ducks, egrets and red-winged blackbirds. The beach in front is a wide ocean beach with rough
    surf and rip currents, reached down a sand road, and a favorite sunset spot. A weathered shingled beach shack on the dune
    looks over both. Everything here is the game's own: the Driftwood shack, the Pond Paddle rack, the signs and the people.
-   Things to do: Turtle Crossing for Wren (bring five stranded painted turtles back to the turtle log, and leave the snapper
-   alone), a free paddleboard on the pond, the shack to walk into and its roof deck to climb, ten lost fishing lures for Pip,
+   Things to do: Turtle Crossing for Hazel (bring five stranded painted turtles back to the turtle log, and leave the snapper
+   alone), a free paddleboard on the pond, the shack to walk into and its roof deck to climb, ten lost fishing lures for Otis,
    and people to talk to at the launch, the shack and the west bank. */
 const S35=(function(){if(typeof MIA35==='undefined'||!MIA35)return null;const rr=mulberry(3535),q2=GFX.q2,P=MIA35;
  const G=(x,z)=>groundH(x,z),V3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
@@ -5070,14 +5070,14 @@ const S35=(function(){if(typeof MIA35==='undefined'||!MIA35)return null;const rr
    _e.set(.15,CLOCK*1.2+i,0,'YXZ');_q.setFromEuler(_e);const s=show?1:1e-4;_m.compose(_v.set(F.x,F.y+.12+Math.sin(CLOCK*2+i)*.04,F.z),_q,_s.set(s,s,s));lureM.setMatrixAt(i,_m);
    _q.identity();const hs=show&&d<45?1:1e-4;_m.compose(_v.set(F.x,F.y+.7,F.z),_q,_s.set(hs,hs,hs));haloM.setMatrixAt(i,_m);
    if(!LV[F.id]&&me===PL&&d<1.2&&Math.abs(me.p.y-F.y)<1.8){LV[F.id]=1;try{localStorage.setItem('ack-mialures',JSON.stringify(Object.keys(LV)))}catch(e){}
-    sfx('score',.8);puff(F.x,F.y+.3,F.z,'#ffe9a0',1.0,.7,.6);const n=gotL();addCash(25,`fishing lure ${n} of 10`);if(n===10){addCash(100,'all ten lures back for Pip');showMissionCard('Ten lures','Pip’s tackle box is full again. Every spinner, every popper.')}}});
+    sfx('score',.8);puff(F.x,F.y+.3,F.z,'#ffe9a0',1.0,.7,.6);const n=gotL();addCash(25,`fishing lure ${n} of 10`);if(n===10){addCash(100,'all ten lures back for Otis');showMissionCard('Ten lures','Otis’s tackle box is full again. Every spinner, every popper.')}}});
   lureM.visible=haloM.visible=any;lureM.instanceMatrix.needsUpdate=haloM.instanceMatrix.needsUpdate=true}
 
  // =================== people ===================
  const FOLK=[];const folk=(name,col,look,f,lines,o={})=>{FOLK.push(Object.assign({name,col,look,f,lines,i:0,n:null},o))};
- folk('Wren','#9ccf4a',{shirt:'#3f6b3a',pants:'#c9b48a',skin:'#c98f6a'},{x:LN.x+2.2,z:LN.z-1.6,a:Math.PI*.15},['Painted turtles come up out of the pond to lay their eggs in the sand. Some get stuck up on the banks.','Snapping turtles are big and grumpy, and they bite. Look, don’t touch.','The paddleboards are free. Wear a life jacket and give the swans room.','This pond is fresh water. The ocean is right over that dune. Two worlds, one walk.'],{turtles:true});
- folk('Pip','#f2c53d',{shirt:'#ef7a5a',pants:'#25365a',skin:'#f2c8ad'},(()=>{const p=RT(DK,-.6,DK.lz0+5);return{x:p[0],z:p[1],a:Math.PI}})(),['I lost ALL my lures in the reeds. Every single one.','There are perch and bass in here. And bluegills! They’re tiny.','If you find my lures, I’ll show you my secret fishing spot. It’s this dock.'],{kid:true,lures:true,y:dockTop});
- folk('Gus','#7fb6d9',{shirt:'#7a8a9a',pants:'#3a3a3a',skin:'#e3b08f'},(()=>{const p=RT(SHK,-1.4,SD/2+1.3);return{x:p[0],z:p[1],a:0}})(),['I built this shack out of driftwood and old shingles, back when the road down here was all sand.','Best sunset on the island is from my roof. Go on up the stairs.','Rough surf on this beach, and rip currents. If you want calm water, the pond is right out back.','Pond on one side, ocean on the other. Can’t beat it.'],{y:floorY});
+ folk('Hazel','#9ccf4a',{shirt:'#3f6b3a',pants:'#c9b48a',skin:'#c98f6a'},{x:LN.x+2.2,z:LN.z-1.6,a:Math.PI*.15},['Painted turtles come up out of the pond to lay their eggs in the sand. Some get stuck up on the banks.','Snapping turtles are big and grumpy, and they bite. Look, don’t touch.','The paddleboards are free. Wear a life jacket and give the swans room.','This pond is fresh water. The ocean is right over that dune. Two worlds, one walk.'],{turtles:true});
+ folk('Otis','#f2c53d',{shirt:'#ef7a5a',pants:'#25365a',skin:'#f2c8ad'},(()=>{const p=RT(DK,-.6,DK.lz0+5);return{x:p[0],z:p[1],a:Math.PI}})(),['I lost ALL my lures in the reeds. Every single one.','There are perch and bass in here. And bluegills! They’re tiny.','If you find my lures, I’ll show you my secret fishing spot. It’s this dock.'],{kid:true,lures:true,y:dockTop});
+ folk('Lou','#7fb6d9',{shirt:'#7a8a9a',pants:'#3a3a3a',skin:'#e3b08f'},(()=>{const p=RT(SHK,-1.4,SD/2+1.3);return{x:p[0],z:p[1],a:0}})(),['I built this shack out of driftwood and old shingles, back when the road down here was all sand.','Best sunset on the island is from my roof. Go on up the stairs.','Rough surf on this beach, and rip currents. If you want calm water, the pond is right out back.','Pond on one side, ocean on the other. Can’t beat it.'],{y:floorY});
  folk('Mae','#e0709a',{shirt:'#b5543c',pants:'#c9b48a',skin:'#7a4a2e'},(()=>{const p=bank(.3,-1,-5);return{x:p[0],z:p[1],a:Math.PI/2}})(),['Mute swans, mallards, an egret fishing in the shallows. Busy morning.','Hear that “conk-la-ree”? Red-winged blackbirds, up in the cattails.','Some summers the water turns green with algae. When the sign says stay out, stay out.']);
  function folkTick(dt,me){for(const F of FOLK){if(!F.n){F.n=makeNPC(Object.assign({},F.look));if(F.kid)F.n.g.scale.setScalar(.7);F.tag=nameSprite(F.name,F.col);F.tag.position.set(0,F.kid?2.9:2.15,0);F.tag.scale.multiplyScalar(F.kid?.85:.6);F.n.g.add(F.tag);F.p=V3(F.f.x,F.y!==undefined?F.y:G(F.f.x,F.f.z),F.f.z);F.yaw0=F.f.a;F.yaw=F.f.a}
    if(!F.n.g.parent)scene.add(F.n.g);const d=me?Math.hypot(me.p.x-F.p.x,me.p.z-F.p.z):1e9;F.n.g.visible=d<170;if(!F.n.g.visible)continue;
@@ -5087,13 +5087,13 @@ const S35=(function(){if(typeof MIA35==='undefined'||!MIA35)return null;const rr
  const API={talkable:false,prompt:null,act:null},mission=id=>MISSIONS.find(m=>m.id===id);
  const lost=()=>TURT.filter(t=>t.kind==='lost'),snapT=TURT.find(t=>t.kind==='snap');
  function turtlesStart(A,M){A.carry=0;A.home=0;A.snap=0;A.snapT=0;TH.home=0;lost().forEach(t=>{t.on=true;if(!t.tag){t.tag=nameSprite('painted turtle','#9ccf4a');t.tag.scale.multiplyScalar(.9);scene.add(t.tag)}t.tag.visible=true});
-  crewSay('Wren','Five painted turtles are stuck up on the banks. Bring them back to the turtle log by the dock. A paddleboard is faster up the pond. And leave the big snapper alone!','#9ccf4a',true)}
+  crewSay('Hazel','Five painted turtles are stuck up on the banks. Bring them back to the turtle log by the dock. A paddleboard is faster up the pond. And leave the big snapper alone!','#9ccf4a',true)}
  function turtlesTick(A,dt){if(A.doneT>0){A.doneT-=dt;if(A.doneT<=0)missionDone();return}const me=ME();if(!me)return;
-  if(Math.hypot(me.p.x-CM[0],me.p.z-CM[1])>1500){missionFail('You left Miacomet Pond. Talk to Wren to try again.');return}
+  if(Math.hypot(me.p.x-CM[0],me.p.z-CM[1])>1500){missionFail('You left Miacomet Pond. Talk to Hazel to try again.');return}
   const r=PCAR?4.5:1.8;for(const t of lost()){if(!t.on)continue;if(Math.hypot(me.p.x-t.x,me.p.z-t.z)<r){t.on=false;if(t.tag)t.tag.visible=false;A.carry++;sfx('cp',.9);toast(`You picked up a painted turtle · ${A.carry} in the bucket`);missionHud()}}
-  if(snapT){const d=Math.hypot(me.p.x-snapT.x,me.p.z-snapT.z);if(A.snapT>0)A.snapT-=dt;if(d<3&&A.snapT<=0){A.snapT=8;A.snap++;sfx('hit',.6);crewSay('Wren',A.snap===1?'That’s the snapper! Snapping turtles bite. Back away slowly. He’s fine right where he is.':'Leave the snapper be! Painted turtles are the little ones with red on their shells.','#9ccf4a',true)}}
+  if(snapT){const d=Math.hypot(me.p.x-snapT.x,me.p.z-snapT.z);if(A.snapT>0)A.snapT-=dt;if(d<3&&A.snapT<=0){A.snapT=8;A.snap++;sfx('hit',.6);crewSay('Hazel',A.snap===1?'That’s the snapper! Snapping turtles bite. Back away slowly. He’s fine right where he is.':'Leave the snapper be! Painted turtles are the little ones with red on their shells.','#9ccf4a',true)}}
   if(A.carry>0&&Math.hypot(me.p.x-LOG.x,me.p.z-LOG.z)<(PCAR?9:5)){A.home+=A.carry;TH.home=A.home;sfx('score',.9);toast(`${A.carry===1?'A turtle':A.carry+' turtles'} back on the log · ${A.home} of 5 home`);A.carry=0;missionHud();
-   if(A.home>=5&&!A.doneT){crewSay('Wren','All five, home and sunning on the log! You’re a real turtle ranger. Here’s your pay.','#9ccf4a',true);A.doneT=1.8}}
+   if(A.home>=5&&!A.doneT){crewSay('Hazel','All five, home and sunning on the log! You’re a real turtle ranger. Here’s your pay.','#9ccf4a',true);A.doneT=1.8}}
   if(Math.floor(A.t*2)!==Math.floor((A.t-dt)*2))missionHud()}
  function turtlesHud(A){return`Turtles home ${A.home||0}/5 · in the bucket ${A.carry||0}`}
  function turtlesClean(A){lost().forEach(t=>{t.on=true;if(t.tag)t.tag.visible=false});if(!A||A.home<5)TH.home=0}
@@ -5105,7 +5105,7 @@ const S35=(function(){if(typeof MIA35==='undefined'||!MIA35)return null;const rr
  function climbDown(){const p=stairBase();PL.p.set(p[0],floorY,p[1]);PL.vx=PL.vz=PL.vy=0;PL.yaw=0}
  function sunset(){sfx('go');showMissionCard('Miacomet sunset',`${BIRDS.filter(b=>b.k==='swan').length} swans and ${BIRDS.filter(b=>b.k==='duck').length} ducks on the pond, turtles on the log, and the surf rolling in on the other side`)}
  function talk(F){if(F.turtles){const Mi=mission('turtles');if(Mi&&!OPEN.active&&!coopGuest()){missionStart(Mi);return}}
-  if(F.lures){const n=gotL();crewSay('Pip',n>=10?'All ten lures! My tackle box is full again. You’re the best.':n?`You found ${n} of my 10 lures! There are more along the banks.`:F.lines[F.i++%F.lines.length],F.col,true);return}
+  if(F.lures){const n=gotL();crewSay('Otis',n>=10?'All ten lures! My tackle box is full again. You’re the best.':n?`You found ${n} of my 10 lures! There are more along the banks.`:F.lines[F.i++%F.lines.length],F.col,true);return}
   crewSay(F.name,F.lines[F.i++%F.lines.length],F.col,true)}
  let BOARD=null;
  function openStart(){const p=RT(DK,1.9,DK.lz0-1+DL-1.5);
@@ -5127,7 +5127,7 @@ const S35=(function(){if(typeof MIA35==='undefined'||!MIA35)return null;const rr
    if(Math.hypot(PL.p.x-(SHK.x+SW/2-.4),PL.p.z-(SHK.z+SD/2-.4))<1.0){API.prompt='Climb down';API.act=climbDown}}
   else{const b=stairBase();if(Math.hypot(PL.p.x-b[0],PL.p.z-b[1])<1.6&&PL.p.y<roofY-1){API.prompt='Climb up to the roof deck';API.act=climbUp}}
   if(!API.act)for(const F of FOLK){if(!F.p||!F.n||!F.n.g.visible)continue;const d=Math.hypot(PL.p.x-F.p.x,PL.p.z-F.p.z);if(d<2.7&&Math.abs(PL.p.y-F.p.y)<2){
-   API.prompt=F.turtles&&!OPEN.active&&!coopGuest()?'Help Wren with Turtle Crossing':F.lures?'Show Pip the lures':'Talk to '+F.name;API.act=()=>talk(F);break}}
+   API.prompt=F.turtles&&!OPEN.active&&!coopGuest()?'Help Hazel with Turtle Crossing':F.lures?'Show Otis the lures':'Talk to '+F.name;API.act=()=>talk(F);break}}
   API.talkable=!!API.act}
  function spot(k){if(k==='turtles'){const p=RT(LN,-1,-3.2);return[p[0],p[1]]}return null}
  return{openTick,openStart,spot,turtlesStart,turtlesTick,turtlesHud,turtlesClean,get talkable(){return API.talkable},get prompt(){return API.prompt},interact(){if(API.act)API.act()},
@@ -8452,7 +8452,7 @@ const MISSIONS=[
  {id:'surfside',name:'Surfside Showdown',type:'turf',ll:[41.2495,-70.0835],at:'surfside',sea:true,count:8,nades:true,desc:'Captain Seaweed’s crew came ashore at Surfside to raid the Sandpiper Shack’s lobster rolls, and they brought bubble grenades. Splat 8.'},
  {id:'kites',name:'Kite Rescue',type:'kites',at:'kites',side:3000,desc:'A gust snapped four kite strings at Surfside. Help Pip find the lost kites all over the beach before the next gust. A side job: $3,000.'},
  {id:'sharks',name:'Shark Watch',type:'sharks',at:'sharks',side:3000,desc:'Dr. Reyes needs a spotter on the south shore. Spot three of the white sharks cruising off the beach, then count the gray seals on the sandbar from at least 150 feet back. A side job: $3,000.'},
- {id:'turtles',name:'Turtle Crossing',type:'turtles',at:'turtles',side:2500,desc:'Wren at Miacomet Pond needs a hand. Five painted turtles are stuck up on the banks. Walk or paddle up the pond, pick them up, and bring them back to the turtle log by the dock. Leave the big snapping turtle alone. A side job: $2,500.'},
+ {id:'turtles',name:'Turtle Crossing',type:'turtles',at:'turtles',side:2500,desc:'Hazel at Miacomet Pond needs a hand. Five painted turtles are stuck up on the banks. Walk or paddle up the pond, pick them up, and bring them back to the turtle log by the dock. Leave the big snapping turtle alone. A side job: $2,500.'},
  {id:'sprint',name:"'Sconset Sprint",type:'drive',desc:"Make it from The Box to Sankaty Head Light in 4:30.",limit:270},
  {id:'hold',name:'Hold the Harbor',type:'hold',secs:75,desc:'The Coatue Pirates want the town pier. Stay in the ring with your crew for 75 seconds.'},
  {id:'takebox',name:'Take Back The Box',type:'turf',prep:true,at:'box',count:6,nades:true,desc:'Chad and Brad’s crew took over the front of The Box. Splat 6 of them.'},
