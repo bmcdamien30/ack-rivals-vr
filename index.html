@@ -562,7 +562,7 @@ body.kgon #area{bottom:calc(178px + env(safe-area-inset-bottom,0px))}
   <div id="wm-list"></div>
   <p class="wm-foot">Spawning somewhere also makes it where you come back after a wipeout.</p></aside></div></div>
 
-<section id="pause" class="overlay" hidden><div class="card"><p class="eyebrow">Paused · Build 33</p><h2>Take a breather</h2><p class="pause-keys" id="pause-keys">C or CAM changes the camera. M opens the island map. R puts you back on the road. N turns the music on or off.</p><div class="pm"><button id="b-resume" class="btn primary">Resume</button><button id="b-pmap" class="btn">Island map</button><button id="b-pcam" class="btn">Camera</button><button id="b-pmus" class="btn">Music</button><button id="b-ptp" class="btn">Trackpad controls</button><button id="b-pkg" class="btn">Key guide</button><button id="b-preal" class="btn">Realistic characters</button><button id="b-menu2" class="btn">Quit to main menu</button></div></div></section>
+<section id="pause" class="overlay" hidden><div class="card"><p class="eyebrow">Paused · Build 34</p><h2>Take a breather</h2><p class="pause-keys" id="pause-keys">C or CAM changes the camera. M opens the island map. R puts you back on the road. N turns the music on or off.</p><div class="pm"><button id="b-resume" class="btn primary">Resume</button><button id="b-pmap" class="btn">Island map</button><button id="b-pcam" class="btn">Camera</button><button id="b-pmus" class="btn">Music</button><button id="b-ptp" class="btn">Trackpad controls</button><button id="b-pkg" class="btn">Key guide</button><button id="b-preal" class="btn">Realistic characters</button><button id="b-menu2" class="btn">Quit to main menu</button></div></div></section>
 <section id="results" class="overlay" hidden><div class="card"><p class="eyebrow">Results</p><h2 id="res-title"></h2><div id="res-body"></div><div class="row"><button id="b-again" class="btn primary">Go again</button><button id="b-menu" class="btn">Menu</button></div></div></section>
 
 <script>
@@ -890,7 +890,7 @@ for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=B.x0+i*cX,z=B.z0+j*cZ,m=maskA
 {const hx=(SITE.chickenbox.x+SITE.stopshop.x)/2,hz=(SITE.chickenbox.z+SITE.stopshop.z)/2;const fx=(hx-B.x0)/cX,fz=(hz-B.z0)/cZ,i0=Math.round(fx),j0=Math.round(fz),H0=HG[j0*GW+i0];
  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=B.x0+i*cX,z=B.z0+j*cZ,d=Math.hypot(x-hx,z-hz);if(d<200){const w=1-sm(90,190,d);HG[j*GW+i]=lerp(HG[j*GW+i],H0,w)}}}
 var BLUFF=null,DEEPH=null,DEEPV=null,UWH=null,TN_CEIL=null,S30=null;
-function groundH(x,z){if(UWH&&UWH.on&&x>UWH.x0&&x<UWH.x1&&z>UWH.z0&&z<UWH.z1){const v=UWH.at(x,z);if(v===v)return v}if(BLUFF&&BLUFF.on&&x>BLUFF.x0&&x<BLUFF.x1&&z>BLUFF.z0&&z<BLUFF.z1){const v=BLUFF.at(x,z);if(v===v)return v}if(SBEACH&&SBEACH.on&&x>SBEACH.x0&&x<SBEACH.x1&&z>SBEACH.z0&&z<SBEACH.z1){const v=SBEACH.at(x,z);if(v===v)return v}if(NBEACH&&NBEACH.on&&x>NBEACH.x0&&x<NBEACH.x1&&z>NBEACH.z0&&z<NBEACH.z1){const v=NBEACH.at(x,z);if(v===v)return v}if(typeof SFBEACH!=='undefined'&&SFBEACH&&SFBEACH.on&&x>SFBEACH.x0&&x<SFBEACH.x1&&z>SFBEACH.z0&&z<SFBEACH.z1){const v=SFBEACH.at(x,z);if(v===v)return v}if(DEEPH&&DEEPH.on&&x>DEEPH.x0&&x<DEEPH.x1&&z>DEEPH.z0&&z<DEEPH.z1){const v=DEEPH.at(x,z);if(v===v)return v}return groundH0(x,z)}
+function groundH(x,z){if(UWH&&UWH.on&&x>UWH.x0&&x<UWH.x1&&z>UWH.z0&&z<UWH.z1){const v=UWH.at(x,z);if(v===v)return v}if(BLUFF&&BLUFF.on&&x>BLUFF.x0&&x<BLUFF.x1&&z>BLUFF.z0&&z<BLUFF.z1){const v=BLUFF.at(x,z);if(v===v)return v}if(SBEACH&&SBEACH.on&&x>SBEACH.x0&&x<SBEACH.x1&&z>SBEACH.z0&&z<SBEACH.z1){const v=SBEACH.at(x,z);if(v===v)return v}if(NBEACH&&NBEACH.on&&x>NBEACH.x0&&x<NBEACH.x1&&z>NBEACH.z0&&z<NBEACH.z1){const v=NBEACH.at(x,z);if(v===v)return v}if(typeof SFBEACH!=='undefined'&&SFBEACH&&SFBEACH.on&&x>SFBEACH.x0&&x<SFBEACH.x1&&z>SFBEACH.z0&&z<SFBEACH.z1){const v=SFBEACH.at(x,z);if(v===v)return v}if(typeof SH34!=='undefined'&&SH34&&SH34.on&&x>SH34.x0&&x<SH34.x1&&z>SH34.z0&&z<SH34.z1){const v=SH34.at(x,z);if(v===v)return v}if(DEEPH&&DEEPH.on&&x>DEEPH.x0&&x<DEEPH.x1&&z>DEEPH.z0&&z<DEEPH.z1){const v=DEEPH.at(x,z);if(v===v)return v}return groundH0(x,z)}
 function groundH0(x,z){const fx=(x-B.x0)/cX,fz=(z-B.z0)/cZ,i=Math.floor(fx),j=Math.floor(fz);if(i<0||j<0||i>=GW-1||j>=GH-1)return -8;
  const tx=fx-i,tz=fz-j,a=HG[j*GW+i],b=HG[j*GW+i+1],c=HG[(j+1)*GW+i],d=HG[(j+1)*GW+i+1];return lerp(lerp(a,b,tx),lerp(c,d,tx),tz)}
 function groundN(x,z,out){const e=2;const hx=groundH(x+e,z)-groundH(x-e,z),hz=groundH(x,z+e)-groundH(x,z-e);return out.set(-hx,2*e,-hz).normalize()}
@@ -1084,6 +1084,31 @@ SFBEACH=(function(){const D=GFX.q2?4:3;
  const sandy=(x,z)=>{if(x<x0||x>X1||z<z0||z>Z1)return false;if(lotW(x,z)>.2)return true;const[u,s]=near(x,z);return W(s)>.3&&u>-95&&u<200};
  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=B.x0+i*cX,z=B.z0+j*cZ;if(x<x0+cX+1||x>X1-cX-1||z<z0+cZ+1||z>Z1-cZ-1)continue;const v=at(x,z),k=cell(x,z);if(!(v===v)||k<0||H[k]<=O[k]+.05)continue;const g=j*GW+i;HG[g]=Math.max(HG[g],v-.8)}
  return{P,S,near,pt,at,cell,H,O,U,SS,WT,LW,NX,NZ,D,x0,z0,x1:X1,z1:Z1,sA,sB,sC,W,bw,dune,LOT,lotW,sandy,on:true}})();
+/* ---------- Build 34: the south shore from Nobadeer to Cisco, and the seals' sandbar ----------
+   The ocean shoreline traced east to west (local u points out to sea), and a low sandbar about 85 m off the beach east of
+   Miacomet where gray seals haul out to rest. Gray seals rest on sandbars and beaches around the island, and the white sharks
+   that hunt them cruise the south shore in summer. The sandbar only ever raises the sea floor. */
+var SH34=null;
+SH34=(function(){
+ let R=[];for(let x=1680;x>=-1480;x-=20){let z=2400;for(;z>1500;z-=2)if(groundH(x,z)>=0)break;R.push([x,z])}
+ for(let it=0;it<6;it++)R=R.map((v,i)=>[v[0],(R[Math.max(0,i-1)][1]+2*v[1]+R[Math.min(R.length-1,i+1)][1])/4]);
+ const P=R,S=[0];for(let i=1;i<P.length;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+ const near=(x,z)=>{let bd=1e9,u=0,s=0;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz,t=clamp(((x-a[0])*vx+(z-a[1])*vz)/L2,0,1),px=a[0]+vx*t,pz=a[1]+vz*t,d=Math.hypot(x-px,z-pz);
+  if(d<bd){bd=d;const L=Math.sqrt(L2);u=((x-a[0])*vz-(z-a[1])*vx)/L;s=S[i]+t*L}}return[u,s,bd]};
+ const pt=(s,u)=>{s=clamp(s,0,S[S.length-1]);let lo=0,hi=S.length-2;while(lo<hi){const m=(lo+hi+1)>>1;if(S[m]<=s)lo=m;else hi=m-1}const a=P[lo],b=P[lo+1],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,t=clamp((s-S[lo])/L,0,1),nx=(b[1]-a[1])/L,nz=-(b[0]-a[0])/L;return[a[0]+(b[0]-a[0])*t+nx*u,a[1]+(b[1]-a[1])*t+nz*u,nx,nz]};
+ const sAt=x=>{let bi=0,bd=1e9;P.forEach((p,i)=>{const d=Math.abs(p[0]-x);if(d<bd){bd=d;bi=i}});return S[bi]};
+ // the sandbar
+ const sBar=sAt(-650),C=pt(sBar,85),ca=Math.atan2(C[2],C[3]),RA=26,RC=11,TOP=.7,D=2,x0=Math.floor((C[0]-36)/D)*D,z0=Math.floor((C[1]-36)/D)*D,NX=37,NZ=37;
+ const H=new Float32Array(NX*NZ),O=new Float32Array(NX*NZ);
+ const loc=(x,z)=>{const dx=x-C[0],dz=z-C[1],c=Math.cos(ca),s=Math.sin(ca);return[dx*c-dz*s,dx*s+dz*c]};// [along, across]
+ const mound=(x,z)=>{const[la,lc]=loc(x,z),t=Math.sqrt((la/RA)**2+(lc/RC)**2)+.08*(vnoise(x*.12,z*.12)-.5);return lerp(TOP,-5,sm(.45,1.35,t))};
+ for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const k=j*NX+i,x=x0+i*D,z=z0+j*D,o=groundH(x,z);O[k]=o;H[k]=Math.max(o,mound(x,z))}
+ const x1=x0+(NX-1)*D,z1=z0+(NZ-1)*D;
+ const at=(x,z)=>{const fx=(x-x0)/D,fz=(z-z0)/D,i=Math.floor(fx),j=Math.floor(fz);if(i<0||j<0||i>=NX-1||j>=NZ-1)return NaN;
+  const tx=fx-i,tz=fz-j,a=H[j*NX+i],b=H[j*NX+i+1],c=H[(j+1)*NX+i],d=H[(j+1)*NX+i+1];return lerp(lerp(a,b,tx),lerp(c,d,tx),tz)};
+ for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=B.x0+i*cX,z=B.z0+j*cZ;if(x<x0+cX+1||x>x1-cX-1||z<z0+cZ+1||z>z1-cZ-1)continue;const v=at(x,z),k=Math.round((z-z0)/D)*NX+Math.round((x-x0)/D);if(!(v===v)||!(H[k]>O[k]+.05))continue;const g=j*GW+i;HG[g]=Math.max(HG[g],v-.8)}
+ return{P,S,near,pt,sAt,bar:{s:sBar,x:C[0],z:C[1],a:ca,RA,RC,TOP,loc},H,O,NX,NZ,D,x0,z0,x1,z1,at,on:true}})();
+
 
 
 
@@ -1325,6 +1350,18 @@ const SFBEACHM=(function(){if(typeof SFBEACH==='undefined'||!SFBEACH)return null
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('color',new T.BufferAttribute(col,3));g.setIndex(n>65535?new T.Uint32BufferAttribute(ind,1):new T.Uint16BufferAttribute(ind,1));g.computeVertexNormals();g.computeBoundingSphere();
  const mt=terrain.material.clone(),tob=terrain.material.onBeforeCompile;mt.polygonOffset=true;mt.polygonOffsetFactor=-1;mt.polygonOffsetUnits=-2;
  if(GFX.L>=1&&tob){mt.customProgramCacheKey=()=>'sfbeach';mt.onBeforeCompile=sh=>tob.call(terrain.material,sh)}
+ const m=new T.Mesh(g,mt);m.receiveShadow=true;scene.add(m);return{mesh:m,tris:ind.length/3,verts:n}})();
+/* Build 34: the seals' sandbar, drawn in sand where the patch raised the sea floor */
+const SH34M=(function(){if(typeof SH34==='undefined'||!SH34)return null;const{H,O,NX,NZ,D,x0,z0}=SH34,idx=new Int32Array(NX*NZ).fill(-1),ch=new Uint8Array(NX*NZ);let n=0;
+ for(let k=0;k<NX*NZ;k++)if(H[k]>O[k]+.03)ch[k]=1;
+ for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){let f=0;for(let b=-1;b<=1&&!f;b++)for(let a=-1;a<=1;a++){const ii=i+a,jj=j+b;if(ii>=0&&jj>=0&&ii<NX&&jj<NZ&&ch[jj*NX+ii]){f=1;break}}if(f)idx[j*NX+i]=n++}
+ const pos=new Float32Array(n*3),col=new Float32Array(n*3),ind=[],c=new T.Color(),SAND=new T.Color('#e3d3a4'),WET=new T.Color('#9c8a62'),SEA=new T.Color('#5d6f6a');
+ for(let k=0;k<NX*NZ;k++){const v=idx[k];if(v<0)continue;const i=k%NX,j=Math.floor(k/NX),x=x0+i*D,z=z0+j*D,h=H[k];pos[v*3]=x;pos[v*3+1]=h;pos[v*3+2]=z;
+  const n2=vnoise(x*.05,z*.05);if(h<-.3)c.copy(SEA).lerp(WET,sm(-3,-.3,h));else c.copy(WET).lerp(SAND,sm(.1,.6,h)).multiplyScalar(.93+.12*n2);col[v*3]=c.r;col[v*3+1]=c.g;col[v*3+2]=c.b}
+ for(let j=0;j<NZ-1;j++)for(let i=0;i<NX-1;i++){const a=idx[j*NX+i],b=idx[j*NX+i+1],cc=idx[(j+1)*NX+i],d=idx[(j+1)*NX+i+1];if(a<0||b<0||cc<0||d<0)continue;ind.push(a,cc,b,b,cc,d)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('color',new T.BufferAttribute(col,3));g.setIndex(new T.Uint16BufferAttribute(ind,1));g.computeVertexNormals();g.computeBoundingSphere();
+ const mt=terrain.material.clone(),tob=terrain.material.onBeforeCompile;mt.polygonOffset=true;mt.polygonOffsetFactor=-1;mt.polygonOffsetUnits=-2;
+ if(GFX.L>=1&&tob){mt.customProgramCacheKey=()=>'sh34bar';mt.onBeforeCompile=sh=>tob.call(terrain.material,sh)}
  const m=new T.Mesh(g,mt);m.receiveShadow=true;scene.add(m);return{mesh:m,tris:ind.length/3,verts:n}})();
 const NBEACHM=(function(){if(!NBEACH)return null;const NB=NBEACH,{H,O,U,WT,NX,NZ,D,x0,z0}=NB,idx=new Int32Array(NX*NZ).fill(-1),ch=new Uint8Array(NX*NZ);let n=0;
  for(let k=0;k<NX*NZ;k++)if(H[k]>O[k]+.03)ch[k]=1;
@@ -4577,6 +4614,239 @@ const S33=(function(){if(typeof SFBEACH==='undefined'||!SFBEACH)return null;cons
  const _ot=openTick;
  return{openTick(dt){vis();_ot(dt)},spot,kitesStart,kitesTick,kitesHud,kitesClean,get talkable(){return API.talkable},get prompt(){return API.prompt},interact(){if(API.act)API.act()},
   FOLK,SHELLS,KSPOT,KITES,LG,LG2,seatY,onStand,climbUp,SH,FY,BWf,BWL,crest,BH,SHOWER,WIN,LOT,BG,KG,SIGNS,COLS,gotS,PIf}})();
+/* ---------- Build 34: seals and sharks along the south shore, Cisco to Nobadeer ----------
+   Look (from the town's and the shark conservancy's public pages, news photos and maps): a long, steep, sandy ocean beach under
+   a low bluff, open to the surf. Gray seals haul out on sandbars to rest and pop their heads up in the waves; the white sharks
+   that hunt them cruise offshore in summer. When a shark is seen near shore the beach flies a purple flag (marine life) and
+   swimmers are told to get out of the water. People are asked to stay at least 150 feet from seals and never feed them.
+   Shark spotters watch from up high, and sightings go on a public app. Everything here is the game's own: the South Shore
+   Shark Project, its tower and the FinSpotter app, the sharks' names, and the people.
+   Things to do: Shark Watch for Dr. Reyes (spot three sharks, count the seals from 150 feet back), climb the tower and use the
+   binoculars, ten moon snail shells ("shark eyes") for Juniper, and people to talk to at the tower, the seal line and Cisco.
+   Kid-safe: the sharks never go near anyone; a shark that meets a swimmer turns and swims away. */
+const S34=(function(){if(typeof SH34==='undefined'||!SH34)return null;const rr=mulberry(3434),q2=GFX.q2,SH=SH34;
+ const G=(x,z)=>groundH(x,z),V3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
+ const KitW=()=>{const L={};return{add(k,g,x,y,z,ry=0,rx=0,rz=0){(L[k]||(L[k]=[])).push({g,x,y,z,ry,rx,rz})},
+  build(M,par,noShadow){const out=[],m4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(0,0,0,'YXZ'),nm=new T.Matrix3(),v=new T.Vector3(),pv=new T.Vector3(),one=new T.Vector3(1,1,1);
+   for(const k in L){const P=[],N=[];for(const it of L[k]){const g=it.g.index?it.g.toNonIndexed():it.g;e.set(it.rx,it.ry,it.rz,'YXZ');q.setFromEuler(e);m4.compose(pv.set(it.x,it.y,it.z),q,one);nm.getNormalMatrix(m4);
+     const pa=g.attributes.position,na=g.attributes.normal;for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(m4);P.push(v.x,v.y,v.z);v.fromBufferAttribute(na,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z)}}
+    const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(P,3));bg.setAttribute('normal',new T.Float32BufferAttribute(N,3));bg.computeBoundingSphere();
+    const me=new T.Mesh(bg,M[k]);me.castShadow=!q2&&!noShadow;me.receiveShadow=true;(par||scene).add(me);out.push(me)}return out}}};
+ // a frame f={x,y,z,a}: local x to the right, local z toward the sea
+ const RT=(f,lx,lz)=>[f.x+lx*Math.cos(f.a)+lz*Math.sin(f.a),f.z-lx*Math.sin(f.a)+lz*Math.cos(f.a)];
+ const box=(w,h,d)=>new T.BoxGeometry(w,h,d),cyl=(r1,r2,h,n=8)=>new T.CylinderGeometry(r1,r2,h,n);
+ const M={white:mat('#f2efe6'),wood:mat('#a08a68'),dwood:mat('#7a6548'),deck:mat('#b49c74'),grey:mat('#8d8a84'),red:mat('#d33a2c'),yel:mat('#f2c53d'),blue:mat('#2f74b8'),teal:mat('#2a9d8f'),green:mat('#3f8a4a'),
+  coral:mat('#ef7a5a'),navy:mat('#25365a'),metal:mat('#8a8f97'),dark:mat('#2b2b2e'),glass:mat('#33434f'),orange:mat('#f08a2a'),pink:mat('#e0709a'),purple:mat('#7a5cb0'),lime:mat('#9ccf4a'),
+  shingle:mat('#8f8f8a'),trim:mat('#f4f2ea'),roof:mat('#5f6266'),stone:mat('#7d776e'),char:mat('#3a3430'),tyre:mat('#1c1c1e'),rope:mat('#d6cba8'),sand:mat('#d9c493'),silver:mat('#c4c8cc'),
+  maroon:mat('#6e2a30'),sky:mat('#7fb6d9'),cream:mat('#efe4c4')};
+ const frame=(s,u,dy=0)=>{const p=SH.pt(s,u);return{x:p[0],z:p[1],y:G(p[0],p[1])+dy,a:Math.atan2(p[2],p[3])}};
+ const cnv=(w,h,fn,rep)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');fn(x,w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;return t};
+ const drape=(f,x0,x1,z0,z1,nx,nz,map,dy=.06,par)=>{const P=[],UV=[],I=[];for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const lx=x0+(x1-x0)*i/nx,lz=z0+(z1-z0)*j/nz,p=RT(f,lx,lz);P.push(p[0],G(p[0],p[1])+dy,p[1]);UV.push(i/nx,j/nz)}
+  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+1,c=a+nx+1,d=c+1;I.push(a,c,b,b,c,d)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(UV,2));g.setIndex(I);g.computeVertexNormals();g.computeBoundingSphere();
+  const m=new T.Mesh(g,new T.MeshLambertMaterial({map,alphaTest:.5,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}));m.receiveShadow=true;(par||scene).add(m);return m};
+ const signTex=(lines,bg,fg,w=512,h=256)=>cnv(w,h,(x,W,H)=>{x.fillStyle=bg;x.fillRect(0,0,W,H);x.strokeStyle=fg;x.lineWidth=10;x.strokeRect(10,10,W-20,H-20);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';
+  const n=lines.length;lines.forEach((l,i)=>{const big=i===0;x.font=`bold ${big?Math.round(H*(n>2?.24:.3)):Math.round(H*.15)}px Barlow Condensed, Arial Narrow, sans-serif`;x.fillText(l,W/2,H*(n===1?.5:(i+.75)/(n+.5)),W-40)})});
+ const COLS=[];const boxCol=(f,lx,lz,hw,hd,top,bot)=>{const p=RT(f,lx,lz);const o={type:'b',x:p[0],z:p[1],c:Math.cos(f.a),s:-Math.sin(f.a),hw,hd,top};if(bot!==undefined)o.bot=bot;addCollider(o);COLS.push(o);return o};
+ const plat=(f,x0,x1,z0,z1,top,kx)=>{const o={fx:f.x,fz:f.z,c:Math.cos(f.a),s:Math.sin(f.a),x0,x1,z0,z1,top,lvl:1};if(kx)o.kx=kx;PLATS.push(o);return o};
+ let BG=new T.Group();scene.add(BG);let K=KitW();const put=(k,g,f,lx,ly,lz,ry=0,rx=0,rz=0)=>{const p=RT(f,lx,lz);K.add(k,g,p[0],f.y+ly,p[1],f.a+ry,rx,rz)};
+ const onG=(f,lx,lz)=>{const p=RT(f,lx,lz);return G(p[0],p[1])};
+ const SIGNS=[];const post=(f,lx,lz,tex,w,h,y=1.6,ry=0)=>{const p=RT(f,lx,lz),gy=G(p[0],p[1]);K.add('wood',box(.12,y+h/2,.12),p[0]-Math.cos(f.a+ry)*(w/2-.15),gy+(y+h/2)/2,p[1]+Math.sin(f.a+ry)*(w/2-.15),f.a+ry);
+  K.add('wood',box(.12,y+h/2,.12),p[0]+Math.cos(f.a+ry)*(w/2-.15),gy+(y+h/2)/2,p[1]-Math.sin(f.a+ry)*(w/2-.15),f.a+ry);
+  const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshLambertMaterial({map:tex,side:T.DoubleSide}));m.position.set(p[0],gy+y,p[1]);m.rotation.y=f.a+ry+Math.PI;BG.add(m);SIGNS.push(m);return m};
+
+ const M2={purple:mat('#6a3fa0'),seal:new T.MeshLambertMaterial({color:'#ffffff'}),shark:new T.MeshLambertMaterial({vertexColors:true})};Object.assign(M,{purple:M2.purple,ywood:mat('#c7b08a'),board:mat('#e9e2cf')});
+ // merge a few posed shapes into one geometry (position + normal, optionally a color per vertex)
+ const mg=(items,colFn)=>{const P=[],N=[],C=[],m4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),nm=new T.Matrix3(),v=new T.Vector3(),c=new T.Color();
+  for(const[g0,o]of items){const g=g0.index?g0.toNonIndexed():g0;e.set(o.rx||0,o.ry||0,o.rz||0);q.setFromEuler(e);m4.compose(new T.Vector3(o.x||0,o.y||0,o.z||0),q,new T.Vector3(o.sx||1,o.sy||1,o.sz||1));nm.getNormalMatrix(m4);
+   const pa=g.attributes.position,na=g.attributes.normal;for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(m4);P.push(v.x,v.y,v.z);const px=v.x,py=v.y,pz=v.z;v.fromBufferAttribute(na,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z);if(colFn){colFn(px,py,pz,v,o,c);C.push(c.r,c.g,c.b)}}}
+  const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(P,3));bg.setAttribute('normal',new T.Float32BufferAttribute(N,3));if(colFn)bg.setAttribute('color',new T.Float32BufferAttribute(C,3));bg.computeBoundingSphere();return bg};
+ const sAt=SH.sAt,BAR=SH.bar,sT=sAt(-1000),sCi=sAt(-1405),sN=sAt(1450),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ const AREAS=[];const area=(cx,cz,r)=>{BG=new T.Group();scene.add(BG);K=KitW();const A={c:[cx,cz],r,g:BG,k:K};AREAS.push(A);return A};
+ const done=A=>{A.meshes=A.k.build(M,A.g)};
+ const flags=[];const flagPole=(f,lx,lz,h)=>{const p=RT(f,lx,lz),gy=G(p[0],p[1]);K.add('white',cyl(.05,.07,h,6),p[0],gy+h/2,p[1]);K.add('yel',new T.SphereGeometry(.1,6,4),p[0],gy+h+.05,p[1]);
+  const fm=new T.Mesh(new T.PlaneGeometry(1.4,.9,4,1).translate(.7,0,0),new T.MeshLambertMaterial({color:'#6a3fa0',side:T.DoubleSide}));fm.position.set(p[0]+.07,gy+1.2,p[1]);BG.add(fm);
+  const F={x:p[0],z:p[1],gy,h,m:fm,up:0};flags.push(F);return F};
+
+ // =================== the Shark Watch tower, up on the bluff west of Miacomet ===================
+ const AT=(p=>area(p[0],p[1],620))(SH.pt(sT,0));
+ const TW=frame(sT,-46);{let mx=-1e9;for(const a of[-2,0,2])for(const b of[-2,0,2])mx=Math.max(mx,onG(TW,a,b));TW.y=mx}
+ const TH=7.2,platY=TW.y+TH+.12;
+ {const f=TW;for(const[x,z]of[[-1.5,-1.5],[1.5,-1.5],[-1.5,1.5],[1.5,1.5]]){const gy=onG(f,x,z),h=TW.y+TH-gy+.6;put('ywood',box(.24,h,.24),f,x,gy-TW.y+h/2-.6,z)}
+  for(const y of[2.2,4.6]){put('ywood',box(3.2,.12,.12),f,0,y,-1.5);put('ywood',box(3.2,.12,.12),f,0,y,1.5);put('ywood',box(.12,.12,3.2),f,-1.5,y,0);put('ywood',box(.12,.12,3.2),f,1.5,y,0)}
+  for(const s of[-1,1]){put('ywood',box(.1,4.6,.1),f,s*1.5,2.4,0,0,s>0?.6:-.6,0)}// cross braces
+  put('deck',box(3.6,.18,3.6),f,0,TH,0);
+  for(const[x,z,w,d]of[[0,1.75,3.6,.08],[-1.75,0,.08,3.6],[1.75,0,.08,3.6],[1.05,-1.75,1.5,.08],[-1.05,-1.75,1.5,.08]]){put('white',box(w,.08,d),f,x,TH+1.05,z);put('white',box(w,.08,d),f,x,TH+.55,z)}
+  for(const[x,z]of[[-1.75,-1.75],[1.75,-1.75],[-1.75,1.75],[1.75,1.75]])put('ywood',box(.12,2.6,.12),f,x,TH+1.35,z);
+  put('roof',box(4.2,.14,4.2),f,0,TH+2.7,0);put('maroon',box(4.3,.3,4.3),f,0,TH+2.55,0);
+  // the ladder up the land side
+  put('ywood',box(.1,TH+.6,.1),f,-.4,(TH+.6)/2-.3,-2.05,0,-.08);put('ywood',box(.1,TH+.6,.1),f,.4,(TH+.6)/2-.3,-2.05,0,-.08);for(let r=0;r<17;r++)put('ywood',box(.8,.06,.08),f,0,.3+r*.42,-2.05+r*.034);
+  // big binoculars on a post, looking out to sea
+  put('metal',cyl(.05,.05,1.0,6),f,0,TH+.6,1.2);put('navy',cyl(.11,.13,.5,8),f,-.13,TH+1.2,1.25,0,Math.PI/2);put('navy',cyl(.11,.13,.5,8),f,.13,TH+1.2,1.25,0,Math.PI/2);
+  // a cooler, a logbook and a radio on a little shelf
+  put('white',box(.6,.4,.4),f,-1.2,TH+.3,-1.1);put('red',box(.62,.1,.42),f,-1.2,TH+.55,-1.1);put('dark',box(.18,.3,.1),f,1.3,TH+1.2,-1.6);
+  flagPole(f,2.6,2.6,TH+4.6);
+  boxCol(f,0,0,1.75,1.75,TW.y+TH);boxCol(f,0,-2.05,.5,.15,TW.y+1.2)}
+ PLATS.push({fn:(x,z,y)=>{if(y===undefined||y<platY-1.4)return -1e9;const c=Math.cos(TW.a),s=Math.sin(TW.a),dx=x-TW.x,dz=z-TW.z,lx=dx*c-dz*s,lz=dx*s+dz*c;return Math.abs(lx)<1.7&&Math.abs(lz)<1.7?platY:-1e9}});
+ post(TW,-4.8,-3.0,signTex(['SHARK WATCH','South Shore Shark Project · spotters on duty'],'#3c2a5e','#f4f1e6'),3.0,1.4,1.6);
+ post(TW,4.6,-3.0,signTex(['SAW A FIN?','Tell a lifeguard · Get out of the water','Post it on FinSpotter'],'#f4f1e6','#3c2a5e'),2.6,1.3,1.4);
+ // a wooden stair down the bluff to the beach
+ {for(let i=0;i<14;i++){const u=-38+i*2.6,f=frame(sT+6,u);put('ywood',box(1.4,.12,1.0),f,0,.1,0);if(i%2===0){put('dwood',box(.1,1.0,.1),f,-.75,.5,0);put('dwood',box(.1,1.0,.1),f,.75,.5,0)}}}
+ done(AT);
+
+ // =================== the seals' sandbar, east of the tower ===================
+ const AB=area(BAR.x,BAR.z,700);
+ const BO=frame(BAR.s,-3);// the volunteer's spot on the beach in front of the bar
+ {const f=BO;for(let i=0;i<9;i++){const lx=-16+i*4;put('dwood',box(.1,1.0,.1),f,lx,.5,1.2);if(i<8)put('rope',box(4,.04,.04),f,lx+2,.8,1.2)}
+  put('white',box(.5,.45,.5),f,-3,.22,-1.2);put('teal',box(1.6,.04,.9),f,2.5,.02,-1.4);put('metal',cyl(.03,.03,1.4,5),f,0,.7,-.4);put('navy',box(.3,.2,.5),f,0,1.45,-.4);// a spotting scope on a tripod
+  post(f,-8,.4,signTex(['SEALS RESTING','Stay 150 feet back · Don’t feed the seals'],'#f4f1e6','#2f4f5f'),2.8,1.2,1.3);
+  post(f,9,.4,signTex(['PURPLE FLAG','Sharks seen near shore','Stay close to shore · stay away from seals'],'#6a3fa0','#ffffff'),2.6,1.3,1.4);
+  flagPole(f,12,-1,6)}
+ done(AB);
+
+ // =================== Cisco, the surf beach at the end of the road ===================
+ const AC=(p=>area(p[0],p[1],500))(SH.pt(sCi,0));
+ const CI=frame(sCi,-8);{const f=CI;post(f,0,-6,signTex(['CISCO BEACH','Surf beach · watch for the purple flag'],'#3b5f86','#f4f1e6'),3.2,1.5,1.9);
+  flagPole(f,4,-3,6);
+  for(let i=0;i<4;i++){const lx=-6-i*1.1,c=['yel','coral','board','teal'][i];put(c,new T.CapsuleGeometry(.26,1.8,3,8),f,lx,1.1,-2,0,0,.18-i*.06)}
+  put('dwood',box(.12,.9,4.4),f,-7.6,.45,-2);put('white',box(.6,.4,.4),f,-3.5,.2,-.2);put('red',box(1.8,.03,.9),f,-1.2,.02,0,.3)}
+ done(AC);
+
+ // =================== the Nobadeer end: a purple flag where the sharks swing east ===================
+ const AN=(p=>area(p[0],p[1],450))(SH.pt(sN,0));{let f=frame(sN,-10);for(let k=0;k<6&&pointInCollider(f.x,f.z);k++)f=frame(sN+6*(k+1),-10);flagPole(f,0,0,6);
+  post(f,2.2,-.6,signTex(['PURPLE FLAG','Sharks seen near shore'],'#6a3fa0','#ffffff',512,192),2.2,.9,1.3)}
+ done(AN);
+
+ // =================== gray seals ===================
+ const sealBody=(()=>{const b=new T.SphereGeometry(1,12,8),P=b.attributes.position;for(let i=0;i<P.count;i++){const z=P.getZ(i);if(z<0){const k=1+.55*z;P.setX(i,P.getX(i)*k);P.setY(i,P.getY(i)*k)}}b.computeVertexNormals();
+  return mg([[b,{sx:.42,sy:.34,sz:1.0}],[box(.5,.05,.32),{z:-1.05,y:-.05,sx:1}],[box(.12,.05,.34),{x:.38,z:.38,y:-.22,ry:.5}],[box(.12,.05,.34),{x:-.38,z:.38,y:-.22,ry:-.5}]])})();
+ const sealHead=(()=>{const h=new T.SphereGeometry(1,10,8),n=new T.CylinderGeometry(.09,.12,.3,8);n.rotateX(Math.PI/2);
+  return mg([[h,{z:.2,sx:.2,sy:.2,sz:.26}],[n,{z:.46,y:-.02}],[new T.SphereGeometry(.04,5,4),{x:.1,y:.08,z:.32}],[new T.SphereGeometry(.04,5,4),{x:-.1,y:.08,z:.32}]])})();
+ const SEALS=[],NS=16,SC_=['#6f6d6a','#8a8680','#55534f','#9a948a','#4a4845','#7a746c'];
+ const bw=(la,lc)=>{const c=Math.cos(BAR.a),s=Math.sin(BAR.a);return[BAR.x+la*c+lc*s,BAR.z-la*s+lc*c]};
+ {const spots=[[-12,-2],[-8,2.5],[-5,-1],[-1,3],[2,-2.5],[5,.5],[8,-1.5],[11,2],[-3,.8],[13,-.5]];spots.forEach(([la,lc],i)=>{const h=bw(la+(rr()-.5),lc+(rr()-.5)),w=bw(la*1.1,lc<0?-15:15);
+   SEALS.push({haul:1,hx:h[0],hz:h[1],hy:G(h[0],h[1]),wx:w[0],wz:w[1],yaw:rr()*TAU,k:0,ph:rr()*10,lift:0})})
+  const swim=[[bw(-6,-16)],[bw(9,17)],[bw(20,10)],[SH.pt(sT+40,40)],[SH.pt(sCi-30,35)],[SH.pt(sT-120,30)]];swim.forEach(([p])=>SEALS.push({haul:0,hx:p[0],hz:p[1],hy:0,yaw:rr()*TAU,k:1,ph:rr()*10,lift:0}))}
+ const sealB=new T.InstancedMesh(sealBody,M2.seal,NS),sealH=new T.InstancedMesh(sealHead,M2.seal,NS);[sealB,sealH].forEach(m=>{m.frustumCulled=false;m.castShadow=!q2;m.receiveShadow=true;scene.add(m)});
+ SEALS.forEach((S_,i)=>{const c=new T.Color(SC_[i%SC_.length]);sealB.setColorAt(i,c);sealH.setColorAt(i,c.clone().multiplyScalar(.92))});
+ const SL={spook:0,calm:0};const _m=new T.Matrix4(),_q=new T.Quaternion(),_e=new T.Euler(0,0,0,'YXZ'),_v=new T.Vector3(),_s=new T.Vector3(1,1,1),_hv=new T.Vector3();
+ const nearSeal=p=>{let d=1e9;for(const S_ of SEALS)if(S_.haul&&S_.k<.5)d=Math.min(d,Math.hypot(p.x-S_.hx,p.z-S_.hz));return d};
+ function sealTick(dt,me){const far=!me||Math.hypot(me.p.x-BAR.x,me.p.z-BAR.z)>900&&Math.hypot(me.p.x-TW.x,me.p.z-TW.z)>900;sealB.visible=sealH.visible=!far;if(far)return;
+  SL.calm+=dt;if(SL.spook>0){SL.spook-=dt}
+  for(let i=0;i<SEALS.length;i++){const S_=SEALS[i];S_.ph+=dt;let x,z,y,yaw=S_.yaw,pitch=0,hp=0;
+   if(S_.haul){S_.k=clamp(S_.k+(SL.spook>0?dt/2.5:-dt/6),0,1);const k=sm(0,1,S_.k);x=lerp(S_.hx,S_.wx,k);z=lerp(S_.hz,S_.wz,k);const gy=S_.k<1?G(x,z):0;y=lerp(Math.max(gy,-.5)+.3,-.5,sm(.55,1,S_.k));
+    if(S_.k>.02&&S_.k<.98)yaw=Math.atan2(S_.wx-S_.hx,S_.wz-S_.hz);
+    const want=SL.spook>0||SL.near?1:(Math.sin(S_.ph*.35+i)>.75?1:0);S_.lift+=(want-S_.lift)*(1-Math.exp(-3*dt));hp=-.15-.75*S_.lift*(1-S_.k)-.6*S_.k;pitch=S_.k>.9?0:0}
+   else{x=S_.hx+Math.sin(S_.ph*.21+i)*3;z=S_.hz+Math.cos(S_.ph*.17+i)*3;y=-.62;yaw=S_.yaw+Math.sin(S_.ph*.1)*1.5;hp=-.7;const sh=sharkNear(x,z);S_.dive=clamp((S_.dive||0)+(sh<40?dt:-dt*.5),0,1);y-=S_.dive*1.2}
+   _e.set(pitch,yaw,0,'YXZ');_q.setFromEuler(_e);_m.compose(_v.set(x,y,z),_q,_s);sealB.setMatrixAt(i,_m);
+   _hv.set(0,.12,.85).applyQuaternion(_q);let hy=y+_hv.y;if(!S_.haul){hy=Math.sin(S_.ph*1.3)*.05-.04-S_.dive*1.4;hp=-.7}else if(S_.k>.6)hy=lerp(hy,-.04,sm(.6,1,S_.k));_e.set(hp+Math.sin(S_.ph*.8)*.06,yaw+Math.sin(S_.ph*.5+i)*.25,0,'YXZ');_q.setFromEuler(_e);_m.compose(_v.set(x+_hv.x,hy,z+_hv.z),_q,_s);sealH.setMatrixAt(i,_m)}
+  sealB.instanceMatrix.needsUpdate=sealH.instanceMatrix.needsUpdate=true}
+ function spookSeals(){const first=SL.spook<=0;SL.spook=40;SL.calm=0;if(first){sfx('pop',.6);const p=bw(0,0);puff(p[0],.6,p[1],'#ffffff',2,1.2,.8)}return first}
+
+ // =================== white sharks, cruising offshore (they never bother anyone) ===================
+ const sharkG=(()=>{const b=new T.SphereGeometry(1,14,10),P=b.attributes.position;for(let i=0;i<P.count;i++){const z=P.getZ(i);if(z<0){const k=Math.max(.12,1+.85*z);P.setX(i,P.getX(i)*k);P.setY(i,P.getY(i)*k)}}b.computeVertexNormals();
+  const fin=sh=>{const g=new T.ExtrudeGeometry(sh,{depth:.08,bevelEnabled:false});g.rotateY(Math.PI/2);g.translate(-.04,0,0);g.computeVertexNormals();return g};
+  const ds=new T.Shape();ds.moveTo(0,0);ds.quadraticCurveTo(.15,.7,.62,1.0);ds.quadraticCurveTo(.5,.45,.9,0);ds.lineTo(0,0);
+  const ts=new T.Shape();ts.moveTo(0,-.05);ts.lineTo(.75,1.05);ts.quadraticCurveTo(.45,.4,.55,.0);ts.lineTo(.7,-.6);ts.lineTo(0,-.05);
+  const GREY=new T.Color('#5d6870'),WH=new T.Color('#eef0ee');
+  return mg([[b,{sx:.55,sy:.6,sz:2.2}],[fin(ds),{y:.46,z:.6,sy:1.3,sz:1.2}],[fin(ts),{y:0,z:-1.95}],[box(.9,.05,.45),{x:.65,y:-.25,z:.55,rz:-.45,ry:.35}],[box(.9,.05,.45),{x:-.65,y:-.25,z:.55,rz:.45,ry:-.35}]],
+   (x,y,z,n,o,c)=>{c.copy(WH).lerp(GREY,sm(-.28,.05,y+(Math.abs(z)>1.9?.3:0)))})})();
+ const SHK=[{name:'Moxie',col:'#b9a7ff',x0:-1450,x1:-1060},{name:'Biscuit',col:'#ffcf6a',x0:-1040,x1:-720},{name:'Sir Finnegan',col:'#7fe0ff',x0:-760,x1:-360},{name:'Pearl',col:'#ff9ec7',x0:900,x1:1600}];
+ SHK.forEach((K_,i)=>{K_.s0=sAt(K_.x1);K_.s1=sAt(K_.x0);K_.ph=rr()*TAU;K_.push=0;K_.u=100;K_.p=V3();K_.yaw=0;K_.tag=nameSprite(K_.name+' · white shark',K_.col);K_.tag.scale.multiplyScalar(1.6);K_.tag.visible=false;scene.add(K_.tag)});
+ const shkM=new T.InstancedMesh(sharkG,M2.shark,SHK.length);shkM.frustumCulled=false;scene.add(shkM);
+ const sharkPos=(K_,ph)=>{const mid=(K_.s0+K_.s1)/2,half=(K_.s1-K_.s0)/2,s=mid+half*Math.sin(ph);let u=105+40*Math.sin(ph*2.3+K_.s0)+K_.push,p=SH.pt(s,u);for(let k=0;k<8&&!isWater(p[0],p[1],-2.2);k++){u+=15;p=SH.pt(s,u)}return[p[0],p[1]]};
+ function sharkNear(x,z){let d=1e9;for(const K_ of SHK)d=Math.min(d,Math.hypot(x-K_.p.x,z-K_.p.z));return d}
+ const ST={tagT:0,warnT:0};
+ function sharkTick(dt,me){let any=false;
+  for(let i=0;i<SHK.length;i++){const K_=SHK[i],half=Math.max(60,(K_.s1-K_.s0)/2);K_.ph+=dt*2.4/half;
+   const swim=me&&(me===PL?PL.swim:(PCAR&&isWater(me.p.x,me.p.z)));const dme=me?Math.hypot(me.p.x-K_.p.x,me.p.z-K_.p.z):1e9;
+   if(swim&&dme<35){K_.push=Math.min(K_.push+dt*14,90);if(ST.warnT<=0&&me===PL){ST.warnT=25;toast(`${K_.name} the shark swam off. Purple flag: out of the water!`)}}else K_.push=Math.max(0,K_.push-dt*3);
+   const a=sharkPos(K_,K_.ph),b=sharkPos(K_,K_.ph+.01);K_.p.set(a[0],-.7+Math.sin(CLOCK*.7+i)*.06,a[1]);K_.yaw=Math.atan2(b[0]-a[0],b[1]-a[1])+Math.sin(CLOCK*2.2+i)*.07;
+   _e.set(0,K_.yaw,Math.sin(CLOCK*1.1+i)*.04,'YXZ');_q.setFromEuler(_e);_m.compose(K_.p,_q,_s);shkM.setMatrixAt(i,_m);
+   const dm=me?Math.hypot(me.p.x-K_.p.x,me.p.z-K_.p.z):1e9;if(dm<1400)any=true;
+   K_.tag.visible=(ST.tagT>0||(OPEN.active&&OPEN.active.type==='sharks'&&OPEN.active.seen&&OPEN.active.seen[K_.name]))&&dm<900;if(K_.tag.visible)K_.tag.position.set(K_.p.x,4.2,K_.p.z)}
+  shkM.instanceMatrix.needsUpdate=true;shkM.visible=any;if(ST.tagT>0)ST.tagT-=dt;if(ST.warnT>0)ST.warnT-=dt;
+  // purple flags go up when a shark cruises close to that beach, and stay up a while after sightings are posted
+  for(const F of flags){const near=sharkNear(F.x,F.z)<220||ST.posted>0;F.up=clamp(F.up+(near?dt/3:-dt/6),0,1);if(F.m.visible){F.m.position.y=F.gy+1.2+(F.h-2.2)*F.up;F.m.rotation.y=Math.sin(CLOCK*2+F.x)*.25+.6}}
+  if(ST.posted>0)ST.posted-=dt}
+ ST.posted=0;
+
+ // =================== ten moon snail shells (beachcombers call them "shark eyes") ===================
+ const SVS={};try{(JSON.parse(localStorage.getItem('ack-moonsnails')||'[]')||[]).forEach(k=>SVS[k]=1)}catch(e){}
+ const SHELLS=[];{const add=(id,p,y)=>SHELLS.push({id,x:p[0],z:p[1],y:y!==undefined?y:G(p[0],p[1])+.05});
+  const xs=[-1380,-1250,-1150,-880,-760,-560,-470,-380];xs.forEach((x,i)=>{const s=sAt(x)+rr()*10,p=SH.pt(s,-4-rr()*3);add('b'+i,p)});
+  add('tower',RT(TW,.9,-.9),platY+.02);add('cisco',RT(CI,-3.5,-.2),CI.y+.42)}
+ const snailG=(()=>{const g=new T.SphereGeometry(.15,14,8),P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),a=Math.atan2(z,x);P.setY(i,Math.max(-.03,y)*.8);P.setX(i,x*(1+.06*Math.sin(a)));const uv=g.attributes.uv;uv.setXY(i,x/.34+.5,z/.34+.5)}g.computeVertexNormals();return g})();
+ const eyeT=cnv(64,64,(x,w,h)=>{const g=x.createRadialGradient(w*.55,h*.5,2,w*.5,h*.5,w*.5);g.addColorStop(0,'#3a2b4a');g.addColorStop(.25,'#7d6aa0');g.addColorStop(.3,'#efe6d4');g.addColorStop(1,'#d9c6a8');x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.strokeStyle='rgba(120,90,70,.5)';x.lineWidth=3;x.beginPath();for(let t=0;t<12;t+=.1){const r=4+t*2.2;x.lineTo(w/2+Math.cos(t)*r,h/2+Math.sin(t)*r)}x.stroke()});
+ SHELLS.forEach((F,i)=>{const g=new T.Group(),m=new T.Mesh(snailG,new T.MeshLambertMaterial({map:eyeT,emissive:new T.Color('#3a3040')}));m.rotation.x=0;g.add(m);
+  const halo=new T.Mesh(new T.CylinderGeometry(.3,.3,1.4,8,1,true),new T.MeshBasicMaterial({color:'#e6d8ff',transparent:true,opacity:.1,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));halo.position.y=.7;g.add(halo);
+  g.position.set(F.x,F.y,F.z);g.rotation.y=i*1.7;g.visible=!SVS[F.id];scene.add(g);F.g=g;F.halo=halo});
+ const gotS=()=>SHELLS.filter(f=>SVS[f.id]).length;
+ function shellTick(me){if(!me||me!==PL)return;for(const F of SHELLS){if(SVS[F.id])continue;const d=Math.hypot(me.p.x-F.x,me.p.z-F.z);F.halo.visible=d<45;F.g.visible=d<140;
+   if(d<1.1&&Math.abs(me.p.y-F.y)<1.6){SVS[F.id]=1;F.g.visible=false;try{localStorage.setItem('ack-moonsnails',JSON.stringify(Object.keys(SVS)))}catch(e){}
+    sfx('score',.8);puff(F.x,F.y+.3,F.z,'#e6d8ff',1.0,.7,.6);const n=gotS();addCash(25,`moon snail shell ${n} of 10`);if(n===10){addCash(100,'all ten shark eyes for Juniper');showMissionCard('Ten shark eyes','Juniper’s moon snail collection is complete. Every swirl, every size.')}}}}
+
+ // =================== people ===================
+ const FOLK=[];const folk=(name,col,look,f,lines,o={})=>{FOLK.push(Object.assign({name,col,look,f,lines,i:0,n:null},o))};
+ const IMf=frame(sT,-46);{const p=RT(TW,-2.4,-3.1);IMf.x=p[0];IMf.z=p[1];IMf.a=TW.a+Math.PI}
+ folk('Dr. Imani Reyes','#b9a7ff',{shirt:'#3c2a5e',pants:'#c9b48a',skin:'#7a4a2e'},IMf,['White sharks come to the south shore in summer because the seals are here.','We give every shark a name. This summer it’s Moxie, Biscuit, Sir Finnegan and Pearl.','From up in the tower you can spot a fin a long way off. Use the binoculars.','Sharks aren’t monsters. They mostly want seals, not people. But we still give them space.'],{shark:true});
+ const BOf=frame(BAR.s+3,-6);BOf.a+=Math.PI;folk('Bo','#7fe0ff',{shirt:'#2a9d8f',pants:'#3a3a3a',skin:'#e3b08f'},BOf,['Gray seals haul out on the sandbar to rest. If they lift their heads and stare at you, you’re too close.','Stay 150 feet back. That’s about half a football field, around 46 meters.','Never feed a seal. And keep dogs on a leash on this beach.','Count them with me? I get ten or eleven on the bar most days, and a few heads in the water.']);
+ const JUf=frame(sCi+14,-6);JUf.a+=2.4;folk('Juniper','#e6d8ff',{shirt:'#7a5cb0',pants:'#f4f1e6',skin:'#f0c8a6'},JUf,['Moon snail shells are called shark eyes, because of the swirl. See?','The best ones roll up between Cisco and the stairs by the tower.'],{kid:true,snails:true});
+ const KAf=frame(sCi-10,-5);KAf.a+=Math.PI;folk('Kai','#ffd36a',{shirt:'#1d1d22',pants:'#1d1d22',skin:'#c48a64'},KAf,['Cisco has the best waves on the island. Ask anybody.','When the purple flag goes up, we paddle in. No wave is worth it.','Seals pop up right next to the boards sometimes. They just look at you like, hi.']);
+ function folkTick(dt,me){for(const F of FOLK){if(!F.n){F.n=makeNPC(Object.assign({},F.look));if(F.kid)F.n.g.scale.setScalar(.7);F.tag=nameSprite(F.name,F.col);F.tag.position.set(0,F.kid?2.9:2.15,0);F.tag.scale.multiplyScalar(F.kid?.85:.6);F.n.g.add(F.tag);F.p=V3(F.f.x,G(F.f.x,F.f.z),F.f.z);F.yaw0=F.f.a;F.yaw=F.f.a}
+   if(!F.n.g.parent)scene.add(F.n.g);const d=me?Math.hypot(me.p.x-F.p.x,me.p.z-F.p.z):1e9;F.n.g.visible=d<170;if(!F.n.g.visible)continue;
+   let want=F.yaw0;if(d<6)want=Math.atan2(me.p.x-F.p.x,me.p.z-F.p.z);F.yaw+=angWrap(want-F.yaw)*(1-Math.exp(-4*dt));F.n.g.position.copy(F.p);F.n.g.rotation.y=F.yaw;poseNPC(F.n,CLOCK*1.5,0,CLOCK,null)}}
+
+ // =================== Shark Watch ===================
+ const API={talkable:false,prompt:null,act:null},mission=id=>MISSIONS.find(m=>m.id===id);
+ const CAMV=new T.Vector3();
+ const facing=(x,z,cos)=>{camera.getWorldDirection(CAMV);const dx=x-camera.position.x,dz=z-camera.position.z,l=Math.hypot(dx,dz)||1,h=Math.hypot(CAMV.x,CAMV.z)||1;return(CAMV.x*dx+CAMV.z*dz)/(l*h)>cos};
+ const onTower=()=>PL&&PL.p.y>platY-1.2&&Math.hypot(PL.p.x-TW.x,PL.p.z-TW.z)<2.6;
+ const ladder=()=>RT(TW,0,-2.7);
+ function climbUp(){const p=RT(TW,0,.4);PL.p.set(p[0],platY+.02,p[1]);PL.vx=PL.vz=PL.vy=0;PL.swim=false;PL.yaw=TW.a;toast('Up in the Shark Watch tower · the whole south shore')}
+ function climbDown(){const p=ladder();PL.p.set(p[0],G(p[0],p[1]),p[1]);PL.vx=PL.vz=PL.vy=0;PL.yaw=TW.a+Math.PI}
+ function binocs(){ST.tagT=45;sfx('go');showMissionCard('Through the binoculars',`${SHK.filter(k=>Math.hypot(k.p.x-TW.x,k.p.z-TW.z)<900).length} white sharks cruising the south shore · ${SEALS.filter(s=>s.haul&&s.k<.5).length} gray seals resting on the sandbar`)}
+ function sharksStart(A,M){A.seen={};A.nSeen=0;A.counted=false;A.close=0;A.look=0;A.hold=0;
+  crewSay('Dr. Reyes','Shark Watch! Spot three of our white sharks, then count the seals on the sandbar from at least 150 feet back. The tower’s the best place to start.','#b9a7ff',true)}
+ function sharksTick(A,dt){if(A.doneT>0){A.doneT-=dt;if(A.doneT<=0)missionDone();return}const me=ME();if(!me)return;
+  if(Math.hypot(me.p.x-TW.x,me.p.z-TW.z)>1600){missionFail('You left the south shore. Talk to Dr. Reyes to try again.');return}
+  // spotting: look right at a fin
+  const tower=onTower(),range=tower||ST.tagT>0?900:160;let lookAt=null;
+  for(const K_ of SHK){if(A.seen[K_.name])continue;const d=Math.hypot(me.p.x-K_.p.x,me.p.z-K_.p.z);if(d<range&&facing(K_.p.x,K_.p.z,d>300?.985:d>120?.96:.9)){lookAt=K_;break}}
+  if(lookAt){A.look+=dt;if(A.look>.7){A.seen[lookAt.name]=1;A.nSeen++;A.look=0;sfx('cp',.9);toast(`You spotted ${lookAt.name}! ${A.nSeen} of 3`);missionHud();
+    if(A.nSeen===3)crewSay('Dr. Reyes','That’s three! Now go count the seals on the sandbar. Stay at least 150 feet back.','#b9a7ff',true)}}else A.look=Math.max(0,A.look-dt*2);
+  // counting seals, from far enough back
+  const ds=nearSeal(me.p);
+  if(!A.counted&&ds<130&&ds>=46&&facing(BAR.x,BAR.z,.9)){A.hold+=dt;if(A.hold>2.2){A.counted=true;const n=SEALS.filter(s=>s.haul).length,w=3;sfx('cp',.9);toast(`You counted ${n} gray seals on the sandbar and ${w} in the water`);missionHud();
+    if(A.nSeen<3)crewSay('Bo','Ten on the bar, three swimming. Nice and calm. Now find those sharks!','#7fe0ff',true)}}
+  if(A.nSeen>=3&&A.counted&&!A.doneT){ST.posted=150;crewSay('Dr. Reyes','Sightings posted on FinSpotter, and the purple flags are up from Cisco to Nobadeer. Great spotting! Here’s your pay.','#b9a7ff',true);A.doneT=1.8}
+  if(Math.floor(A.t*2)!==Math.floor((A.t-dt)*2))missionHud()}
+ function sharksHud(A){return`Sharks spotted ${A.nSeen||0}/3 · Seals counted ${A.counted?'✓':'·'}${A.close?` · ${A.close} too close`:''}`}
+ function sharksClean(A){}
+ function sealGuard(me){if(!me)return;const d=nearSeal(me.p);SL.near=d<70;if(d<46&&SL.spook<=0){const A=OPEN.active;spookSeals();
+   {const say=A&&A.type==='sharks'?(A.close=(A.close||0)+1,A.close>=3?null:A.close===1?'Too close! The seals all flopped into the water. Stay 150 feet back.':'Too close again! Give them space, or they never get to rest.'):'Whoa, too close! The seals flopped into the water. Stay 150 feet back.';
+    if(A&&A.type==='sharks'&&A.close>=3){missionFail('You crowded the seals three times. Stay 150 feet back. Talk to Dr. Reyes to try again.');return}
+    crewSay('Bo',say,'#7fe0ff',true);if(A&&A.type==='sharks')missionHud()}}}
+ function talk(F){if(F.shark){const Mi=mission('sharks');if(Mi&&!OPEN.active&&!coopGuest()){missionStart(Mi);return}}
+  if(F.snails){const n=gotS();crewSay('Juniper',n>=10?'All ten shark eyes! My collection is complete.':n?`You found ${n} of 10 moon snail shells! Keep looking along the beach.`:F.lines[F.i++%F.lines.length],F.col,true);return}
+  crewSay(F.name.replace('Dr. Imani ','Dr. '),F.lines[F.i++%F.lines.length],F.col,true)}
+ function openTick(dt){API.talkable=false;API.prompt=null;API.act=null;const me=ME();
+  sealTick(dt,me);sharkTick(dt,me);if(!me)return;const nearAny=AREAS.some(A=>Math.hypot(me.p.x-A.c[0],me.p.z-A.c[1])<A.r+300);if(!nearAny)return;
+  folkTick(dt,me);shellTick(me);sealGuard(me);
+  if(!PL||PCAR||PL.dead>0)return;
+  if(onTower()){if(PL.p.y<platY-.05)PL.p.y=platY;API.prompt='Look along the shore with the binoculars';API.act=binocs;
+   const p=RT(TW,0,-1.4);if(Math.hypot(PL.p.x-p[0],PL.p.z-p[1])<.8){API.prompt='Climb down';API.act=climbDown}}
+  else{const b=ladder();if(Math.hypot(PL.p.x-b[0],PL.p.z-b[1])<1.8&&PL.p.y<TW.y+2){API.prompt='Climb the Shark Watch tower';API.act=climbUp}}
+  if(!API.act)for(const F of FOLK){if(!F.p||!F.n||!F.n.g.visible)continue;const d=Math.hypot(PL.p.x-F.p.x,PL.p.z-F.p.z);if(d<2.7&&Math.abs(PL.p.y-F.p.y)<2){
+   API.prompt=F.shark&&!OPEN.active&&!coopGuest()?'Help Dr. Reyes with Shark Watch':F.snails?'Show Juniper your shells':'Talk to '+F.name;API.act=()=>talk(F);break}}
+  API.talkable=!!API.act}
+ function spot(k){if(k==='sharks'){const p=RT(TW,-2.4,-4.6);return[p[0],p[1]]}return null}
+ const vis=()=>{const me=ME();if(!me)return;for(const A of AREAS)A.g.visible=Math.hypot(me.p.x-A.c[0],me.p.z-A.c[1])<A.r};
+ const _ot=openTick;
+ return{openTick(dt){vis();_ot(dt)},spot,sharksStart,sharksTick,sharksHud,sharksClean,get talkable(){return API.talkable},get prompt(){return API.prompt},interact(){if(API.act)API.act()},
+  FOLK,SHELLS,SEALS,SHK,SL,ST,TW,platY,onTower,climbUp,climbDown,binocs,BO,CI,AREAS,flags,SIGNS,COLS,gotS,nearSeal,sealB,shkM,ladder}})();
+
 
 
 
@@ -7479,7 +7749,7 @@ function crewAction(){if(!PL||PCAR||PL.dead>0)return null;
 function prankHit(v){const A=OPEN.active;if(!A||A.type!=='prank'||A.car!==v||A.stage!==1)return;A.hits++;missionHud();if(A.hits<A.count)return;
  A.stage=2;if(A.bcn){drop(A.bcn.g);A.bcn=null}const s=Math.sin(v.h),co=Math.cos(v.h);let n=0;['chad','brad','tucker'].forEach((look,i)=>{if(spawnPirate(v.p.x+co*(5+i*2),v.p.z-s*(5+i*2),{prep:look,nades:i<2,mission:A.id}))n++});
  A.got=0;A.count=n;showMissionCard('Uh oh','Chad and Brad saw the paint job. Splat them!');ALLY.cool=0;ALLY.wake=1;missionHud()}
-function missionCleanup(A){if(!A)return;if(A.ring){drop(A.ring);A.ring=null}if(A.bcn){drop(A.bcn.g);A.bcn=null}if(A.cps){A.cps.forEach(b=>drop(b.g));A.cps=null}if(A.type==='heist'){FERRY.heist=false;bossHud(null)}if(A.type==='chase'&&S23)S23.chaseClean(A);if(A.type==='whale'&&S24)S24.whaleClean(A);if(A.type==='derby'&&S27)S27.derbyClean(A);if(A.type==='bunker'&&S29)S29.bunkerClean(A);if(A.type==='pearls'&&DEEPV)DEEPV.pearlClean(A);if(A.type==='kraken'&&DEEPV)DEEPV.krakenClean(A);if(A.type==='subwar'&&S30)S30.subwarClean(A);if(A.type==='planes'&&S31)S31.planesClean(A);if(A.type==='galleon'&&S32)S32.galClean(A);if(A.type==='kites'&&S33)S33.kitesClean(A);if(A.type==='boathouse'&&S32)S32.raidClean(A);if(A.type==='regatta'&&S32)S32.raceClean(A);
+function missionCleanup(A){if(!A)return;if(A.ring){drop(A.ring);A.ring=null}if(A.bcn){drop(A.bcn.g);A.bcn=null}if(A.cps){A.cps.forEach(b=>drop(b.g));A.cps=null}if(A.type==='heist'){FERRY.heist=false;bossHud(null)}if(A.type==='chase'&&S23)S23.chaseClean(A);if(A.type==='whale'&&S24)S24.whaleClean(A);if(A.type==='derby'&&S27)S27.derbyClean(A);if(A.type==='bunker'&&S29)S29.bunkerClean(A);if(A.type==='pearls'&&DEEPV)DEEPV.pearlClean(A);if(A.type==='kraken'&&DEEPV)DEEPV.krakenClean(A);if(A.type==='subwar'&&S30)S30.subwarClean(A);if(A.type==='planes'&&S31)S31.planesClean(A);if(A.type==='galleon'&&S32)S32.galClean(A);if(A.type==='kites'&&S33)S33.kitesClean(A);if(A.type==='sharks'&&S34)S34.sharksClean(A);if(A.type==='boathouse'&&S32)S32.raidClean(A);if(A.type==='regatta'&&S32)S32.raceClean(A);
  OPEN.pirates.forEach(e=>{if(e.mission===A.id)e.mission=null})}
 /* the Ferry Heist: Captain Seaweed's wild crew take the Eagle; catch her by boat, climb the stern ladder and clear the decks */
 const HEIST_SPOTS=[[-4,-30,1],[4,-27,1],[0,-33,1],[-3,25,1],[3,22,1],[0,28,1],[-5,-19,2],[5,-18,2],[0,14,2]];
@@ -7894,6 +8164,7 @@ const MISSIONS=[
  {id:'raid',name:'Harbor Raid',type:'boats',count:4,desc:'Grab a boat at the town pier and sink 4 pirate boats. Watch out for orcas.'},
  {id:'surfside',name:'Surfside Showdown',type:'turf',ll:[41.2495,-70.0835],at:'surfside',sea:true,count:8,nades:true,desc:'Captain Seaweed’s crew came ashore at Surfside to raid the Sandpiper Shack’s lobster rolls, and they brought bubble grenades. Splat 8.'},
  {id:'kites',name:'Kite Rescue',type:'kites',at:'kites',side:3000,desc:'A gust snapped four kite strings at Surfside. Help Pip find the lost kites all over the beach before the next gust. A side job: $3,000.'},
+ {id:'sharks',name:'Shark Watch',type:'sharks',at:'sharks',side:3000,desc:'Dr. Reyes needs a spotter on the south shore. Spot three of the white sharks cruising off the beach, then count the gray seals on the sandbar from at least 150 feet back. A side job: $3,000.'},
  {id:'sprint',name:"'Sconset Sprint",type:'drive',desc:"Make it from The Box to Sankaty Head Light in 4:30.",limit:270},
  {id:'hold',name:'Hold the Harbor',type:'hold',secs:75,desc:'The Coatue Pirates want the town pier. Stay in the ring with your crew for 75 seconds.'},
  {id:'takebox',name:'Take Back The Box',type:'turf',prep:true,at:'box',count:6,nades:true,desc:'Chad and Brad’s crew took over the front of The Box. Splat 6 of them.'},
@@ -7916,7 +8187,7 @@ const MISSIONS=[
  ...(STORY.PART2?[{id:'boathouse',name:'Boathouse Raid',type:'boathouse',at:'boathouse',desc:'It’s the night before the Mishoon Regatta. Granddad Tad built Chad and Brad a racing engine and locked it in his boathouse on the harbor. Splat his guards, grab the engine and get it to your crew’s boat at the town pier.'},
  {id:'regatta',name:'Mishoon Regatta',type:'regatta',at:'regatta',lock:true,desc:'The island’s big end-of-summer boat race. Grab a boat, line up at the start and beat Chad and Brad around the harbor buoys. First place wins $100K, enough to save The Box.'}]:[]),
  {id:'deliver',name:'Box Delivery',type:'deliver',repeat:true,desc:'Run a hot order from The Box to a house across the island. Faster pays more, but speed where a cop can see you and you get pulled over.'}];
-function missionPos(M){if(M.at&&S33){const s=S33.spot(M.at);if(s)return s}if(M.at&&S32){const s=S32.spot(M.at);if(s)return s}if(M.at&&S31){const s=S31.spot(M.at);if(s)return s}if(M.at&&S29){const s=S29.spot(M.at);if(s)return s}if(M.at&&S27){const s=S27.spot(M.at);if(s)return s}if(M.type==='kraken'&&DEEPV)return DEEPV.krakenSpot();if(M.type==='subwar'&&S30)return S30.spot();if(M.at&&S24){const s=S24.spot(M.at);if(s)return s}if(M.at&&M.at!=='box'&&S23){const s=S23.spot(M.at);if(s)return s}if(M.type==='boats')return[HARBOR.shore[0]-4,HARBOR.shore[1]+2];if(M.type==='heist')return[HARBOR.shore[0]-5,HARBOR.shore[1]-9];
+function missionPos(M){if(M.at&&S34){const s=S34.spot(M.at);if(s)return s}if(M.at&&S33){const s=S33.spot(M.at);if(s)return s}if(M.at&&S32){const s=S32.spot(M.at);if(s)return s}if(M.at&&S31){const s=S31.spot(M.at);if(s)return s}if(M.at&&S29){const s=S29.spot(M.at);if(s)return s}if(M.at&&S27){const s=S27.spot(M.at);if(s)return s}if(M.type==='kraken'&&DEEPV)return DEEPV.krakenSpot();if(M.type==='subwar'&&S30)return S30.spot();if(M.at&&S24){const s=S24.spot(M.at);if(s)return s}if(M.at&&M.at!=='box'&&S23){const s=S23.spot(M.at);if(s)return s}if(M.type==='boats')return[HARBOR.shore[0]-4,HARBOR.shore[1]+2];if(M.type==='heist')return[HARBOR.shore[0]-5,HARBOR.shore[1]-9];
  let q=M.type==='hold'?[HARBOR.shore[0]-30,HARBOR.shore[1]+4]:M.at==='box'?[HUB.cb.front[0],HUB.cb.front[1]]:null;if(q){for(let r=0;r<200;r+=4){for(let a=0;a<TAU;a+=.5){const x=q[0]+Math.cos(a)*r,z=q[1]+Math.sin(a)*r;if(!isWater(x,z,.2)&&!pointInCollider(x,z)&&(M.type!=='hold'||r>0||1))return[x,z]}}return q}if(M.type==='drive'){const s=HUB.spawn,h=s.h+Math.PI;return[s.x+Math.sin(h)*30,s.z+Math.cos(h)*30]}let p=M.type==='deliver'?[HUB.cb.deck[0],HUB.cb.deck[1]]:LL(M.ll[0],M.ll[1]);
  for(let r=0;r<200;r+=6){let ok=null;for(let a=0;a<TAU;a+=.5){const x=p[0]+Math.cos(a)*r,z=p[1]+Math.sin(a)*r;if(!isWater(x,z,.2)&&!pointInCollider(x,z)){ok=[x,z];break}}if(ok)return ok}return p}
 function buildMarkers(){OPEN.markers.forEach(m=>drop(m.g));OPEN.markers=MISSIONS.map(M=>{const p=missionPos(M),g=new T.Group();g.position.set(p[0],surfaceY(p[0],p[1]),p[1]);scene.add(g);
@@ -7934,6 +8205,7 @@ function missionStart(M){if(M.lock&&S32&&S32.locked(M)){toast(S32.lockMsg(M));OP
  if(M.type==='planes'&&S31)S31.planesStart(A_,M);
  if(M.type==='galleon'&&S32)S32.galStart(A_,M);
  if(M.type==='kites'&&S33)S33.kitesStart(A_,M);
+ if(M.type==='sharks'&&S34)S34.sharksStart(A_,M);
  if(M.type==='boathouse'&&S32)S32.raidStart(A_,M);
  if(M.type==='regatta'&&S32)S32.raceStart(A_,M);
  if(M.type==='pearls'&&DEEPV)DEEPV.pearlStart(A_);
@@ -7962,7 +8234,7 @@ function missionHud(){const el=$('obj');if(!el)return;const A=OPEN.active,list=M
  const goal=OWNER?`<small>${money(CASH)} · The Box is saved</small>`:`<small>${money(CASH)} / ${money(PRICE)} · save The Box</small>`,bar=OWNER?'':`<i class="bar"><u style="width:${Math.min(100,CASH/PRICE*100).toFixed(1)}%"></u></i>`;
  if(!A&&ZED.state==='wave'){el.innerHTML=`${goal}<b>Hospital outbreak</b><span>Wave ${ZED.wave+1} of 3 · ${ZED.list.filter(z=>z.dead<=0).length} zombies left</span>`;return}
  if(!A){el.innerHTML=`${goal}<b>Free roam</b><span>${!OWNER&&CASH>=PRICE?'You have it all · pay off Tad at The Box!':`${done}/${list.length} missions · Box deliveries`}</span>${bar}`;return}
- const prog=A.type==='drive'?`Checkpoint ${Math.min(A.cp+1,CPS.length)}/${CPS.length} · ${fmtT(Math.max(0,A.limit-A.t)).replace(/\.\d+$/,'')} left`:A.type==='boats'?`Pirate boats sunk ${A.got}/${A.count}`:A.type==='deliver'?`${esc(A.addr)} · ${clockStr(A.limit-A.t)} left`:A.type==='hold'?`Hold the pier ${Math.floor(A.held)}/${A.secs}s${A.out>0?' · get back in the ring!':''}`:A.type==='heist'?(A.stage===2?'Take down Captain Seaweed and his crew':`Seaweed crew splatted ${A.got}/${A.count}${A.boarded?'':' · catch the Eagle by boat'}`):A.type==='kidrace'?`Flag ${Math.min(A.cp+1,A.cps.length)}/${A.cps.length} · ${clockStr(Math.max(0,A.limit-A.t))} left`:A.type==='galleon'&&S32?S32.galHud(A):A.type==='kites'&&S33?S33.kitesHud(A):A.type==='boathouse'&&S32?S32.raidHud(A):A.type==='regatta'&&S32?S32.raceHud(A):A.type==='planes'&&S31?S31.planesHud(A):A.type==='bunker'&&S29?S29.bunkerHud(A):A.type==='derby'&&S27?S27.derbyHud(A):A.type==='whale'&&S24?S24.whaleHud(A):A.type==='pearls'&&DEEPV?DEEPV.pearlHud(A):A.type==='kraken'&&DEEPV?DEEPV.krakenHud(A):A.type==='subwar'&&S30?S30.subwarHud(A):A.type==='chase'?`Chad and Brad splatted ${A.got}/2 · ${Math.round(A.left||0)} m from their Land Rover`:A.type==='prank'?(A.stage===1?`Paint on Chad’s Land Rover ${A.hits}/${A.count}`:`Preps splatted ${A.got}/${A.count}`):`${OPEN.pirates.some(e=>e.mission===A.id&&e.prep)?'Preps':'Pirates'} splatted ${A.got}/${A.count}`;
+ const prog=A.type==='drive'?`Checkpoint ${Math.min(A.cp+1,CPS.length)}/${CPS.length} · ${fmtT(Math.max(0,A.limit-A.t)).replace(/\.\d+$/,'')} left`:A.type==='boats'?`Pirate boats sunk ${A.got}/${A.count}`:A.type==='deliver'?`${esc(A.addr)} · ${clockStr(A.limit-A.t)} left`:A.type==='hold'?`Hold the pier ${Math.floor(A.held)}/${A.secs}s${A.out>0?' · get back in the ring!':''}`:A.type==='heist'?(A.stage===2?'Take down Captain Seaweed and his crew':`Seaweed crew splatted ${A.got}/${A.count}${A.boarded?'':' · catch the Eagle by boat'}`):A.type==='kidrace'?`Flag ${Math.min(A.cp+1,A.cps.length)}/${A.cps.length} · ${clockStr(Math.max(0,A.limit-A.t))} left`:A.type==='galleon'&&S32?S32.galHud(A):A.type==='kites'&&S33?S33.kitesHud(A):A.type==='sharks'&&S34?S34.sharksHud(A):A.type==='boathouse'&&S32?S32.raidHud(A):A.type==='regatta'&&S32?S32.raceHud(A):A.type==='planes'&&S31?S31.planesHud(A):A.type==='bunker'&&S29?S29.bunkerHud(A):A.type==='derby'&&S27?S27.derbyHud(A):A.type==='whale'&&S24?S24.whaleHud(A):A.type==='pearls'&&DEEPV?DEEPV.pearlHud(A):A.type==='kraken'&&DEEPV?DEEPV.krakenHud(A):A.type==='subwar'&&S30?S30.subwarHud(A):A.type==='chase'?`Chad and Brad splatted ${A.got}/2 · ${Math.round(A.left||0)} m from their Land Rover`:A.type==='prank'?(A.stage===1?`Paint on Chad’s Land Rover ${A.hits}/${A.count}`:`Preps splatted ${A.got}/${A.count}`):`${OPEN.pirates.some(e=>e.mission===A.id&&e.prep)?'Preps':'Pirates'} splatted ${A.got}/${A.count}`;
  el.innerHTML=`${goal}<b>${esc(A.name)}</b><span>${prog}</span>`}
 function missionTick(dt){const A=OPEN.active,me=ME();if(!me)return;
  if(!A){if(OPEN.markerCool>0)OPEN.markerCool-=dt;for(const m of OPEN.markers){m.cyl.rotation.y+=dt;const d=Math.hypot(me.p.x-m.x,me.p.z-m.z),dc=Math.hypot(camera.position.x-m.x,camera.position.z-m.z);m.g.children[1].material.opacity=.12*clamp((dc-3)/14,0,1);m.g.children[2].visible=dc>12;m.cyl.material.opacity=clamp((dc-3)/9,0,1)*.35;
@@ -7987,6 +8259,7 @@ function missionTick(dt){const A=OPEN.active,me=ME();if(!me)return;
  if(A.type==='derby'&&S27){S27.derbyTick(A,dt);return}
  if(A.type==='galleon'&&S32){S32.galTick(A,dt);return}
  if(A.type==='kites'&&S33){S33.kitesTick(A,dt);return}
+ if(A.type==='sharks'&&S34){S34.sharksTick(A,dt);return}
  if(A.type==='boathouse'&&S32){S32.raidTick(A,dt);return}
  if(A.type==='regatta'&&S32){S32.raceTick(A,dt);return}
  if(A.type==='planes'&&S31){S31.planesTick(A,dt);return}
@@ -8025,7 +8298,7 @@ function playerHit(b){if(b.owner&&b.owner.crew)return;if(ESSEX.plankOn())return;
 function updateOpen(dt){OPEN.prompt=null;ferryTick(dt);if(S30)S30.early(dt);
  // health comes back if you stay out of the paint for a while
  OPEN.sinceHit=(OPEN.sinceHit||0)+dt;if(OPEN.hp<4&&OPEN.wasted<=0&&OPEN.sinceHit>7){OPEN.hp++;OPEN.sinceHit=3.5}
- if(enterInput){enterInput=false;const pa=polAction();if(ARMS.open)shopClose();else if(POL.arrest){if(pa)pa.act()}else if(PCAR){if(PCAR.kind==='sub'&&!PCAR.canExit())DEEPV.surfaceToast();else if(PCAR.kind==='heli'&&!PCAR.canExit())toast(IS_TOUCH?'Land first: hold BRAKE to come down':TPK()?'Land first: hold ↓ to come down':'Land first: hold Shift to come down');else{const fb=PCAR.kind==='boat'&&FERRY.hullDist(PCAR.p)<12,eb=!fb&&PCAR.kind==='boat'&&ESSEX.hullDist(PCAR.p)<10;exitVehicle();if(eb&&PL&&!PCAR)ESSEX.climb();if(fb&&PL&&!PCAR){FERRY.climb();if(OPEN.active&&OPEN.active.type==='heist')toast('You jumped aboard the Eagle!')}}}else if(pa)pa.act();else if(PL.dead<=0&&CBX.offer){CBX.takeOffer()}else if(PL.dead<=0&&CBX.talkable){CBX.talk(CBX.talkable)}else if(PL.dead<=0&&SSX.takeable){SSX.take()}else if(PL.dead<=0&&CYN&&CYN.takeable){CYN.take()}else if(PL.dead<=0&&DRT&&DRT.talkable){DRT.interact()}else if(PL.dead<=0&&S23&&S23.talkable){S23.interact()}else if(PL.dead<=0&&S24&&S24.talkable){S24.interact()}else if(PL.dead<=0&&S27&&S27.talkable){S27.interact()}else if(PL.dead<=0&&S29&&S29.talkable){S29.interact()}else if(PL.dead<=0&&S31&&S31.talkable){S31.interact()}else if(PL.dead<=0&&S32&&S32.talkable){S32.interact()}else if(PL.dead<=0&&S33&&S33.talkable){S33.interact()}else if(PL.dead<=0){const v=nearestVehicle();if(v)enterVehicle(v);else{const m=OPEN.markers.find(q=>Math.hypot(PL.p.x-q.x,PL.p.z-q.z)<5.5);if(m&&!OPEN.active)missionStart(m.M)}}}
+ if(enterInput){enterInput=false;const pa=polAction();if(ARMS.open)shopClose();else if(POL.arrest){if(pa)pa.act()}else if(PCAR){if(PCAR.kind==='sub'&&!PCAR.canExit())DEEPV.surfaceToast();else if(PCAR.kind==='heli'&&!PCAR.canExit())toast(IS_TOUCH?'Land first: hold BRAKE to come down':TPK()?'Land first: hold ↓ to come down':'Land first: hold Shift to come down');else{const fb=PCAR.kind==='boat'&&FERRY.hullDist(PCAR.p)<12,eb=!fb&&PCAR.kind==='boat'&&ESSEX.hullDist(PCAR.p)<10;exitVehicle();if(eb&&PL&&!PCAR)ESSEX.climb();if(fb&&PL&&!PCAR){FERRY.climb();if(OPEN.active&&OPEN.active.type==='heist')toast('You jumped aboard the Eagle!')}}}else if(pa)pa.act();else if(PL.dead<=0&&CBX.offer){CBX.takeOffer()}else if(PL.dead<=0&&CBX.talkable){CBX.talk(CBX.talkable)}else if(PL.dead<=0&&SSX.takeable){SSX.take()}else if(PL.dead<=0&&CYN&&CYN.takeable){CYN.take()}else if(PL.dead<=0&&DRT&&DRT.talkable){DRT.interact()}else if(PL.dead<=0&&S23&&S23.talkable){S23.interact()}else if(PL.dead<=0&&S24&&S24.talkable){S24.interact()}else if(PL.dead<=0&&S27&&S27.talkable){S27.interact()}else if(PL.dead<=0&&S29&&S29.talkable){S29.interact()}else if(PL.dead<=0&&S31&&S31.talkable){S31.interact()}else if(PL.dead<=0&&S32&&S32.talkable){S32.interact()}else if(PL.dead<=0&&S33&&S33.talkable){S33.interact()}else if(PL.dead<=0&&S34&&S34.talkable){S34.interact()}else if(PL.dead<=0){const v=nearestVehicle();if(v)enterVehicle(v);else{const m=OPEN.markers.find(q=>Math.hypot(PL.p.x-q.x,PL.p.z-q.z)<5.5);if(m&&!OPEN.active)missionStart(m.M)}}}
  if(OPEN.wasted>0){OPEN.wasted-=dt;PL.dead=OPEN.wasted;if(OPEN.wasted<=0){$('wasted').hidden=true;OPEN.hp=4;PL.dead=0;const f=OPEN.home||{x:HUB.cb.front[0],z:HUB.cb.front[1]};PL.spawn({x:f.x,z:f.z});if(f.yaw!==undefined)PL.yaw=f.yaw;toast(/^near /i.test(OPEN.homeName||'')?'Back '+OPEN.homeName.replace(/^Near/,'near'):'Back at '+(OPEN.homeName||'The Box'))}}
  if(PCAR){const inp=POL.arrest?STOP(PCAR):(PCAR.kind==='heli'||PCAR.kind==='sub')?heliInput():driveInput();if(resetInput){PCAR.respawn();resetInput=false;TP.vyaw=null}if(S30&&S30.flying()){S30.droneDrive(dt,inp);PCAR.update(dt,S30.holdInp(PCAR))}else PCAR.update(dt,inp);
   if(!PCAR){}else if(PCAR.kind==='sub'){if(inp.fire)PCAR.shoot()}else if(PCAR.kind==='heli'){if(inp.fire)PCAR.shoot();if(nadeInput){nadeInput=false;PCAR.rocket()}}else if(inp.fire){const cands=OPEN.pirates.filter(e=>e.dead<=0).concat(OPEN.preps.map(P=>P.car),OPEN.pboats,OPEN.traffic.map(t=>t.car),typeof remoteCars==='function'?remoteCars():[]);PCAR.shoot(aimTarget(PCAR,cands,.35,80))}
@@ -8035,7 +8308,7 @@ function updateOpen(dt){OPEN.prompt=null;ferryTick(dt);if(S30)S30.early(dt);
  else{if(AA.man)aaManTick(dt);else if(ESSEX.plankOn())ESSEX.plankTick(dt);else if(ESSEX.helmOn())ESSEX.helmInput(dt);else if(S30&&S30.riding())S30.rideTick(dt);else if(OPEN.wasted<=0&&!POL.arrest&&!ARMS.open)footInput(dt);if(!POL.arrest&&!(S30&&S30.riding()))PL.sync(dt)}
  OPEN.veh.forEach(v=>{if(v===PCAR)return;if(v.kind==='boat'||v.kind==='sub'){v.update(dt,{gas:0,brake:0,steer:0})}else if(Math.abs(v.vf)>.3||v.awake>0){v.update(dt,STOP(v));v.awake=(v.awake||0)-dt}});
  OPEN.pboats.forEach(b=>{if(b.capsized>0){b.update(dt,{});return}let tgt=PCAR&&PCAR.kind==='boat'&&Math.hypot(PCAR.p.x-b.p.x,PCAR.p.z-b.p.z)<260?PCAR:null;if(b.raid&&!tgt)tgt=ferryRaidTarget(b);boatAI(b,dt,tgt,.9)});
- parkedTick(dt);trafficTick(dt);pedTick(dt);pirateTick(dt);orcaTick(dt);missionTick(dt);polTick(dt);heliTick(dt);skyGunnery(dt);updateFlak(dt);zedTick(dt);vehicleTargets();SSX.openTick(dt);if(CYN)CYN.openTick(dt);if(DRT)DRT.openTick(dt);if(S23)S23.openTick(dt);if(S24)S24.openTick(dt);if(S27)S27.openTick(dt);if(S29)S29.openTick(dt);if(S31)S31.openTick(dt);if(S32)S32.openTick(dt);if(S33)S33.openTick(dt);if(DEEPV)DEEPV.openTick(dt);
+ parkedTick(dt);trafficTick(dt);pedTick(dt);pirateTick(dt);orcaTick(dt);missionTick(dt);polTick(dt);heliTick(dt);skyGunnery(dt);updateFlak(dt);zedTick(dt);vehicleTargets();SSX.openTick(dt);if(CYN)CYN.openTick(dt);if(DRT)DRT.openTick(dt);if(S23)S23.openTick(dt);if(S24)S24.openTick(dt);if(S27)S27.openTick(dt);if(S29)S29.openTick(dt);if(S31)S31.openTick(dt);if(S32)S32.openTick(dt);if(S33)S33.openTick(dt);if(S34)S34.openTick(dt);if(DEEPV)DEEPV.openTick(dt);
  {const pa=polAction();if(pa)OPEN.prompt={t:`${keyE()} · ${pa.t}`}}
  if(!OPEN.prompt&&PCAR&&PCAR.kind==='boat'&&FERRY.hullDist(PCAR.p)<12)OPEN.prompt={t:`${keyE()} · Jump aboard the Eagle`};
  if(heliCallInput){heliCallInput=false;callHeli()}
@@ -8043,6 +8316,7 @@ function updateOpen(dt){OPEN.prompt=null;ferryTick(dt);if(S30)S30.early(dt);
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&CYN&&CYN.takeable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${SSX.unlocked().length?'Restock from Christian’s stash':'Grab Christian’s weapons'}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&DRT&&DRT.talkable&&DRT.prompt)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${DRT.prompt}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S23&&S23.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S23.prompt}`};
+ if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S34&&S34.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S34.prompt}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S33&&S33.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S33.prompt}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S32&&S32.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S32.prompt}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S31&&S31.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S31.prompt}`};
