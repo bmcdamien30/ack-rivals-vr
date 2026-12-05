@@ -562,7 +562,7 @@ body.kgon #area{bottom:calc(178px + env(safe-area-inset-bottom,0px))}
   <div id="wm-list"></div>
   <p class="wm-foot">Spawning somewhere also makes it where you come back after a wipeout.</p></aside></div></div>
 
-<section id="pause" class="overlay" hidden><div class="card"><p class="eyebrow">Paused · Build 34</p><h2>Take a breather</h2><p class="pause-keys" id="pause-keys">C or CAM changes the camera. M opens the island map. R puts you back on the road. N turns the music on or off.</p><div class="pm"><button id="b-resume" class="btn primary">Resume</button><button id="b-pmap" class="btn">Island map</button><button id="b-pcam" class="btn">Camera</button><button id="b-pmus" class="btn">Music</button><button id="b-ptp" class="btn">Trackpad controls</button><button id="b-pkg" class="btn">Key guide</button><button id="b-preal" class="btn">Realistic characters</button><button id="b-menu2" class="btn">Quit to main menu</button></div></div></section>
+<section id="pause" class="overlay" hidden><div class="card"><p class="eyebrow">Paused · Build 35</p><h2>Take a breather</h2><p class="pause-keys" id="pause-keys">C or CAM changes the camera. M opens the island map. R puts you back on the road. N turns the music on or off.</p><div class="pm"><button id="b-resume" class="btn primary">Resume</button><button id="b-pmap" class="btn">Island map</button><button id="b-pcam" class="btn">Camera</button><button id="b-pmus" class="btn">Music</button><button id="b-ptp" class="btn">Trackpad controls</button><button id="b-pkg" class="btn">Key guide</button><button id="b-preal" class="btn">Realistic characters</button><button id="b-menu2" class="btn">Quit to main menu</button></div></div></section>
 <section id="results" class="overlay" hidden><div class="card"><p class="eyebrow">Results</p><h2 id="res-title"></h2><div id="res-body"></div><div class="row"><button id="b-again" class="btn primary">Go again</button><button id="b-menu" class="btn">Menu</button></div></div></section>
 
 <script>
@@ -877,7 +877,7 @@ const mask=(function(){const c=document.createElement('canvas');c.width=MW;c.hei
  const blur=(a,r)=>{const t=new Float32Array(a.length);for(let y=0;y<MH;y++){let s=0;for(let k=-r;k<=r;k++)s+=a[y*MW+clamp(k,0,MW-1)];for(let xx=0;xx<MW;xx++){t[y*MW+xx]=s/(2*r+1);s+=a[y*MW+clamp(xx+r+1,0,MW-1)]-a[y*MW+clamp(xx-r,0,MW-1)]}}
   for(let xx=0;xx<MW;xx++){let s=0;for(let k=-r;k<=r;k++)s+=t[clamp(k,0,MH-1)*MW+xx];for(let y=0;y<MH;y++){a[y*MW+xx]=s/(2*r+1);s+=t[clamp(y+r+1,0,MH-1)*MW+xx]-t[clamp(y-r,0,MH-1)*MW+xx]}}};
  blur(m,3);blur(m,2);return m})();
-function maskAt(x,z){const m=maskAt0(x,z);if(BLUFF&&x>BLUFF.x0&&x<BLUFF.x1&&z>BLUFF.z0&&z<BLUFF.z1){const u=BLUFF.uAt(x,z);if(u!==null&&u>-6)return Math.min(m,.3)}if(SBEACH&&x>SBEACH.x0&&x<SBEACH.x1&&z>SBEACH.z0&&z<SBEACH.z1){const k=SBEACH.cell(x,z);if(k>=0&&SBEACH.H[k]>SBEACH.O[k]+.05)return Math.min(m,.3)}if(NBEACH&&x>NBEACH.x0&&x<NBEACH.x1&&z>NBEACH.z0&&z<NBEACH.z1){const k=NBEACH.cell(x,z);if(k>=0&&NBEACH.H[k]>NBEACH.O[k]+.05)return Math.min(m,.3)}if(typeof SFBEACH!=='undefined'&&SFBEACH&&SFBEACH.sandy(x,z))return Math.min(m,.3);if(AIR31&&AIR31.bare(x,z))return Math.min(m,.3);if(AIR31&&AIR31.field(x,z))return Math.min(m,.65);return m}
+function maskAt(x,z){const m=maskAt0(x,z);if(BLUFF&&x>BLUFF.x0&&x<BLUFF.x1&&z>BLUFF.z0&&z<BLUFF.z1){const u=BLUFF.uAt(x,z);if(u!==null&&u>-6)return Math.min(m,.3)}if(SBEACH&&x>SBEACH.x0&&x<SBEACH.x1&&z>SBEACH.z0&&z<SBEACH.z1){const k=SBEACH.cell(x,z);if(k>=0&&SBEACH.H[k]>SBEACH.O[k]+.05)return Math.min(m,.3)}if(NBEACH&&x>NBEACH.x0&&x<NBEACH.x1&&z>NBEACH.z0&&z<NBEACH.z1){const k=NBEACH.cell(x,z);if(k>=0&&NBEACH.H[k]>NBEACH.O[k]+.05)return Math.min(m,.3)}if(typeof SFBEACH!=='undefined'&&SFBEACH&&SFBEACH.sandy(x,z))return Math.min(m,.3);if(AIR31&&AIR31.bare(x,z))return Math.min(m,.3);if(AIR31&&AIR31.field(x,z))return Math.min(m,.65);if(typeof MIA35!=='undefined'&&MIA35&&x>MIA35.x0&&x<MIA35.x1&&z>MIA35.z0&&z<MIA35.z1){const k=MIA35.cell(x,z);if(k>=0&&MIA35.H[k]<MIA35.O[k]-.5)return Math.min(m,.45)}return m}
 function maskAt0(x,z){const fx=(x-B.x0)/B.w*MW-.5,fz=(z-B.z0)/B.h*MH-.5,ix=Math.floor(fx),iz=Math.floor(fz),tx=fx-ix,tz=fz-iz;
  const g=(i,j)=>mask[clamp(j,0,MH-1)*MW+clamp(i,0,MW-1)];return lerp(lerp(g(ix,iz),g(ix+1,iz),tx),lerp(g(ix,iz+1),g(ix+1,iz+1),tx),tz)}
 const GW=392,GH=271,cX=B.w/(GW-1),cZ=B.h/(GH-1),HG=new Float32Array(GW*GH),MG=new Float32Array(GW*GH);
@@ -890,7 +890,7 @@ for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=B.x0+i*cX,z=B.z0+j*cZ,m=maskA
 {const hx=(SITE.chickenbox.x+SITE.stopshop.x)/2,hz=(SITE.chickenbox.z+SITE.stopshop.z)/2;const fx=(hx-B.x0)/cX,fz=(hz-B.z0)/cZ,i0=Math.round(fx),j0=Math.round(fz),H0=HG[j0*GW+i0];
  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=B.x0+i*cX,z=B.z0+j*cZ,d=Math.hypot(x-hx,z-hz);if(d<200){const w=1-sm(90,190,d);HG[j*GW+i]=lerp(HG[j*GW+i],H0,w)}}}
 var BLUFF=null,DEEPH=null,DEEPV=null,UWH=null,TN_CEIL=null,S30=null;
-function groundH(x,z){if(UWH&&UWH.on&&x>UWH.x0&&x<UWH.x1&&z>UWH.z0&&z<UWH.z1){const v=UWH.at(x,z);if(v===v)return v}if(BLUFF&&BLUFF.on&&x>BLUFF.x0&&x<BLUFF.x1&&z>BLUFF.z0&&z<BLUFF.z1){const v=BLUFF.at(x,z);if(v===v)return v}if(SBEACH&&SBEACH.on&&x>SBEACH.x0&&x<SBEACH.x1&&z>SBEACH.z0&&z<SBEACH.z1){const v=SBEACH.at(x,z);if(v===v)return v}if(NBEACH&&NBEACH.on&&x>NBEACH.x0&&x<NBEACH.x1&&z>NBEACH.z0&&z<NBEACH.z1){const v=NBEACH.at(x,z);if(v===v)return v}if(typeof SFBEACH!=='undefined'&&SFBEACH&&SFBEACH.on&&x>SFBEACH.x0&&x<SFBEACH.x1&&z>SFBEACH.z0&&z<SFBEACH.z1){const v=SFBEACH.at(x,z);if(v===v)return v}if(typeof SH34!=='undefined'&&SH34&&SH34.on&&x>SH34.x0&&x<SH34.x1&&z>SH34.z0&&z<SH34.z1){const v=SH34.at(x,z);if(v===v)return v}if(DEEPH&&DEEPH.on&&x>DEEPH.x0&&x<DEEPH.x1&&z>DEEPH.z0&&z<DEEPH.z1){const v=DEEPH.at(x,z);if(v===v)return v}return groundH0(x,z)}
+function groundH(x,z){if(UWH&&UWH.on&&x>UWH.x0&&x<UWH.x1&&z>UWH.z0&&z<UWH.z1){const v=UWH.at(x,z);if(v===v)return v}if(BLUFF&&BLUFF.on&&x>BLUFF.x0&&x<BLUFF.x1&&z>BLUFF.z0&&z<BLUFF.z1){const v=BLUFF.at(x,z);if(v===v)return v}if(SBEACH&&SBEACH.on&&x>SBEACH.x0&&x<SBEACH.x1&&z>SBEACH.z0&&z<SBEACH.z1){const v=SBEACH.at(x,z);if(v===v)return v}if(NBEACH&&NBEACH.on&&x>NBEACH.x0&&x<NBEACH.x1&&z>NBEACH.z0&&z<NBEACH.z1){const v=NBEACH.at(x,z);if(v===v)return v}if(typeof SFBEACH!=='undefined'&&SFBEACH&&SFBEACH.on&&x>SFBEACH.x0&&x<SFBEACH.x1&&z>SFBEACH.z0&&z<SFBEACH.z1){const v=SFBEACH.at(x,z);if(v===v)return v}if(typeof SH34!=='undefined'&&SH34&&SH34.on&&x>SH34.x0&&x<SH34.x1&&z>SH34.z0&&z<SH34.z1){const v=SH34.at(x,z);if(v===v)return v}if(typeof MIA35!=='undefined'&&MIA35&&MIA35.on&&x>MIA35.x0&&x<MIA35.x1&&z>MIA35.z0&&z<MIA35.z1){const v=MIA35.at(x,z);if(v===v)return v}if(DEEPH&&DEEPH.on&&x>DEEPH.x0&&x<DEEPH.x1&&z>DEEPH.z0&&z<DEEPH.z1){const v=DEEPH.at(x,z);if(v===v)return v}return groundH0(x,z)}
 function groundH0(x,z){const fx=(x-B.x0)/cX,fz=(z-B.z0)/cZ,i=Math.floor(fx),j=Math.floor(fz);if(i<0||j<0||i>=GW-1||j>=GH-1)return -8;
  const tx=fx-i,tz=fz-j,a=HG[j*GW+i],b=HG[j*GW+i+1],c=HG[(j+1)*GW+i],d=HG[(j+1)*GW+i+1];return lerp(lerp(a,b,tx),lerp(c,d,tx),tz)}
 function groundN(x,z,out){const e=2;const hx=groundH(x+e,z)-groundH(x-e,z),hz=groundH(x,z+e)-groundH(x,z-e);return out.set(-hx,2*e,-hz).normalize()}
@@ -1108,6 +1108,43 @@ SH34=(function(){
   const tx=fx-i,tz=fz-j,a=H[j*NX+i],b=H[j*NX+i+1],c=H[(j+1)*NX+i],d=H[(j+1)*NX+i+1];return lerp(lerp(a,b,tx),lerp(c,d,tx),tz)};
  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=B.x0+i*cX,z=B.z0+j*cZ;if(x<x0+cX+1||x>x1-cX-1||z<z0+cZ+1||z>z1-cZ-1)continue;const v=at(x,z),k=Math.round((z-z0)/D)*NX+Math.round((x-x0)/D);if(!(v===v)||!(H[k]>O[k]+.05))continue;const g=j*GW+i;HG[g]=Math.max(HG[g],v-.8)}
  return{P,S,near,pt,sAt,bar:{s:sBar,x:C[0],z:C[1],a:ca,RA,RC,TOP,loc},H,O,NX,NZ,D,x0,z0,x1,z1,at,on:true}})();
+/* ---------- Build 35: Miacomet Pond ----------
+   A long, narrow freshwater pond behind the dunes of Miacomet beach, wide at the south end and narrowing to a thin creek
+   in the north, carved into the open land between the two West Miacomet roads. The dune ridge between the pond and the
+   beach is left as it is. Everything here only ever lowers the ground. */
+var MIA35=null;
+MIA35=(function(){
+ const SP=[[-705,1770,26],[-700,1730,36],[-705,1680,32],[-712,1620,24],[-722,1560,17],[-738,1500,12],[-760,1440,8],[-785,1390,5],[-812,1345,3]];
+ const RCL=27;// keep the banks this far from the middle of any road
+ const D=4,M=92,x0=Math.floor((-812-M)/D)*D,x1=Math.ceil((-700+36+M)/D)*D,z0=Math.floor((1345-M)/D)*D,z1=Math.ceil((1770+M)/D)*D,NX=(x1-x0)/D+1,NZ=(z1-z0)/D+1;
+ const SEGS=[];MAP.roads.forEach(r=>{const p=r.pts;for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];if(Math.max(a[0],b[0])<x0-60||Math.min(a[0],b[0])>x1+60||Math.max(a[1],b[1])<z0-60||Math.min(a[1],b[1])>z1+60)continue;SEGS.push([a[0],a[1],b[0],b[1]])}});
+ const rd=(x,z)=>{let bd=1e9;for(const s of SEGS){const vx=s[2]-s[0],vz=s[3]-s[1],L=vx*vx+vz*vz||1,t=clamp(((x-s[0])*vx+(z-s[1])*vz)/L,0,1),d=Math.hypot(x-s[0]-vx*t,z-s[1]-vz*t);if(d<bd)bd=d}return bd};
+ // signed distance into the pond (positive in the water) and how far along the spine
+ const sd=(x,z)=>{let bd=1e9,hw=0,al=0,acc=0;for(let i=0;i<SP.length-1;i++){const a=SP[i],b=SP[i+1],vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz,L=Math.sqrt(L2),t=clamp(((x-a[0])*vx+(z-a[1])*vz)/L2,0,1),d=Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t),w=lerp(a[2],b[2],t),e=w-d;
+   if(-e<bd){bd=-e;hw=w;al=acc+t*L}acc+=L}return[-bd+3*(vnoise(x*.035,z*.035)-.5),al,hw]};
+ const H=new Float32Array(NX*NZ),O=new Float32Array(NX*NZ),E=new Float32Array(NX*NZ);
+ const bank=e=>e>=0?-.35-Math.min(e,11)*.2:(e>-3?.25+(-e)*.1:.55+(-e-3)*.55);
+ for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const k=j*NX+i,x=x0+i*D,z=z0+j*D,o=groundH(x,z);O[k]=o;let e=sd(x,z)[0];if(e>-40){const r=rd(x,z);e=Math.min(e,r-RCL)}E[k]=e;H[k]=Math.min(o,bank(e))}
+ const at=(x,z)=>{const fx=(x-x0)/D,fz=(z-z0)/D,i=Math.floor(fx),j=Math.floor(fz);if(i<0||j<0||i>=NX-1||j>=NZ-1)return NaN;
+  const tx=fx-i,tz=fz-j,a=H[j*NX+i],b=H[j*NX+i+1],c=H[(j+1)*NX+i],d=H[(j+1)*NX+i+1];return lerp(lerp(a,b,tx),lerp(c,d,tx),tz)};
+ const cell=(x,z)=>{const i=Math.round((x-x0)/D),j=Math.round((z-z0)/D);return i<0||j<0||i>=NX||j>=NZ?-1:j*NX+i};
+ const chg=k=>H[k]<O[k]-.05;
+ // sink the coarse ground under the pond and a cell around it, so it never pokes through the fine banks
+ const LOW=new Uint8Array(GW*GH);let nL=0;
+ for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=B.x0+i*cX,z=B.z0+j*cZ;if(x<x0+2*cX+D||x>x1-2*cX-D||z<z0+2*cZ+D||z>z1-2*cZ-D)continue;
+  let any=false,mn=1e9;for(let zz=z-cZ;zz<=z+cZ;zz+=D)for(let xx=x-cX;xx<=x+cX;xx+=D){const k=cell(xx,zz);if(k<0)continue;if(chg(k))any=true;if(H[k]<mn)mn=H[k]}
+  if(!any)continue;const g=j*GW+i;HG[g]=Math.min(HG[g],mn-1.5);LOW[g]=1;nL++}
+ // where the fine mesh has to cover: within one coarse cell of any sunk vertex
+ const need=new Uint8Array(NX*NZ);
+ for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const x=x0+i*D,z=z0+j*D,gi=Math.floor((x-B.x0)/cX),gj=Math.floor((z-B.z0)/cZ);let f=0;
+  for(let b=-1;b<=2&&!f;b++)for(let a=-1;a<=2;a++){const ii=gi+a,jj=gj+b;if(ii>=0&&jj>=0&&ii<GW&&jj<GH&&LOW[jj*GW+ii]&&Math.abs(B.x0+ii*cX-x)<=cX+.01&&Math.abs(B.z0+jj*cZ-z)<=cZ+.01){f=1;break}}need[j*NX+i]=f}
+ const water=(x,z)=>{const k=cell(x,z);return k>=0&&H[k]<-.3};
+ const pt=(f,off)=>{// a point along the spine (f 0 south .. 1 north), off metres to the east (+) or west (-) of the middle
+  let tot=0;const L=[];for(let i=0;i<SP.length-1;i++){const l=Math.hypot(SP[i+1][0]-SP[i][0],SP[i+1][1]-SP[i][1]);L.push(l);tot+=l}
+  let s=clamp(f,0,1)*tot,i=0;while(i<L.length-1&&s>L[i]){s-=L[i];i++}const a=SP[i],b=SP[i+1],t=clamp(s/L[i],0,1),vx=(b[0]-a[0])/L[i],vz=(b[1]-a[1])/L[i];
+  let px=-vz,pz=vx;if(px<0){px=-px;pz=-pz}return[a[0]+(b[0]-a[0])*t+px*off,a[1]+(b[1]-a[1])*t+pz*off,lerp(a[2],b[2],t)]};
+ return{SP,sd,rd,H,O,E,NX,NZ,D,x0,z0,x1,z1,at,cell,chg,need,LOW,nL,water,pt,on:true}})();
+
 
 
 
@@ -1362,6 +1399,23 @@ const SH34M=(function(){if(typeof SH34==='undefined'||!SH34)return null;const{H,
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('color',new T.BufferAttribute(col,3));g.setIndex(new T.Uint16BufferAttribute(ind,1));g.computeVertexNormals();g.computeBoundingSphere();
  const mt=terrain.material.clone(),tob=terrain.material.onBeforeCompile;mt.polygonOffset=true;mt.polygonOffsetFactor=-1;mt.polygonOffsetUnits=-2;
  if(GFX.L>=1&&tob){mt.customProgramCacheKey=()=>'sh34bar';mt.onBeforeCompile=sh=>tob.call(terrain.material,sh)}
+ const m=new T.Mesh(g,mt);m.receiveShadow=true;scene.add(m);return{mesh:m,tris:ind.length/3,verts:n}})();
+/* Build 35: the banks and bed of Miacomet Pond, drawn finer than the island's ground so the narrow pond keeps its shape */
+const MIA35M=(function(){if(typeof MIA35==='undefined'||!MIA35)return null;const{H,O,NX,NZ,D,x0,z0,need,LOW}=MIA35,idx=new Int32Array(NX*NZ).fill(-1);let n=0;
+ for(let k=0;k<NX*NZ;k++)if(need[k])idx[k]=n++;
+ const TC=terrain.geometry.attributes.color,pos=new Float32Array(n*3),col=new Float32Array(n*3),ind=[],c=new T.Color(),cb=new T.Color(),tc=new T.Color();
+ const MUD=new T.Color('#4d5640'),DEEP=new T.Color('#33402f'),SAND=new T.Color('#cdbb8c'),GRASS=new T.Color('#6b7c43'),RUSH=new T.Color('#7f8a4a'),SCRUB=new T.Color('#55683a');
+ const coarse=(x,z)=>{const fx=(x-B.x0)/cX,fz=(z-B.z0)/cZ,i=Math.floor(fx),j=Math.floor(fz),tx=fx-i,tz=fz-j;let r=0,g=0,b=0,w=0;
+  for(const[a,bb,ww]of[[0,0,(1-tx)*(1-tz)],[1,0,tx*(1-tz)],[0,1,(1-tx)*tz],[1,1,tx*tz]]){const ii=i+a,jj=j+bb;if(ii<0||jj<0||ii>=GW||jj>=GH)continue;const g2=jj*GW+ii;if(LOW[g2]||ww<=0)continue;r+=TC.getX(g2)*ww;g+=TC.getY(g2)*ww;b+=TC.getZ(g2)*ww;w+=ww}
+  return w>.001?tc.setRGB(r/w,g/w,b/w):tc.copy(SCRUB)};
+ for(let k=0;k<NX*NZ;k++){const v=idx[k];if(v<0)continue;const i=k%NX,j=Math.floor(k/NX),x=x0+i*D,z=z0+j*D,h=H[k];pos[v*3]=x;pos[v*3+1]=h;pos[v*3+2]=z;
+  const n2=vnoise(x*.07,z*.07),drop=O[k]-h;
+  if(h<-.3)cb.copy(MUD).lerp(DEEP,sm(-.4,-2.4,h));else if(h<.9)cb.copy(SAND).lerp(RUSH,sm(.35,.9,h)*.7);else cb.copy(GRASS).lerp(SCRUB,n2).lerp(RUSH,sm(3,.9,h)*.5);
+  c.copy(coarse(x,z)).lerp(cb,sm(0,2.5,drop)).multiplyScalar(.94+.1*n2);col[v*3]=c.r;col[v*3+1]=c.g;col[v*3+2]=c.b}
+ for(let j=0;j<NZ-1;j++)for(let i=0;i<NX-1;i++){const a=idx[j*NX+i],b=idx[j*NX+i+1],cc=idx[(j+1)*NX+i],d=idx[(j+1)*NX+i+1];if(a<0||b<0||cc<0||d<0)continue;ind.push(a,cc,b,b,cc,d)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('color',new T.BufferAttribute(col,3));g.setIndex(n>65535?new T.Uint32BufferAttribute(ind,1):new T.Uint16BufferAttribute(ind,1));g.computeVertexNormals();g.computeBoundingSphere();
+ const mt=terrain.material.clone(),tob=terrain.material.onBeforeCompile;mt.polygonOffset=true;mt.polygonOffsetFactor=-1;mt.polygonOffsetUnits=-2;
+ if(GFX.L>=1&&tob){mt.customProgramCacheKey=()=>'mia35';mt.onBeforeCompile=sh=>tob.call(terrain.material,sh)}
  const m=new T.Mesh(g,mt);m.receiveShadow=true;scene.add(m);return{mesh:m,tris:ind.length/3,verts:n}})();
 const NBEACHM=(function(){if(!NBEACH)return null;const NB=NBEACH,{H,O,U,WT,NX,NZ,D,x0,z0}=NB,idx=new Int32Array(NX*NZ).fill(-1),ch=new Uint8Array(NX*NZ);let n=0;
  for(let k=0;k<NX*NZ;k++)if(H[k]>O[k]+.03)ch[k]=1;
@@ -4846,6 +4900,239 @@ const S34=(function(){if(typeof SH34==='undefined'||!SH34)return null;const rr=m
  const _ot=openTick;
  return{openTick(dt){vis();_ot(dt)},spot,sharksStart,sharksTick,sharksHud,sharksClean,get talkable(){return API.talkable},get prompt(){return API.prompt},interact(){if(API.act)API.act()},
   FOLK,SHELLS,SEALS,SHK,SL,ST,TW,platY,onTower,climbUp,climbDown,binocs,BO,CI,AREAS,flags,SIGNS,COLS,gotS,nearSeal,sealB,shkM,ladder}})();
+/* ---------- Build 35: Miacomet beach, Miacomet Pond and the beach shack ----------
+   Look (from the conservation land's public page, a birding guide, beach guides and maps): a long, narrow freshwater pond
+   that runs north from the dunes behind Miacomet beach, about 400 feet wide at the south end and narrowing to a thin creek.
+   Houses and lawns on three sides, a sandy launch at the south end, kayaks, canoes and paddleboards. Painted and snapping
+   turtles, perch and bass, swans, ducks, egrets and red-winged blackbirds. The beach in front is a wide ocean beach with rough
+   surf and rip currents, reached down a sand road, and a favorite sunset spot. A weathered shingled beach shack on the dune
+   looks over both. Everything here is the game's own: the Driftwood shack, the Pond Paddle rack, the signs and the people.
+   Things to do: Turtle Crossing for Wren (bring five stranded painted turtles back to the turtle log, and leave the snapper
+   alone), a free paddleboard on the pond, the shack to walk into and its roof deck to climb, ten lost fishing lures for Pip,
+   and people to talk to at the launch, the shack and the west bank. */
+const S35=(function(){if(typeof MIA35==='undefined'||!MIA35)return null;const rr=mulberry(3535),q2=GFX.q2,P=MIA35;
+ const G=(x,z)=>groundH(x,z),V3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
+ const KitW=()=>{const L={};return{add(k,g,x,y,z,ry=0,rx=0,rz=0){(L[k]||(L[k]=[])).push({g,x,y,z,ry,rx,rz})},
+  build(M,par,noShadow){const out=[],m4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(0,0,0,'YXZ'),nm=new T.Matrix3(),v=new T.Vector3(),pv=new T.Vector3(),one=new T.Vector3(1,1,1);
+   for(const k in L){const PP=[],N=[];for(const it of L[k]){const g=it.g.index?it.g.toNonIndexed():it.g;e.set(it.rx,it.ry,it.rz,'YXZ');q.setFromEuler(e);m4.compose(pv.set(it.x,it.y,it.z),q,one);nm.getNormalMatrix(m4);
+     const pa=g.attributes.position,na=g.attributes.normal;for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(m4);PP.push(v.x,v.y,v.z);v.fromBufferAttribute(na,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z)}}
+    const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(PP,3));bg.setAttribute('normal',new T.Float32BufferAttribute(N,3));bg.computeBoundingSphere();
+    const me=new T.Mesh(bg,M[k]);me.castShadow=!q2&&!noShadow;me.receiveShadow=true;(par||scene).add(me);out.push(me)}return out}}};
+ // a frame f={x,y,z,a}: local x to the right, local z forward
+ const RT=(f,lx,lz)=>[f.x+lx*Math.cos(f.a)+lz*Math.sin(f.a),f.z-lx*Math.sin(f.a)+lz*Math.cos(f.a)];
+ const box=(w,h,d)=>new T.BoxGeometry(w,h,d),cyl=(r1,r2,h,n=8)=>new T.CylinderGeometry(r1,r2,h,n);
+ const M={white:mat('#f2efe6'),trim:mat('#f4f2ea'),wood:mat('#a08a68'),dwood:mat('#7a6548'),deck:mat('#b49c74'),gwood:mat('#9a9184'),shingle:mat('#8e8c86'),roof:mat('#5c5f63'),glass:mat('#33434f'),
+  red:mat('#d33a2c'),yel:mat('#f2c53d'),blue:mat('#2f74b8'),teal:mat('#2a9d8f'),green:mat('#3f8a4a'),coral:mat('#ef7a5a'),navy:mat('#25365a'),metal:mat('#8a8f97'),dark:mat('#2b2b2e'),orange:mat('#f08a2a'),
+  rope:mat('#d6cba8'),sand:mat('#d9c493'),cream:mat('#efe4c4'),rug:mat('#b5543c'),lamp:mat('#ffe7a8'),board:mat('#e9e2cf'),pink:mat('#e0709a'),lime:mat('#9ccf4a')};
+ const cnv=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');fn(x,w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t};
+ const signTex=(lines,bg,fg,w=512,h=256)=>cnv(w,h,(x,W,H)=>{x.fillStyle=bg;x.fillRect(0,0,W,H);x.strokeStyle=fg;x.lineWidth=10;x.strokeRect(10,10,W-20,H-20);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';
+  const n=lines.length;lines.forEach((l,i)=>{const big=i===0;x.font=`bold ${big?Math.round(H*(n>2?.24:.3)):Math.round(H*.15)}px Barlow Condensed, Arial Narrow, sans-serif`;x.fillText(l,W/2,H*(n===1?.5:(i+.75)/(n+.5)),W-40)})});
+ const COLS=[];const boxCol=(f,lx,lz,hw,hd,top,bot)=>{const p=RT(f,lx,lz);const o={type:'b',x:p[0],z:p[1],c:Math.cos(f.a),s:-Math.sin(f.a),hw,hd,top};if(bot!==undefined)o.bot=bot;addCollider(o);COLS.push(o);return o};
+ const plat=(f,x0,x1,z0,z1,top)=>{const o={fx:f.x,fz:f.z,c:Math.cos(f.a),s:Math.sin(f.a),x0,x1,z0,z1,top,lvl:1};PLATS.push(o);return o};
+ let BG=new T.Group();scene.add(BG);let K=KitW();const put=(k,g,f,lx,ly,lz,ry=0,rx=0,rz=0)=>{const p=RT(f,lx,lz);K.add(k,g,p[0],f.y+ly,p[1],f.a+ry,rx,rz)};
+ const onG=(f,lx,lz)=>{const p=RT(f,lx,lz);return G(p[0],p[1])};
+ const SIGNS=[];const post=(f,lx,lz,tex,w,h,y=1.6,ry=0)=>{const p=RT(f,lx,lz),gy=G(p[0],p[1]);K.add('wood',box(.12,y+h/2,.12),p[0]-Math.cos(f.a+ry)*(w/2-.15),gy+(y+h/2)/2,p[1]+Math.sin(f.a+ry)*(w/2-.15),f.a+ry);
+  K.add('wood',box(.12,y+h/2,.12),p[0]+Math.cos(f.a+ry)*(w/2-.15),gy+(y+h/2)/2,p[1]-Math.sin(f.a+ry)*(w/2-.15),f.a+ry);
+  const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshLambertMaterial({map:tex,side:T.DoubleSide}));m.position.set(p[0],gy+y,p[1]);m.rotation.y=f.a+ry;BG.add(m);SIGNS.push(m);return m};
+ const mg=(items,colFn)=>{const PP=[],N=[],C=[],m4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),nm=new T.Matrix3(),v=new T.Vector3(),c=new T.Color();
+  for(const[g0,o]of items){const g=g0.index?g0.toNonIndexed():g0;e.set(o.rx||0,o.ry||0,o.rz||0);q.setFromEuler(e);m4.compose(new T.Vector3(o.x||0,o.y||0,o.z||0),q,new T.Vector3(o.sx||1,o.sy||1,o.sz||1));nm.getNormalMatrix(m4);
+   const pa=g.attributes.position,na=g.attributes.normal;for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(m4);PP.push(v.x,v.y,v.z);const px=v.x,py=v.y,pz=v.z;v.fromBufferAttribute(na,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z);if(colFn){colFn(px,py,pz,v,o,c);C.push(c.r,c.g,c.b)}}}
+  const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(PP,3));bg.setAttribute('normal',new T.Float32BufferAttribute(N,3));if(colFn)bg.setAttribute('color',new T.Float32BufferAttribute(C,3));bg.computeBoundingSphere();return bg};
+ const oc=(col)=>(x,y,z,n,o,c)=>c.set(o.c||col);// color per part
+ const VC=new T.MeshLambertMaterial({vertexColors:true});
+ const E=(x,z)=>{const k=P.cell(x,z);return k<0?-99:P.E[k]};
+ // a point on the bank: f 0 (south) to 1 (north) along the pond, side +1 east or -1 west, e how far into the water (negative is up on the bank)
+ const bank=(f,side,e)=>{let off=0,p=P.pt(f,0);for(let k=0;k<90;k++){p=P.pt(f,off);if(E(p[0],p[1])<=e)break;off+=side*.8}return[p[0],p[1]]};
+ const wet=(f,off)=>{const p=P.pt(f,off);return E(p[0],p[1])>2.2};
+ const C0=P.pt(0,0),CM=P.pt(.45,0);
+ AREAS.push({n:'Miacomet Pond',x:-708,z:1700,r:105},{n:'Miacomet Pond',x:-735,z:1525,r:110},{n:'Miacomet Pond',x:-790,z:1400,r:70},{n:'Miacomet Beach',x:-700,z:1848,r:75});
+ const ZONES=[];const zone=(cx,cz,r)=>{BG=new T.Group();scene.add(BG);K=KitW();const A={c:[cx,cz],r,g:BG,k:K};ZONES.push(A);return A};
+ const done=A=>{A.meshes=A.k.build(M,A.g)};
+
+ // =================== the Driftwood beach shack, on the dune between the pond and the ocean ===================
+ const AZ=zone(-700,1790,650);
+ const SHK={x:-688,z:1803,a:0,y:0};{let mx=-1e9;for(const a of[-3.6,0,3.6])for(const b of[-2.8,0,2.8,4.8])mx=Math.max(mx,onG(SHK,a,b));SHK.y=mx+.45}
+ const SW=7,SD=5.6,WH=2.75,FL=.18,roofY=SHK.y+FL+WH+.2;
+ {const f=SHK;
+  // stilts under the floor and the porch, down to the sand
+  for(const x of[-3.4,-1.15,1.15,3.4])for(const z of[-2.7,0,2.7,4.5]){const gy=onG(f,x,z),h=SHK.y-gy+.2;if(h>.05)put('gwood',box(.22,h,.22),f,x,gy-SHK.y+h/2-.1,z)}
+  put('deck',box(SW+.2,FL,SD+.2),f,0,FL/2,0);put('deck',box(SW+.2,FL,2.0),f,0,FL/2,SD/2+1.0);
+  // shingled walls with a door in the front (the ocean side) and windows all round
+  const wall=(lx,lz,w,ry)=>put('shingle',box(w,WH,.16),f,lx,FL+WH/2,lz,ry);
+  wall(-2.3,SD/2,2.4,0);wall(2.3,SD/2,2.4,0);put('shingle',box(1.1,WH-2.15,.16),f,0,FL+2.15+(WH-2.15)/2,SD/2);
+  wall(0,-SD/2,SW,0);wall(-SW/2,0,SD,Math.PI/2);wall(SW/2,0,SD,Math.PI/2);
+  for(const[x,z,ry]of[[-2.3,SD/2+.09,0],[2.3,SD/2+.09,0],[-1.6,-SD/2-.09,0],[1.6,-SD/2-.09,0],[-SW/2-.09,0,Math.PI/2],[SW/2+.09,-.8,Math.PI/2]]){put('glass',box(1.1,.9,.04),f,x,FL+1.55,z,ry);put('trim',box(1.3,.1,.08),f,x,FL+2.05,z,ry);put('trim',box(1.3,.1,.08),f,x,FL+1.05,z,ry)}
+  for(const[x,z]of[[-SW/2,-SD/2],[SW/2,-SD/2],[-SW/2,SD/2],[SW/2,SD/2]])put('trim',box(.2,WH,.2),f,x,FL+WH/2,z);
+  put('trim',box(.12,2.15,.12),f,-.56,FL+1.07,SD/2);put('trim',box(.12,2.15,.12),f,.56,FL+1.07,SD/2);put('trim',box(1.24,.12,.12),f,0,FL+2.17,SD/2);
+  // flat roof with a roof deck and rail, and a little cupola box for the stair hatch
+  put('roof',box(SW+.5,.2,SD+.5),f,0,FL+WH+.1,0);put('trim',box(SW+.6,.14,SD+.6),f,0,FL+WH-.02,0);
+  for(const[x,z,w,d]of[[0,SD/2+.1,SW+.3,.07],[0,-SD/2-.1,SW+.3,.07],[-SW/2-.1,0,.07,SD+.3],[SW/2-.1+.2,-1.2,.07,3.4]]){put('white',box(w,.07,d),f,x,FL+WH+1.15,z);put('white',box(w,.07,d),f,x,FL+WH+.65,z)}
+  for(let i=0;i<9;i++){const x=-SW/2+i*SW/8;put('white',box(.08,1,.08),f,x,FL+WH+.7,SD/2+.1);put('white',box(.08,1,.08),f,x,FL+WH+.7,-SD/2-.1)}
+  put('gwood',box(1.6,.45,.5),f,-1.5,FL+WH+.42,-1.8);put('navy',box(1.5,.08,.45),f,-1.5,FL+WH+.68,-1.8);// a bench facing the pond
+  // porch: rail, two chairs, a surfboard against the wall, a quarterboard over the door
+  for(const s of[-1,1]){put('white',box(.08,.08,2.0),f,s*(SW/2+.05),FL+.95,SD/2+1.0);put('white',box(.08,1,.08),f,s*(SW/2+.05),FL+.5,SD/2+2.0)}
+  put('white',box(2.4,.08,.08),f,-2.3,FL+.95,SD/2+2.0);put('white',box(2.4,.08,.08),f,2.3,FL+.95,SD/2+2.0);
+  for(const s of[-1,1]){put('teal',box(.6,.08,.6),f,s*2.2,FL+.45,SD/2+1.0);put('teal',box(.6,.7,.08),f,s*2.2,FL+.8,SD/2+.72,0,-.25);for(const a of[-.25,.25])for(const b of[-.25,.25])put('teal',box(.06,.45,.06),f,s*2.2+a,FL+.22,SD/2+1.0+b)}
+  put('yel',new T.CapsuleGeometry(.26,1.7,3,8),f,3.05,FL+1.1,SD/2+.25,0,0,.12);
+  // stairs up the east side to the roof deck
+  for(let i=0;i<10;i++)put('deck',box(.8,.08,.32),f,SW/2+.55,FL+.25+i*.29,SD/2+.4-i*.32);put('gwood',box(.1,3.4,.1),f,SW/2+.95,FL+1.6,SD/2-1.0,0,.84);
+  // inside: bunk, table and chairs, a shelf of jars, a rug, a lantern, a fishing rod
+  put('rug',box(3,.02,2),f,0,FL+.01,.2);put('dwood',box(1.9,.45,.9),f,-2.4,FL+.22,-2.2);put('cream',box(1.8,.14,.8),f,-2.4,FL+.52,-2.2);put('dwood',box(1.9,.08,.9),f,-2.4,FL+1.5,-2.2);put('cream',box(1.8,.14,.8),f,-2.4,FL+1.6,-2.2);
+  for(const[x,z]of[[-3.3,-2.6],[-1.5,-2.6],[-3.3,-1.8],[-1.5,-1.8]])put('dwood',box(.08,1.7,.08),f,x,FL+.85,z);
+  put('wood',box(1.2,.08,.8),f,1.6,FL+.75,-.6);for(const[x,z]of[[1.1,-.95],[2.1,-.95],[1.1,-.25],[2.1,-.25]])put('wood',box(.07,.72,.07),f,x,FL+.36,z);
+  for(const x of[.75,2.45]){put('wood',box(.42,.06,.42),f,x,FL+.45,-.6);put('wood',box(.06,.45,.42),f,x+(x<1?-.2:.2),FL+.7,-.6)}
+  put('dwood',box(2.2,.06,.3),f,1.8,FL+1.55,-SD/2+.25);for(let i=0;i<6;i++)put(['teal','lime','blue','cream','teal','lime'][i],cyl(.08,.08,.22,8),f,.9+i*.34,FL+1.7,-SD/2+.25);
+  put('lamp',new T.SphereGeometry(.12,8,6),f,1.6,FL+.9,-.6);put('dwood',cyl(.015,.015,2.4,5),f,3.2,FL+1.2,1.6,0,0,.25)}
+ boxCol(SHK,0,-SD/2,SW/2,.12,SHK.y+FL+WH);boxCol(SHK,-SW/2,0,.12,SD/2,SHK.y+FL+WH);boxCol(SHK,SW/2,0,.12,SD/2,SHK.y+FL+WH);
+ boxCol(SHK,-2.3,SD/2,1.2,.12,SHK.y+FL+WH);boxCol(SHK,2.3,SD/2,1.2,.12,SHK.y+FL+WH);boxCol(SHK,-2.4,-2.2,.95,.45,SHK.y+FL+1.65);boxCol(SHK,1.6,-.6,.6,.4,SHK.y+FL+.8);
+ const floorY=SHK.y+FL;plat(SHK,-SW/2,SW/2,-SD/2,SD/2+2.0,floorY);
+ {const f=SHK,gy=onG(f,0,SD/2+2.6),n=Math.max(1,Math.ceil((floorY-gy)/.24));for(let i=0;i<n;i++){const t=(i+1)/(n+1),y=gy+(floorY-gy)*t,lz=SD/2+2.0+(n-i)*.34;put('deck',box(1.6,.1,.36),f,0,y-SHK.y,lz);plat(f,-.8,.8,lz-.18,lz+.18,y)}}
+ PLATS.push({fn:(x,z,y)=>{if(y===undefined||y<roofY-1.4)return -1e9;const lx=x-SHK.x,lz=z-SHK.z;return Math.abs(lx)<SW/2+.1&&Math.abs(lz)<SD/2+.1?roofY:-1e9}});
+ post(SHK,-4.6,SD/2+3.0,signTex(['DRIFTWOOD','beach shack · pond out back, ocean out front'],'#f4f1e6','#3b5f86'),2.6,1.2,1.4);
+ {const m=new T.Mesh(new T.PlaneGeometry(2.0,.45),new T.MeshLambertMaterial({map:signTex(['DRIFTWOOD'],'#20324f','#f2e6c8',512,120)}));const p=RT(SHK,0,SD/2+.1);m.position.set(p[0],floorY+2.5,p[1]);BG.add(m)}
+
+ // =================== the launch at the south end of the pond: dock, Pond Paddle rack, the turtle log ===================
+ const DK={x:-705,z:1801,a:Math.PI,y:0};{let lz=0;for(;lz<14&&E(...RT(DK,0,lz))<-1.2;lz+=.5);DK.lz0=lz;const g0=onG(DK,0,lz);DK.y=clamp(g0+.05,.65,1.5)}
+ const dockTop=DK.y,DL=11;
+ {const f=DK;for(let i=0;i<DL/.5;i++){const lz=DK.lz0-1+i*.5;put('deck',box(2.0,.08,.44),f,0,.0,lz)}
+  for(let i=0;i<=DL;i+=2.5)for(const s of[-1,1]){const lz=DK.lz0-1+i,gy=onG(f,s*.95,lz),b=Math.min(gy,-1.2);put('gwood',cyl(.11,.11,dockTop-b+.5,6),f,s*.95,(b-dockTop)/2+.25,lz)}
+  plat(f,-1,1,DK.lz0-1.2,DK.lz0-1+DL,dockTop)}
+ const LN={x:-713,z:1801.5,a:Math.PI,y:0};LN.y=G(LN.x,LN.z);
+ {const f=LN;// kayak rack with three kayaks and a canoe turned over beside it
+  for(const s of[-1,1]){put('gwood',box(.12,1.5,.12),f,s*1.3,.75,0);put('gwood',box(.12,1.5,.12),f,s*1.3,.75,.9)}
+  for(const y of[.5,1.0,1.45]){put('gwood',box(2.8,.08,.1),f,0,y,0);put('gwood',box(2.8,.08,.1),f,0,y,.9)}
+  ['orange','yel','teal'].forEach((c,i)=>put(c,new T.CapsuleGeometry(.28,2.3,3,8),f,0,.62+i*.48,.45,Math.PI/2,0,Math.PI/2));
+  put('red',new T.CapsuleGeometry(.4,3.4,3,10),f,2.6,.25,2.2,0,Math.PI/2,0);
+  for(let i=0;i<4;i++)put('yel',box(.5,.12,.35),f,-2.4,.1+i*.13,1.6);// a stack of life jackets
+  post(f,-2.6,-.6,signTex(['POND PADDLE','free paddleboards · wear a life jacket','Paddle easy · give the swans room'],'#2a9d8f','#fff7df'),2.6,1.3,1.4,Math.PI)}
+ const MSIGN={x:-723,z:1804,a:Math.PI+.4,y:0};post(MSIGN,0,0,signTex(['MIACOMET POND','paddle · fish · watch for turtles','Snapping turtles bite: look, don’t touch'],'#3f6b3a','#f4f1e6'),3.0,1.4,1.7,Math.PI);
+ const BSIGN={x:-697,z:1832,a:0,y:0};post(BSIGN,0,0,signTex(['MIACOMET BEACH','Strong surf · rip currents','No lifeguard on duty · sunsets every night'],'#3b5f86','#f4f1e6'),3.0,1.4,1.7);
+ // the turtle log at the water's edge, east of the dock
+ const LOG=(()=>{const p=bank(.03,1,.6);return{x:p[0],z:p[1],a:.5}})();LOG.y=Math.max(G(LOG.x,LOG.z),-.45);
+ K.add('dwood',cyl(.32,.38,5.4,8),LOG.x,LOG.y+.1,LOG.z,LOG.a,0,Math.PI/2);K.add('dwood',cyl(.1,.14,1.2,5),LOG.x+.8,LOG.y+.5,LOG.z+.4,LOG.a,.8,0);
+ done(AZ);
+
+ // =================== reeds and cattails along the banks, beach roses on the dune ===================
+ const reedG=(()=>{const it=[];for(let i=0;i<7;i++){const a=i/7*TAU,r=.25+(i%3)*.12;it.push([box(.05,1.5+(i%3)*.35,.02),{x:Math.cos(a)*r,y:.8,z:Math.sin(a)*r,rx:Math.sin(a)*.18,rz:Math.cos(a)*.18,c:'#5d7f38'}])}
+  for(let i=0;i<3;i++){const a=i*2.1;it.push([cyl(.012,.012,1.9,4),{x:Math.cos(a)*.15,y:.95,z:Math.sin(a)*.15,c:'#6d8a3c'}],[cyl(.05,.05,.32,6),{x:Math.cos(a)*.15,y:1.85,z:Math.sin(a)*.15,c:'#6b4a2c'}])}
+  return mg(it,oc('#5d7f38'))})();
+ const REEDS=[];for(let f=.0;f<=.97;f+=q2?.016:.011)for(const s of[-1,1]){if(rr()<.25)continue;const p=bank(f,s,-.4+rr()*1.4);REEDS.push([p[0]+(rr()-.5)*2,p[1]+(rr()-.5)*2])}
+ const reedM=new T.InstancedMesh(reedG,VC,REEDS.length);{const m4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();REEDS.forEach((p,i)=>{e.set(0,rr()*TAU,0);q.setFromEuler(e);const s=.75+rr()*.55;m4.compose(V3(p[0],Math.max(G(p[0],p[1]),-.4)-.05,p[1]),q,V3(s,s,s));reedM.setMatrixAt(i,m4)})}
+ reedM.frustumCulled=false;reedM.receiveShadow=true;scene.add(reedM);
+ const roseG=(()=>{const it=[[new T.IcosahedronGeometry(.75,1),{sy:.6,y:.38,c:'#3f5f2e'}],[new T.IcosahedronGeometry(.55,1),{x:.5,sy:.55,y:.3,z:.2,c:'#4a6a33'}]];
+  for(let i=0;i<11;i++){const a=i*2.4,r=.35+(i%4)*.13;it.push([new T.IcosahedronGeometry(.07,0),{x:Math.cos(a)*r,y:.55+(i%3)*.08,z:Math.sin(a)*r,c:i%4===0?'#f6f1ea':'#e0609a'}])}return mg(it,oc('#3f5f2e'))})();
+ const ROSES=[];{for(let i=0;i<(q2?14:22);i++){for(let t=0;t<12;t++){const x=-730+rr()*80,z=1806+rr()*26;if(pointInCollider(x,z)||G(x,z)<1.2||nearestRoad(x,z).d<6||(Math.abs(x-SHK.x)<6&&Math.abs(z-SHK.z-1)<6))continue;ROSES.push([x,z]);break}}}
+ const roseM=new T.InstancedMesh(roseG,VC,ROSES.length);{const m4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();ROSES.forEach((p,i)=>{e.set(0,rr()*TAU,0);q.setFromEuler(e);const s=.8+rr()*.6;m4.compose(V3(p[0],G(p[0],p[1])-.05,p[1]),q,V3(s,s*.9,s));roseM.setMatrixAt(i,m4)})}
+ roseM.frustumCulled=false;roseM.castShadow=!q2;roseM.receiveShadow=true;scene.add(roseM);
+
+ // =================== swans, ducks, egrets and turtles ===================
+ const swanG=(()=>{const b=new T.SphereGeometry(1,12,8);return mg([[b,{sx:.38,sy:.3,sz:.65,y:.1,c:'#f7f7f2'}],[new T.SphereGeometry(1,8,6),{sx:.3,sy:.22,sz:.4,y:.28,z:-.3,c:'#f1f1ec'}],
+  [cyl(.06,.08,.62,6),{y:.55,z:.42,rx:-.25,c:'#f7f7f2'}],[new T.SphereGeometry(.11,8,6),{y:.88,z:.52,c:'#f7f7f2'}],[box(.07,.06,.16),{y:.86,z:.66,c:'#e8762c'}],[box(.08,.07,.05),{y:.88,z:.57,c:'#1c1c1e'}]],oc('#f7f7f2'))})();
+ const duckG=(()=>mg([[new T.SphereGeometry(1,10,7),{sx:.15,sy:.12,sz:.26,y:.06,c:'#7a6248'}],[new T.SphereGeometry(.09,8,6),{y:.22,z:.17,c:'#2f6b3c'}],[box(.05,.03,.08),{y:.2,z:.27,c:'#e2c13a'}],[box(.2,.03,.08),{y:.12,z:-.05,c:'#5a6d9a'}]],oc('#7a6248')))();
+ const egretG=(()=>mg([[new T.SphereGeometry(1,10,7),{sx:.14,sy:.16,sz:.3,y:.75,rx:-.3,c:'#fbfbf7'}],[cyl(.035,.04,.5,5),{y:1.08,z:.18,rx:.35,c:'#fbfbf7'}],[new T.SphereGeometry(.06,6,5),{y:1.34,z:.26,c:'#fbfbf7'}],
+  [box(.03,.03,.2),{y:1.33,z:.38,c:'#e9c43a'}],[cyl(.012,.012,.7,4),{x:.05,y:.32,c:'#1c1c1e'}],[cyl(.012,.012,.7,4),{x:-.05,y:.32,c:'#1c1c1e'}]],oc('#fbfbf7')))();
+ const turtG=(()=>{const s=new T.SphereGeometry(1,10,6,0,TAU,0,Math.PI/2);return mg([[s,{sx:.16,sy:.08,sz:.2,c:'#2c3324'}],[cyl(.17,.17,.02,12),{y:.005,sx:1,sz:1.2,c:'#c8402c'}],
+  [new T.SphereGeometry(.045,6,5),{y:.02,z:.22,c:'#3a4230'}],[box(.018,.01,.06),{y:.04,z:.2,c:'#e2c13a'}],[box(.05,.02,.04),{x:.12,y:0,z:.12,c:'#3a4230'}],[box(.05,.02,.04),{x:-.12,y:0,z:.12,c:'#3a4230'}],[box(.05,.02,.04),{x:.12,y:0,z:-.12,c:'#3a4230'}],[box(.05,.02,.04),{x:-.12,y:0,z:-.12,c:'#3a4230'}]],oc('#2c3324'))})();
+ const BIRDS=[];[[.12,.0,'swan'],[.14,-6,'swan'],[.5,2,'swan'],[.08,8,'duck'],[.09,9.5,'duck'],[.1,7,'duck'],[.33,-3,'duck'],[.35,-4,'duck'],[.6,1,'duck']].forEach(([f,o,k],i)=>BIRDS.push({k,f,o,ph:rr()*TAU,sp:.15+rr()*.2,x:0,z:0,yaw:0}));
+ const EGR=[bank(.22,-1,.25),bank(.7,1,.25)];
+ const swanM=new T.InstancedMesh(swanG,VC,3),duckM=new T.InstancedMesh(duckG,VC,6),egM=new T.InstancedMesh(egretG,VC,2);[swanM,duckM,egM].forEach(m=>{m.frustumCulled=false;m.castShadow=!q2;scene.add(m)});
+ {const m4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();EGR.forEach((p,i)=>{e.set(0,rr()*TAU,0);q.setFromEuler(e);m4.compose(V3(p[0],Math.max(G(p[0],p[1]),-.35),p[1]),q,V3(1,1,1));egM.setMatrixAt(i,m4)})}
+ // turtles: four sunning on the log, five painted turtles stranded up on the banks, and one big snapper you leave alone
+ const TURT=[];for(let i=0;i<4;i++){const lx=-1.8+i*1.2;TURT.push({kind:'log',x:LOG.x+Math.cos(LOG.a)*lx,z:LOG.z-Math.sin(LOG.a)*lx,y:LOG.y+.42,yaw:LOG.a+(i%2?Math.PI/2:-Math.PI/2),s:.9+i*.1,on:true})}
+ [[.16,-1],[.3,1],[.47,-1],[.62,1],[.8,-1]].forEach(([f,s],i)=>{const p=bank(f,s,-3.2);TURT.push({kind:'lost',i,x:p[0],z:p[1],y:G(p[0],p[1])+.02,yaw:rr()*TAU,s:1.2,on:true,tag:null})});
+ {const p=bank(.4,1,-2.6);TURT.push({kind:'snap',x:p[0],z:p[1],y:G(p[0],p[1])+.02,yaw:rr()*TAU,s:2.4,on:true})}
+ const turtM=new T.InstancedMesh(turtG,VC,TURT.length+5);turtM.frustumCulled=false;turtM.castShadow=!q2;scene.add(turtM);
+ TURT.forEach((t,i)=>{if(t.kind==='snap')turtM.setColorAt(i,new T.Color('#8a7a5a'))});for(let i=TURT.length;i<TURT.length+5;i++)turtM.setColorAt(i,new T.Color('#ffffff'));TURT.forEach((t,i)=>{if(t.kind!=='snap')turtM.setColorAt(i,new T.Color('#ffffff'))});
+ const _m=new T.Matrix4(),_q=new T.Quaternion(),_e=new T.Euler(0,0,0,'YXZ'),_v=new T.Vector3(),_s=new T.Vector3();
+ function wildTick(dt,me){const far=!me||Math.hypot(me.p.x-CM[0],me.p.z-CM[1])>800;[swanM,duckM,egM,turtM,reedM].forEach(m=>m.visible=!far);roseM.visible=!!me&&Math.hypot(me.p.x-SHK.x,me.p.z-SHK.z)<520;if(far)return;
+  let si=0,di=0;for(const b of BIRDS){b.ph+=dt*b.sp;const f=clamp(b.f+.04*Math.sin(b.ph),.01,.9),o=b.o+3*Math.sin(b.ph*1.7);let p=P.pt(f,o);if(!wet(f,o))p=P.pt(f,o*.4);
+   const yaw=Math.atan2(p[0]-b.x,p[1]-b.z);if(Math.hypot(p[0]-b.x,p[1]-b.z)>.001)b.yaw+=angWrap(yaw-b.yaw)*(1-Math.exp(-2*dt));b.x=p[0];b.z=p[1];
+   // a swan keeps its distance from anyone paddling or swimming close
+   if(me&&Math.hypot(me.p.x-b.x,me.p.z-b.z)<7){b.o+=(b.x>me.p.x?1:-1)*dt*2;b.o=clamp(b.o,-14,14)}
+   _e.set(0,b.yaw,0,'YXZ');_q.setFromEuler(_e);_m.compose(_v.set(b.x,waveH(b.x,b.z,CLOCK)*.3-.12,b.z),_q,_s.set(1,1,1));if(b.k==='swan')swanM.setMatrixAt(si++,_m);else duckM.setMatrixAt(di++,_m)}
+  swanM.instanceMatrix.needsUpdate=duckM.instanceMatrix.needsUpdate=true;
+  TURT.forEach((t,i)=>{const s=t.on?t.s:0,bob=t.kind==='lost'&&OPEN.active&&OPEN.active.type==='turtles'?Math.abs(Math.sin(CLOCK*3+i))*.06:0;_e.set(0,t.yaw+(t.kind==='snap'?Math.sin(CLOCK*.6)*.3:0),0,'YXZ');_q.setFromEuler(_e);_m.compose(_v.set(t.x,t.y+bob,t.z),_q,_s.set(s||1e-4,s||1e-4,s||1e-4));turtM.setMatrixAt(i,_m);if(t.tag)t.tag.position.set(t.x,t.y+1.4,t.z)});
+  for(let i=0;i<5;i++){const k=TURT.length+i,on=i<(TH.home||0),lx=-2.2+i*1.0;_e.set(0,LOG.a+(i%2?2:-1),0,'YXZ');_q.setFromEuler(_e);const s=on?1.1:1e-4;_m.compose(_v.set(LOG.x+Math.cos(LOG.a)*lx,LOG.y+.44,LOG.z-Math.sin(LOG.a)*lx+.25),_q,_s.set(s,s,s));turtM.setMatrixAt(k,_m)}
+  turtM.instanceMatrix.needsUpdate=true}
+ const TH={home:0};
+
+ // =================== ten lost fishing lures ===================
+ const LV={};try{(JSON.parse(localStorage.getItem('ack-mialures')||'[]')||[]).forEach(k=>LV[k]=1)}catch(e){}
+ const LURES=[];{const add=(id,x,z,y)=>LURES.push({id,x,z,y:y!==undefined?y:G(x,z)+.08});
+  [[.06,-1],[.18,1],[.26,-1],[.37,1],[.52,-1],[.58,1],[.72,-1],[.86,1]].forEach(([f,s],i)=>{const p=bank(f,s,-1.6);add('b'+i,p[0],p[1])});
+  {const p=RT(DK,.6,DK.lz0-1+DL-.6);add('dock',p[0],p[1],dockTop+.1)}add('roof',SHK.x+2.2,SHK.z+1.2,roofY+.08)}
+ const lureG=mg([[cyl(.035,.05,.22,6),{rx:Math.PI/2,c:'#f2c53d'}],[new T.SphereGeometry(.05,6,5),{z:.11,c:'#d33a2c'}],[box(.11,.005,.05),{z:-.13,c:'#e8e8e8'}],[new T.TorusGeometry(.025,.006,4,8),{z:-.19,c:'#9a9a9a'}]],oc('#f2c53d'));
+ const LC=['#f2c53d','#ef7a5a','#2a9d8f','#9ccf4a','#e0709a'];
+ const lureM=new T.InstancedMesh(lureG,new T.MeshLambertMaterial({vertexColors:true,emissive:new T.Color('#2a2010')}),LURES.length),haloM=new T.InstancedMesh(new T.CylinderGeometry(.3,.3,1.4,8,1,true),new T.MeshBasicMaterial({color:'#ffe9a0',transparent:true,opacity:.12,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}),LURES.length);
+ [lureM,haloM].forEach(m=>{m.frustumCulled=false;scene.add(m)});LURES.forEach((F,i)=>lureM.setColorAt(i,new T.Color(LC[i%LC.length]).lerp(new T.Color('#ffffff'),.4)));
+ const gotL=()=>LURES.filter(f=>LV[f.id]).length;
+ function lureTick(me){if(!me)return;let any=false;LURES.forEach((F,i)=>{const d=Math.hypot(me.p.x-F.x,me.p.z-F.z),show=!LV[F.id]&&d<160;if(show)any=true;
+   _e.set(.15,CLOCK*1.2+i,0,'YXZ');_q.setFromEuler(_e);const s=show?1:1e-4;_m.compose(_v.set(F.x,F.y+.12+Math.sin(CLOCK*2+i)*.04,F.z),_q,_s.set(s,s,s));lureM.setMatrixAt(i,_m);
+   _q.identity();const hs=show&&d<45?1:1e-4;_m.compose(_v.set(F.x,F.y+.7,F.z),_q,_s.set(hs,hs,hs));haloM.setMatrixAt(i,_m);
+   if(!LV[F.id]&&me===PL&&d<1.2&&Math.abs(me.p.y-F.y)<1.8){LV[F.id]=1;try{localStorage.setItem('ack-mialures',JSON.stringify(Object.keys(LV)))}catch(e){}
+    sfx('score',.8);puff(F.x,F.y+.3,F.z,'#ffe9a0',1.0,.7,.6);const n=gotL();addCash(25,`fishing lure ${n} of 10`);if(n===10){addCash(100,'all ten lures back for Pip');showMissionCard('Ten lures','Pip’s tackle box is full again. Every spinner, every popper.')}}});
+  lureM.visible=haloM.visible=any;lureM.instanceMatrix.needsUpdate=haloM.instanceMatrix.needsUpdate=true}
+
+ // =================== people ===================
+ const FOLK=[];const folk=(name,col,look,f,lines,o={})=>{FOLK.push(Object.assign({name,col,look,f,lines,i:0,n:null},o))};
+ folk('Wren','#9ccf4a',{shirt:'#3f6b3a',pants:'#c9b48a',skin:'#c98f6a'},{x:LN.x+2.2,z:LN.z-1.6,a:Math.PI*.15},['Painted turtles come up out of the pond to lay their eggs in the sand. Some get stuck up on the banks.','Snapping turtles are big and grumpy, and they bite. Look, don’t touch.','The paddleboards are free. Wear a life jacket and give the swans room.','This pond is fresh water. The ocean is right over that dune. Two worlds, one walk.'],{turtles:true});
+ folk('Pip','#f2c53d',{shirt:'#ef7a5a',pants:'#25365a',skin:'#f2c8ad'},(()=>{const p=RT(DK,-.6,DK.lz0+5);return{x:p[0],z:p[1],a:Math.PI}})(),['I lost ALL my lures in the reeds. Every single one.','There are perch and bass in here. And bluegills! They’re tiny.','If you find my lures, I’ll show you my secret fishing spot. It’s this dock.'],{kid:true,lures:true,y:dockTop});
+ folk('Gus','#7fb6d9',{shirt:'#7a8a9a',pants:'#3a3a3a',skin:'#e3b08f'},(()=>{const p=RT(SHK,-1.4,SD/2+1.3);return{x:p[0],z:p[1],a:0}})(),['I built this shack out of driftwood and old shingles, back when the road down here was all sand.','Best sunset on the island is from my roof. Go on up the stairs.','Rough surf on this beach, and rip currents. If you want calm water, the pond is right out back.','Pond on one side, ocean on the other. Can’t beat it.'],{y:floorY});
+ folk('Mae','#e0709a',{shirt:'#b5543c',pants:'#c9b48a',skin:'#7a4a2e'},(()=>{const p=bank(.3,-1,-5);return{x:p[0],z:p[1],a:Math.PI/2}})(),['Mute swans, mallards, an egret fishing in the shallows. Busy morning.','Hear that “conk-la-ree”? Red-winged blackbirds, up in the cattails.','Some summers the water turns green with algae. When the sign says stay out, stay out.']);
+ function folkTick(dt,me){for(const F of FOLK){if(!F.n){F.n=makeNPC(Object.assign({},F.look));if(F.kid)F.n.g.scale.setScalar(.7);F.tag=nameSprite(F.name,F.col);F.tag.position.set(0,F.kid?2.9:2.15,0);F.tag.scale.multiplyScalar(F.kid?.85:.6);F.n.g.add(F.tag);F.p=V3(F.f.x,F.y!==undefined?F.y:G(F.f.x,F.f.z),F.f.z);F.yaw0=F.f.a;F.yaw=F.f.a}
+   if(!F.n.g.parent)scene.add(F.n.g);const d=me?Math.hypot(me.p.x-F.p.x,me.p.z-F.p.z):1e9;F.n.g.visible=d<170;if(!F.n.g.visible)continue;
+   let want=F.yaw0;if(d<6)want=Math.atan2(me.p.x-F.p.x,me.p.z-F.p.z);F.yaw+=angWrap(want-F.yaw)*(1-Math.exp(-4*dt));F.n.g.position.copy(F.p);F.n.g.rotation.y=F.yaw;poseNPC(F.n,CLOCK*1.5,0,CLOCK,null)}}
+
+ // =================== Turtle Crossing ===================
+ const API={talkable:false,prompt:null,act:null},mission=id=>MISSIONS.find(m=>m.id===id);
+ const lost=()=>TURT.filter(t=>t.kind==='lost'),snapT=TURT.find(t=>t.kind==='snap');
+ function turtlesStart(A,M){A.carry=0;A.home=0;A.snap=0;A.snapT=0;TH.home=0;lost().forEach(t=>{t.on=true;if(!t.tag){t.tag=nameSprite('painted turtle','#9ccf4a');t.tag.scale.multiplyScalar(.9);scene.add(t.tag)}t.tag.visible=true});
+  crewSay('Wren','Five painted turtles are stuck up on the banks. Bring them back to the turtle log by the dock. A paddleboard is faster up the pond. And leave the big snapper alone!','#9ccf4a',true)}
+ function turtlesTick(A,dt){if(A.doneT>0){A.doneT-=dt;if(A.doneT<=0)missionDone();return}const me=ME();if(!me)return;
+  if(Math.hypot(me.p.x-CM[0],me.p.z-CM[1])>1500){missionFail('You left Miacomet Pond. Talk to Wren to try again.');return}
+  const r=PCAR?4.5:1.8;for(const t of lost()){if(!t.on)continue;if(Math.hypot(me.p.x-t.x,me.p.z-t.z)<r){t.on=false;if(t.tag)t.tag.visible=false;A.carry++;sfx('cp',.9);toast(`You picked up a painted turtle · ${A.carry} in the bucket`);missionHud()}}
+  if(snapT){const d=Math.hypot(me.p.x-snapT.x,me.p.z-snapT.z);if(A.snapT>0)A.snapT-=dt;if(d<3&&A.snapT<=0){A.snapT=8;A.snap++;sfx('hit',.6);crewSay('Wren',A.snap===1?'That’s the snapper! Snapping turtles bite. Back away slowly. He’s fine right where he is.':'Leave the snapper be! Painted turtles are the little ones with red on their shells.','#9ccf4a',true)}}
+  if(A.carry>0&&Math.hypot(me.p.x-LOG.x,me.p.z-LOG.z)<(PCAR?9:5)){A.home+=A.carry;TH.home=A.home;sfx('score',.9);toast(`${A.carry===1?'A turtle':A.carry+' turtles'} back on the log · ${A.home} of 5 home`);A.carry=0;missionHud();
+   if(A.home>=5&&!A.doneT){crewSay('Wren','All five, home and sunning on the log! You’re a real turtle ranger. Here’s your pay.','#9ccf4a',true);A.doneT=1.8}}
+  if(Math.floor(A.t*2)!==Math.floor((A.t-dt)*2))missionHud()}
+ function turtlesHud(A){return`Turtles home ${A.home||0}/5 · in the bucket ${A.carry||0}`}
+ function turtlesClean(A){lost().forEach(t=>{t.on=true;if(t.tag)t.tag.visible=false});if(!A||A.home<5)TH.home=0}
+
+ // =================== the roof deck, the paddleboard, talking ===================
+ const onRoof=()=>PL&&PL.p.y>roofY-1.2&&Math.abs(PL.p.x-SHK.x)<SW/2+.3&&Math.abs(PL.p.z-SHK.z)<SD/2+.3;
+ const stairBase=()=>RT(SHK,SW/2+.6,SD/2+1.0);
+ function climbUp(){PL.p.set(SHK.x+1.5,roofY+.02,SHK.z+.5);PL.vx=PL.vz=PL.vy=0;PL.swim=false;PL.yaw=Math.PI;toast('Up on the Driftwood roof deck · the pond behind, the ocean in front')}
+ function climbDown(){const p=stairBase();PL.p.set(p[0],floorY,p[1]);PL.vx=PL.vz=PL.vy=0;PL.yaw=0}
+ function sunset(){sfx('go');showMissionCard('Miacomet sunset',`${BIRDS.filter(b=>b.k==='swan').length} swans and ${BIRDS.filter(b=>b.k==='duck').length} ducks on the pond, turtles on the log, and the surf rolling in on the other side`)}
+ function talk(F){if(F.turtles){const Mi=mission('turtles');if(Mi&&!OPEN.active&&!coopGuest()){missionStart(Mi);return}}
+  if(F.lures){const n=gotL();crewSay('Pip',n>=10?'All ten lures! My tackle box is full again. You’re the best.':n?`You found ${n} of my 10 lures! There are more along the banks.`:F.lines[F.i++%F.lines.length],F.col,true);return}
+  crewSay(F.name,F.lines[F.i++%F.lines.length],F.col,true)}
+ let BOARD=null;
+ function openStart(){const p=RT(DK,1.9,DK.lz0-1+DL-1.5);
+  const b=new Boat({name:'Pond paddleboard',paint:'#2a9d8f',jeep:'#2a9d8f'},{color:'#2a9d8f',home:{x:p[0],z:p[1],h:Math.PI}});
+  if(typeof VREAL!=='undefined'){const i=VREAL.list.indexOf(b.j);if(i>=0)VREAL.list.splice(i,1)}delete b.j.vr;
+  b.j.body.children.forEach(o=>{if(!o.isSprite)o.visible=false});
+  const bd=new T.Group();const brd=new T.Mesh(new T.CapsuleGeometry(.42,2.5,4,10),new T.MeshLambertMaterial({color:'#2a9d8f'}));brd.rotation.x=Math.PI/2;brd.scale.set(1,1,.16);brd.position.y=.04;bd.add(brd);
+  const st=new T.Mesh(new T.BoxGeometry(.12,.02,2.6),new T.MeshLambertMaterial({color:'#fff7df'}));st.position.y=.115;bd.add(st);
+  const pd=new T.Group();const sh=new T.Mesh(cyl(.02,.02,1.9,5),M.dark);sh.position.y=.95;pd.add(sh);const bl=new T.Mesh(box(.18,.42,.03),M.yel);bl.position.y=.05;pd.add(bl);pd.position.set(.45,.15,.1);pd.rotation.z=-.35;bd.add(pd);
+  b.j.body.add(bd);b.j.seat.set(0,.5,0);b.j.vrKeep=true;
+  const U=b.update.bind(b);b.update=(dt,inp)=>U(dt,inp?Object.assign({},inp,{gas:(+inp.gas||0)*.17}):inp);
+  b.place(p[0],p[1],Math.PI);OPEN.veh.push(b);BOARD=b}
+ function openTick(dt){API.talkable=false;API.prompt=null;API.act=null;const me=ME();
+  for(const A of ZONES)A.g.visible=!!me&&Math.hypot(me.p.x-A.c[0],me.p.z-A.c[1])<A.r;
+  wildTick(dt,me);if(!me)return;if(Math.hypot(me.p.x-CM[0],me.p.z-CM[1])>900)return;
+  folkTick(dt,me);lureTick(me);
+  if(!PL||PCAR||PL.dead>0)return;
+  if(onRoof()){if(PL.p.y<roofY-.05)PL.p.y=roofY;API.prompt='Watch the sunset over the pond';API.act=sunset;
+   if(Math.hypot(PL.p.x-(SHK.x+SW/2-.4),PL.p.z-(SHK.z+SD/2-.4))<1.0){API.prompt='Climb down';API.act=climbDown}}
+  else{const b=stairBase();if(Math.hypot(PL.p.x-b[0],PL.p.z-b[1])<1.6&&PL.p.y<roofY-1){API.prompt='Climb up to the roof deck';API.act=climbUp}}
+  if(!API.act)for(const F of FOLK){if(!F.p||!F.n||!F.n.g.visible)continue;const d=Math.hypot(PL.p.x-F.p.x,PL.p.z-F.p.z);if(d<2.7&&Math.abs(PL.p.y-F.p.y)<2){
+   API.prompt=F.turtles&&!OPEN.active&&!coopGuest()?'Help Wren with Turtle Crossing':F.lures?'Show Pip the lures':'Talk to '+F.name;API.act=()=>talk(F);break}}
+  API.talkable=!!API.act}
+ function spot(k){if(k==='turtles'){const p=RT(LN,-1,-3.2);return[p[0],p[1]]}return null}
+ return{openTick,openStart,spot,turtlesStart,turtlesTick,turtlesHud,turtlesClean,get talkable(){return API.talkable},get prompt(){return API.prompt},interact(){if(API.act)API.act()},
+  FOLK,LURES,TURT,BIRDS,REEDS,ROSES,SHK,DK,LN,LOG,ZONES,COLS,SIGNS,roofY,floorY,dockTop,onRoof,climbUp,climbDown,gotL,get board(){return BOARD},TH}})();
+
 
 
 
@@ -7749,7 +8036,7 @@ function crewAction(){if(!PL||PCAR||PL.dead>0)return null;
 function prankHit(v){const A=OPEN.active;if(!A||A.type!=='prank'||A.car!==v||A.stage!==1)return;A.hits++;missionHud();if(A.hits<A.count)return;
  A.stage=2;if(A.bcn){drop(A.bcn.g);A.bcn=null}const s=Math.sin(v.h),co=Math.cos(v.h);let n=0;['chad','brad','tucker'].forEach((look,i)=>{if(spawnPirate(v.p.x+co*(5+i*2),v.p.z-s*(5+i*2),{prep:look,nades:i<2,mission:A.id}))n++});
  A.got=0;A.count=n;showMissionCard('Uh oh','Chad and Brad saw the paint job. Splat them!');ALLY.cool=0;ALLY.wake=1;missionHud()}
-function missionCleanup(A){if(!A)return;if(A.ring){drop(A.ring);A.ring=null}if(A.bcn){drop(A.bcn.g);A.bcn=null}if(A.cps){A.cps.forEach(b=>drop(b.g));A.cps=null}if(A.type==='heist'){FERRY.heist=false;bossHud(null)}if(A.type==='chase'&&S23)S23.chaseClean(A);if(A.type==='whale'&&S24)S24.whaleClean(A);if(A.type==='derby'&&S27)S27.derbyClean(A);if(A.type==='bunker'&&S29)S29.bunkerClean(A);if(A.type==='pearls'&&DEEPV)DEEPV.pearlClean(A);if(A.type==='kraken'&&DEEPV)DEEPV.krakenClean(A);if(A.type==='subwar'&&S30)S30.subwarClean(A);if(A.type==='planes'&&S31)S31.planesClean(A);if(A.type==='galleon'&&S32)S32.galClean(A);if(A.type==='kites'&&S33)S33.kitesClean(A);if(A.type==='sharks'&&S34)S34.sharksClean(A);if(A.type==='boathouse'&&S32)S32.raidClean(A);if(A.type==='regatta'&&S32)S32.raceClean(A);
+function missionCleanup(A){if(!A)return;if(A.ring){drop(A.ring);A.ring=null}if(A.bcn){drop(A.bcn.g);A.bcn=null}if(A.cps){A.cps.forEach(b=>drop(b.g));A.cps=null}if(A.type==='heist'){FERRY.heist=false;bossHud(null)}if(A.type==='chase'&&S23)S23.chaseClean(A);if(A.type==='whale'&&S24)S24.whaleClean(A);if(A.type==='derby'&&S27)S27.derbyClean(A);if(A.type==='bunker'&&S29)S29.bunkerClean(A);if(A.type==='pearls'&&DEEPV)DEEPV.pearlClean(A);if(A.type==='kraken'&&DEEPV)DEEPV.krakenClean(A);if(A.type==='subwar'&&S30)S30.subwarClean(A);if(A.type==='planes'&&S31)S31.planesClean(A);if(A.type==='galleon'&&S32)S32.galClean(A);if(A.type==='kites'&&S33)S33.kitesClean(A);if(A.type==='sharks'&&S34)S34.sharksClean(A);if(A.type==='turtles'&&S35)S35.turtlesClean(A);if(A.type==='boathouse'&&S32)S32.raidClean(A);if(A.type==='regatta'&&S32)S32.raceClean(A);
  OPEN.pirates.forEach(e=>{if(e.mission===A.id)e.mission=null})}
 /* the Ferry Heist: Captain Seaweed's wild crew take the Eagle; catch her by boat, climb the stern ladder and clear the decks */
 const HEIST_SPOTS=[[-4,-30,1],[4,-27,1],[0,-33,1],[-3,25,1],[3,22,1],[0,28,1],[-5,-19,2],[5,-18,2],[0,14,2]];
@@ -8165,6 +8452,7 @@ const MISSIONS=[
  {id:'surfside',name:'Surfside Showdown',type:'turf',ll:[41.2495,-70.0835],at:'surfside',sea:true,count:8,nades:true,desc:'Captain Seaweed’s crew came ashore at Surfside to raid the Sandpiper Shack’s lobster rolls, and they brought bubble grenades. Splat 8.'},
  {id:'kites',name:'Kite Rescue',type:'kites',at:'kites',side:3000,desc:'A gust snapped four kite strings at Surfside. Help Pip find the lost kites all over the beach before the next gust. A side job: $3,000.'},
  {id:'sharks',name:'Shark Watch',type:'sharks',at:'sharks',side:3000,desc:'Dr. Reyes needs a spotter on the south shore. Spot three of the white sharks cruising off the beach, then count the gray seals on the sandbar from at least 150 feet back. A side job: $3,000.'},
+ {id:'turtles',name:'Turtle Crossing',type:'turtles',at:'turtles',side:2500,desc:'Wren at Miacomet Pond needs a hand. Five painted turtles are stuck up on the banks. Walk or paddle up the pond, pick them up, and bring them back to the turtle log by the dock. Leave the big snapping turtle alone. A side job: $2,500.'},
  {id:'sprint',name:"'Sconset Sprint",type:'drive',desc:"Make it from The Box to Sankaty Head Light in 4:30.",limit:270},
  {id:'hold',name:'Hold the Harbor',type:'hold',secs:75,desc:'The Coatue Pirates want the town pier. Stay in the ring with your crew for 75 seconds.'},
  {id:'takebox',name:'Take Back The Box',type:'turf',prep:true,at:'box',count:6,nades:true,desc:'Chad and Brad’s crew took over the front of The Box. Splat 6 of them.'},
@@ -8187,7 +8475,7 @@ const MISSIONS=[
  ...(STORY.PART2?[{id:'boathouse',name:'Boathouse Raid',type:'boathouse',at:'boathouse',desc:'It’s the night before the Mishoon Regatta. Granddad Tad built Chad and Brad a racing engine and locked it in his boathouse on the harbor. Splat his guards, grab the engine and get it to your crew’s boat at the town pier.'},
  {id:'regatta',name:'Mishoon Regatta',type:'regatta',at:'regatta',lock:true,desc:'The island’s big end-of-summer boat race. Grab a boat, line up at the start and beat Chad and Brad around the harbor buoys. First place wins $100K, enough to save The Box.'}]:[]),
  {id:'deliver',name:'Box Delivery',type:'deliver',repeat:true,desc:'Run a hot order from The Box to a house across the island. Faster pays more, but speed where a cop can see you and you get pulled over.'}];
-function missionPos(M){if(M.at&&S34){const s=S34.spot(M.at);if(s)return s}if(M.at&&S33){const s=S33.spot(M.at);if(s)return s}if(M.at&&S32){const s=S32.spot(M.at);if(s)return s}if(M.at&&S31){const s=S31.spot(M.at);if(s)return s}if(M.at&&S29){const s=S29.spot(M.at);if(s)return s}if(M.at&&S27){const s=S27.spot(M.at);if(s)return s}if(M.type==='kraken'&&DEEPV)return DEEPV.krakenSpot();if(M.type==='subwar'&&S30)return S30.spot();if(M.at&&S24){const s=S24.spot(M.at);if(s)return s}if(M.at&&M.at!=='box'&&S23){const s=S23.spot(M.at);if(s)return s}if(M.type==='boats')return[HARBOR.shore[0]-4,HARBOR.shore[1]+2];if(M.type==='heist')return[HARBOR.shore[0]-5,HARBOR.shore[1]-9];
+function missionPos(M){if(M.at&&S35){const s=S35.spot(M.at);if(s)return s}if(M.at&&S34){const s=S34.spot(M.at);if(s)return s}if(M.at&&S33){const s=S33.spot(M.at);if(s)return s}if(M.at&&S32){const s=S32.spot(M.at);if(s)return s}if(M.at&&S31){const s=S31.spot(M.at);if(s)return s}if(M.at&&S29){const s=S29.spot(M.at);if(s)return s}if(M.at&&S27){const s=S27.spot(M.at);if(s)return s}if(M.type==='kraken'&&DEEPV)return DEEPV.krakenSpot();if(M.type==='subwar'&&S30)return S30.spot();if(M.at&&S24){const s=S24.spot(M.at);if(s)return s}if(M.at&&M.at!=='box'&&S23){const s=S23.spot(M.at);if(s)return s}if(M.type==='boats')return[HARBOR.shore[0]-4,HARBOR.shore[1]+2];if(M.type==='heist')return[HARBOR.shore[0]-5,HARBOR.shore[1]-9];
  let q=M.type==='hold'?[HARBOR.shore[0]-30,HARBOR.shore[1]+4]:M.at==='box'?[HUB.cb.front[0],HUB.cb.front[1]]:null;if(q){for(let r=0;r<200;r+=4){for(let a=0;a<TAU;a+=.5){const x=q[0]+Math.cos(a)*r,z=q[1]+Math.sin(a)*r;if(!isWater(x,z,.2)&&!pointInCollider(x,z)&&(M.type!=='hold'||r>0||1))return[x,z]}}return q}if(M.type==='drive'){const s=HUB.spawn,h=s.h+Math.PI;return[s.x+Math.sin(h)*30,s.z+Math.cos(h)*30]}let p=M.type==='deliver'?[HUB.cb.deck[0],HUB.cb.deck[1]]:LL(M.ll[0],M.ll[1]);
  for(let r=0;r<200;r+=6){let ok=null;for(let a=0;a<TAU;a+=.5){const x=p[0]+Math.cos(a)*r,z=p[1]+Math.sin(a)*r;if(!isWater(x,z,.2)&&!pointInCollider(x,z)){ok=[x,z];break}}if(ok)return ok}return p}
 function buildMarkers(){OPEN.markers.forEach(m=>drop(m.g));OPEN.markers=MISSIONS.map(M=>{const p=missionPos(M),g=new T.Group();g.position.set(p[0],surfaceY(p[0],p[1]),p[1]);scene.add(g);
@@ -8206,6 +8494,7 @@ function missionStart(M){if(M.lock&&S32&&S32.locked(M)){toast(S32.lockMsg(M));OP
  if(M.type==='galleon'&&S32)S32.galStart(A_,M);
  if(M.type==='kites'&&S33)S33.kitesStart(A_,M);
  if(M.type==='sharks'&&S34)S34.sharksStart(A_,M);
+ if(M.type==='turtles'&&S35)S35.turtlesStart(A_,M);
  if(M.type==='boathouse'&&S32)S32.raidStart(A_,M);
  if(M.type==='regatta'&&S32)S32.raceStart(A_,M);
  if(M.type==='pearls'&&DEEPV)DEEPV.pearlStart(A_);
@@ -8234,7 +8523,7 @@ function missionHud(){const el=$('obj');if(!el)return;const A=OPEN.active,list=M
  const goal=OWNER?`<small>${money(CASH)} · The Box is saved</small>`:`<small>${money(CASH)} / ${money(PRICE)} · save The Box</small>`,bar=OWNER?'':`<i class="bar"><u style="width:${Math.min(100,CASH/PRICE*100).toFixed(1)}%"></u></i>`;
  if(!A&&ZED.state==='wave'){el.innerHTML=`${goal}<b>Hospital outbreak</b><span>Wave ${ZED.wave+1} of 3 · ${ZED.list.filter(z=>z.dead<=0).length} zombies left</span>`;return}
  if(!A){el.innerHTML=`${goal}<b>Free roam</b><span>${!OWNER&&CASH>=PRICE?'You have it all · pay off Tad at The Box!':`${done}/${list.length} missions · Box deliveries`}</span>${bar}`;return}
- const prog=A.type==='drive'?`Checkpoint ${Math.min(A.cp+1,CPS.length)}/${CPS.length} · ${fmtT(Math.max(0,A.limit-A.t)).replace(/\.\d+$/,'')} left`:A.type==='boats'?`Pirate boats sunk ${A.got}/${A.count}`:A.type==='deliver'?`${esc(A.addr)} · ${clockStr(A.limit-A.t)} left`:A.type==='hold'?`Hold the pier ${Math.floor(A.held)}/${A.secs}s${A.out>0?' · get back in the ring!':''}`:A.type==='heist'?(A.stage===2?'Take down Captain Seaweed and his crew':`Seaweed crew splatted ${A.got}/${A.count}${A.boarded?'':' · catch the Eagle by boat'}`):A.type==='kidrace'?`Flag ${Math.min(A.cp+1,A.cps.length)}/${A.cps.length} · ${clockStr(Math.max(0,A.limit-A.t))} left`:A.type==='galleon'&&S32?S32.galHud(A):A.type==='kites'&&S33?S33.kitesHud(A):A.type==='sharks'&&S34?S34.sharksHud(A):A.type==='boathouse'&&S32?S32.raidHud(A):A.type==='regatta'&&S32?S32.raceHud(A):A.type==='planes'&&S31?S31.planesHud(A):A.type==='bunker'&&S29?S29.bunkerHud(A):A.type==='derby'&&S27?S27.derbyHud(A):A.type==='whale'&&S24?S24.whaleHud(A):A.type==='pearls'&&DEEPV?DEEPV.pearlHud(A):A.type==='kraken'&&DEEPV?DEEPV.krakenHud(A):A.type==='subwar'&&S30?S30.subwarHud(A):A.type==='chase'?`Chad and Brad splatted ${A.got}/2 · ${Math.round(A.left||0)} m from their Land Rover`:A.type==='prank'?(A.stage===1?`Paint on Chad’s Land Rover ${A.hits}/${A.count}`:`Preps splatted ${A.got}/${A.count}`):`${OPEN.pirates.some(e=>e.mission===A.id&&e.prep)?'Preps':'Pirates'} splatted ${A.got}/${A.count}`;
+ const prog=A.type==='drive'?`Checkpoint ${Math.min(A.cp+1,CPS.length)}/${CPS.length} · ${fmtT(Math.max(0,A.limit-A.t)).replace(/\.\d+$/,'')} left`:A.type==='boats'?`Pirate boats sunk ${A.got}/${A.count}`:A.type==='deliver'?`${esc(A.addr)} · ${clockStr(A.limit-A.t)} left`:A.type==='hold'?`Hold the pier ${Math.floor(A.held)}/${A.secs}s${A.out>0?' · get back in the ring!':''}`:A.type==='heist'?(A.stage===2?'Take down Captain Seaweed and his crew':`Seaweed crew splatted ${A.got}/${A.count}${A.boarded?'':' · catch the Eagle by boat'}`):A.type==='kidrace'?`Flag ${Math.min(A.cp+1,A.cps.length)}/${A.cps.length} · ${clockStr(Math.max(0,A.limit-A.t))} left`:A.type==='galleon'&&S32?S32.galHud(A):A.type==='kites'&&S33?S33.kitesHud(A):A.type==='sharks'&&S34?S34.sharksHud(A):A.type==='turtles'&&S35?S35.turtlesHud(A):A.type==='boathouse'&&S32?S32.raidHud(A):A.type==='regatta'&&S32?S32.raceHud(A):A.type==='planes'&&S31?S31.planesHud(A):A.type==='bunker'&&S29?S29.bunkerHud(A):A.type==='derby'&&S27?S27.derbyHud(A):A.type==='whale'&&S24?S24.whaleHud(A):A.type==='pearls'&&DEEPV?DEEPV.pearlHud(A):A.type==='kraken'&&DEEPV?DEEPV.krakenHud(A):A.type==='subwar'&&S30?S30.subwarHud(A):A.type==='chase'?`Chad and Brad splatted ${A.got}/2 · ${Math.round(A.left||0)} m from their Land Rover`:A.type==='prank'?(A.stage===1?`Paint on Chad’s Land Rover ${A.hits}/${A.count}`:`Preps splatted ${A.got}/${A.count}`):`${OPEN.pirates.some(e=>e.mission===A.id&&e.prep)?'Preps':'Pirates'} splatted ${A.got}/${A.count}`;
  el.innerHTML=`${goal}<b>${esc(A.name)}</b><span>${prog}</span>`}
 function missionTick(dt){const A=OPEN.active,me=ME();if(!me)return;
  if(!A){if(OPEN.markerCool>0)OPEN.markerCool-=dt;for(const m of OPEN.markers){m.cyl.rotation.y+=dt;const d=Math.hypot(me.p.x-m.x,me.p.z-m.z),dc=Math.hypot(camera.position.x-m.x,camera.position.z-m.z);m.g.children[1].material.opacity=.12*clamp((dc-3)/14,0,1);m.g.children[2].visible=dc>12;m.cyl.material.opacity=clamp((dc-3)/9,0,1)*.35;
@@ -8260,6 +8549,7 @@ function missionTick(dt){const A=OPEN.active,me=ME();if(!me)return;
  if(A.type==='galleon'&&S32){S32.galTick(A,dt);return}
  if(A.type==='kites'&&S33){S33.kitesTick(A,dt);return}
  if(A.type==='sharks'&&S34){S34.sharksTick(A,dt);return}
+ if(A.type==='turtles'&&S35){S35.turtlesTick(A,dt);return}
  if(A.type==='boathouse'&&S32){S32.raidTick(A,dt);return}
  if(A.type==='regatta'&&S32){S32.raceTick(A,dt);return}
  if(A.type==='planes'&&S31){S31.planesTick(A,dt);return}
@@ -8288,7 +8578,7 @@ function startOpen(){clearWorld();resetParked();CBX.spawnStaff();MODE='open';OPE
  const j0=OPEN.veh[0];OPEN.home={x:j0.p.x-rx*2.3-fx*1.2,z:j0.p.z-rz*2.3-fz*1.2,yaw:h2};PL.spawn({x:OPEN.home.x,z:OPEN.home.z});PL.yaw=h2;
  // boats in the slips at the town pier
  HARBOR.slips.forEach((sl,i)=>{const di=i<4?[SEL,...[0,1,2,3].filter(q=>q!==SEL)][i]:(i%4);const b=new Boat(DRIVERS[di],{color:i<4?DRIVERS[di].paint:['#3a86c8','#f2d24a'][i%2],home:sl});b.place(sl.x,sl.z,sl.h);OPEN.veh.push(b)});
- if(S24)S24.openStart();if(DEEPV)DEEPV.openStart();
+ if(S24)S24.openStart();if(S35)S35.openStart();if(DEEPV)DEEPV.openStart();
  for(let i=0;i<2;i++)spawnOrca(HARBOR.center[0],HARBOR.center[1],800);spawnOrca(...LL(41.305,-70.13),900);
  buildMarkers();vehicleTargets();polStart();heliStart();skyStart();ferryStart();ZED.state='idle';ZED.cool=0;armsVan();buildVM(PL.spec);scene.add(camera);camera.add(VM);showHUD('open');setSub('foot');missionHud();CAM=0;wmStartSpawn();
  toast(IS_TOUCH?'Walk to your jeep and tap ENTER':TPK()?'Slide on the trackpad to walk to your jeep · → gets in · ← shoots':'Walk to your jeep · E to get in · click to aim')}
@@ -8298,7 +8588,7 @@ function playerHit(b){if(b.owner&&b.owner.crew)return;if(ESSEX.plankOn())return;
 function updateOpen(dt){OPEN.prompt=null;ferryTick(dt);if(S30)S30.early(dt);
  // health comes back if you stay out of the paint for a while
  OPEN.sinceHit=(OPEN.sinceHit||0)+dt;if(OPEN.hp<4&&OPEN.wasted<=0&&OPEN.sinceHit>7){OPEN.hp++;OPEN.sinceHit=3.5}
- if(enterInput){enterInput=false;const pa=polAction();if(ARMS.open)shopClose();else if(POL.arrest){if(pa)pa.act()}else if(PCAR){if(PCAR.kind==='sub'&&!PCAR.canExit())DEEPV.surfaceToast();else if(PCAR.kind==='heli'&&!PCAR.canExit())toast(IS_TOUCH?'Land first: hold BRAKE to come down':TPK()?'Land first: hold ↓ to come down':'Land first: hold Shift to come down');else{const fb=PCAR.kind==='boat'&&FERRY.hullDist(PCAR.p)<12,eb=!fb&&PCAR.kind==='boat'&&ESSEX.hullDist(PCAR.p)<10;exitVehicle();if(eb&&PL&&!PCAR)ESSEX.climb();if(fb&&PL&&!PCAR){FERRY.climb();if(OPEN.active&&OPEN.active.type==='heist')toast('You jumped aboard the Eagle!')}}}else if(pa)pa.act();else if(PL.dead<=0&&CBX.offer){CBX.takeOffer()}else if(PL.dead<=0&&CBX.talkable){CBX.talk(CBX.talkable)}else if(PL.dead<=0&&SSX.takeable){SSX.take()}else if(PL.dead<=0&&CYN&&CYN.takeable){CYN.take()}else if(PL.dead<=0&&DRT&&DRT.talkable){DRT.interact()}else if(PL.dead<=0&&S23&&S23.talkable){S23.interact()}else if(PL.dead<=0&&S24&&S24.talkable){S24.interact()}else if(PL.dead<=0&&S27&&S27.talkable){S27.interact()}else if(PL.dead<=0&&S29&&S29.talkable){S29.interact()}else if(PL.dead<=0&&S31&&S31.talkable){S31.interact()}else if(PL.dead<=0&&S32&&S32.talkable){S32.interact()}else if(PL.dead<=0&&S33&&S33.talkable){S33.interact()}else if(PL.dead<=0&&S34&&S34.talkable){S34.interact()}else if(PL.dead<=0){const v=nearestVehicle();if(v)enterVehicle(v);else{const m=OPEN.markers.find(q=>Math.hypot(PL.p.x-q.x,PL.p.z-q.z)<5.5);if(m&&!OPEN.active)missionStart(m.M)}}}
+ if(enterInput){enterInput=false;const pa=polAction();if(ARMS.open)shopClose();else if(POL.arrest){if(pa)pa.act()}else if(PCAR){if(PCAR.kind==='sub'&&!PCAR.canExit())DEEPV.surfaceToast();else if(PCAR.kind==='heli'&&!PCAR.canExit())toast(IS_TOUCH?'Land first: hold BRAKE to come down':TPK()?'Land first: hold ↓ to come down':'Land first: hold Shift to come down');else{const fb=PCAR.kind==='boat'&&FERRY.hullDist(PCAR.p)<12,eb=!fb&&PCAR.kind==='boat'&&ESSEX.hullDist(PCAR.p)<10;exitVehicle();if(eb&&PL&&!PCAR)ESSEX.climb();if(fb&&PL&&!PCAR){FERRY.climb();if(OPEN.active&&OPEN.active.type==='heist')toast('You jumped aboard the Eagle!')}}}else if(pa)pa.act();else if(PL.dead<=0&&CBX.offer){CBX.takeOffer()}else if(PL.dead<=0&&CBX.talkable){CBX.talk(CBX.talkable)}else if(PL.dead<=0&&SSX.takeable){SSX.take()}else if(PL.dead<=0&&CYN&&CYN.takeable){CYN.take()}else if(PL.dead<=0&&DRT&&DRT.talkable){DRT.interact()}else if(PL.dead<=0&&S23&&S23.talkable){S23.interact()}else if(PL.dead<=0&&S24&&S24.talkable){S24.interact()}else if(PL.dead<=0&&S27&&S27.talkable){S27.interact()}else if(PL.dead<=0&&S29&&S29.talkable){S29.interact()}else if(PL.dead<=0&&S31&&S31.talkable){S31.interact()}else if(PL.dead<=0&&S32&&S32.talkable){S32.interact()}else if(PL.dead<=0&&S33&&S33.talkable){S33.interact()}else if(PL.dead<=0&&S34&&S34.talkable){S34.interact()}else if(PL.dead<=0&&S35&&S35.talkable){S35.interact()}else if(PL.dead<=0){const v=nearestVehicle();if(v)enterVehicle(v);else{const m=OPEN.markers.find(q=>Math.hypot(PL.p.x-q.x,PL.p.z-q.z)<5.5);if(m&&!OPEN.active)missionStart(m.M)}}}
  if(OPEN.wasted>0){OPEN.wasted-=dt;PL.dead=OPEN.wasted;if(OPEN.wasted<=0){$('wasted').hidden=true;OPEN.hp=4;PL.dead=0;const f=OPEN.home||{x:HUB.cb.front[0],z:HUB.cb.front[1]};PL.spawn({x:f.x,z:f.z});if(f.yaw!==undefined)PL.yaw=f.yaw;toast(/^near /i.test(OPEN.homeName||'')?'Back '+OPEN.homeName.replace(/^Near/,'near'):'Back at '+(OPEN.homeName||'The Box'))}}
  if(PCAR){const inp=POL.arrest?STOP(PCAR):(PCAR.kind==='heli'||PCAR.kind==='sub')?heliInput():driveInput();if(resetInput){PCAR.respawn();resetInput=false;TP.vyaw=null}if(S30&&S30.flying()){S30.droneDrive(dt,inp);PCAR.update(dt,S30.holdInp(PCAR))}else PCAR.update(dt,inp);
   if(!PCAR){}else if(PCAR.kind==='sub'){if(inp.fire)PCAR.shoot()}else if(PCAR.kind==='heli'){if(inp.fire)PCAR.shoot();if(nadeInput){nadeInput=false;PCAR.rocket()}}else if(inp.fire){const cands=OPEN.pirates.filter(e=>e.dead<=0).concat(OPEN.preps.map(P=>P.car),OPEN.pboats,OPEN.traffic.map(t=>t.car),typeof remoteCars==='function'?remoteCars():[]);PCAR.shoot(aimTarget(PCAR,cands,.35,80))}
@@ -8308,7 +8598,7 @@ function updateOpen(dt){OPEN.prompt=null;ferryTick(dt);if(S30)S30.early(dt);
  else{if(AA.man)aaManTick(dt);else if(ESSEX.plankOn())ESSEX.plankTick(dt);else if(ESSEX.helmOn())ESSEX.helmInput(dt);else if(S30&&S30.riding())S30.rideTick(dt);else if(OPEN.wasted<=0&&!POL.arrest&&!ARMS.open)footInput(dt);if(!POL.arrest&&!(S30&&S30.riding()))PL.sync(dt)}
  OPEN.veh.forEach(v=>{if(v===PCAR)return;if(v.kind==='boat'||v.kind==='sub'){v.update(dt,{gas:0,brake:0,steer:0})}else if(Math.abs(v.vf)>.3||v.awake>0){v.update(dt,STOP(v));v.awake=(v.awake||0)-dt}});
  OPEN.pboats.forEach(b=>{if(b.capsized>0){b.update(dt,{});return}let tgt=PCAR&&PCAR.kind==='boat'&&Math.hypot(PCAR.p.x-b.p.x,PCAR.p.z-b.p.z)<260?PCAR:null;if(b.raid&&!tgt)tgt=ferryRaidTarget(b);boatAI(b,dt,tgt,.9)});
- parkedTick(dt);trafficTick(dt);pedTick(dt);pirateTick(dt);orcaTick(dt);missionTick(dt);polTick(dt);heliTick(dt);skyGunnery(dt);updateFlak(dt);zedTick(dt);vehicleTargets();SSX.openTick(dt);if(CYN)CYN.openTick(dt);if(DRT)DRT.openTick(dt);if(S23)S23.openTick(dt);if(S24)S24.openTick(dt);if(S27)S27.openTick(dt);if(S29)S29.openTick(dt);if(S31)S31.openTick(dt);if(S32)S32.openTick(dt);if(S33)S33.openTick(dt);if(S34)S34.openTick(dt);if(DEEPV)DEEPV.openTick(dt);
+ parkedTick(dt);trafficTick(dt);pedTick(dt);pirateTick(dt);orcaTick(dt);missionTick(dt);polTick(dt);heliTick(dt);skyGunnery(dt);updateFlak(dt);zedTick(dt);vehicleTargets();SSX.openTick(dt);if(CYN)CYN.openTick(dt);if(DRT)DRT.openTick(dt);if(S23)S23.openTick(dt);if(S24)S24.openTick(dt);if(S27)S27.openTick(dt);if(S29)S29.openTick(dt);if(S31)S31.openTick(dt);if(S32)S32.openTick(dt);if(S33)S33.openTick(dt);if(S34)S34.openTick(dt);if(S35)S35.openTick(dt);if(DEEPV)DEEPV.openTick(dt);
  {const pa=polAction();if(pa)OPEN.prompt={t:`${keyE()} · ${pa.t}`}}
  if(!OPEN.prompt&&PCAR&&PCAR.kind==='boat'&&FERRY.hullDist(PCAR.p)<12)OPEN.prompt={t:`${keyE()} · Jump aboard the Eagle`};
  if(heliCallInput){heliCallInput=false;callHeli()}
@@ -8316,6 +8606,7 @@ function updateOpen(dt){OPEN.prompt=null;ferryTick(dt);if(S30)S30.early(dt);
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&CYN&&CYN.takeable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${SSX.unlocked().length?'Restock from Christian’s stash':'Grab Christian’s weapons'}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&DRT&&DRT.talkable&&DRT.prompt)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${DRT.prompt}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S23&&S23.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S23.prompt}`};
+ if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S35&&S35.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S35.prompt}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S34&&S34.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S34.prompt}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S33&&S33.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S33.prompt}`};
  if(!PCAR&&PL.dead<=0&&!OPEN.prompt&&S32&&S32.talkable)OPEN.prompt={t:`${IS_TOUCH?'ENTER':GP.on?GP.y:'E'} · ${S32.prompt}`};
