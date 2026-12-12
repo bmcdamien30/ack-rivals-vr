@@ -13,6 +13,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin || url.pathname.startsWith('/.well-known/') || url.pathname === '/sw.js') return;
+  // Rival Radio songs stream straight from the network (the player asks for them in pieces, which the cache can't keep)
+  if (url.pathname.startsWith('/radio/')) return;
   const key = req.mode === 'navigate' ? '/' : req;
   if (req.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html') {
     e.respondWith(caches.open(CACHE).then(async c => {

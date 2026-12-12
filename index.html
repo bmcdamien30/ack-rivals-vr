@@ -394,6 +394,15 @@ body.kgon #area{bottom:calc(178px + env(safe-area-inset-bottom,0px))}
 #t-wheel::after{content:'';position:absolute;left:50%;top:50%;width:7px;height:30px;margin:0 0 0 -3.5px;background:rgba(236,231,220,.75);border-radius:4px}
 #t-enter{right:max(16px,env(safe-area-inset-right));top:44%;width:64px;height:64px;font-size:12px;background:rgba(214,168,73,.45)}
 #hud:not([data-mode=open]) #t-enter{display:none}
+/* Rival Radio's touch buttons: a little column just left of the minimap, only in a car or boat */
+#t-radio,#t-rnext{position:absolute;right:calc(max(14px,env(safe-area-inset-right)) + 164px);width:58px;height:32px;padding:0;border:1px solid var(--line);border-radius:5px;background:var(--panel);font:700 12px var(--f-hud);letter-spacing:.1em;color:var(--fog);touch-action:none;-webkit-user-select:none;user-select:none}
+#t-radio{top:calc(54px + env(safe-area-inset-top,0px))}#t-rnext{top:calc(92px + env(safe-area-inset-top,0px))}
+#t-radio.on{background:rgba(214,168,73,.55);border-color:var(--brass);color:#14181c}
+@media (max-width:640px){#t-radio,#t-rnext{right:calc(max(14px,env(safe-area-inset-right)) + 112px)}#t-radio{top:calc(52px + env(safe-area-inset-top,0px))}#t-rnext{top:calc(90px + env(safe-area-inset-top,0px))}}
+#radio-now{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:19;transform:translate(-50%,8px);padding:7px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--brass);font:700 15px var(--f-hud);letter-spacing:.08em;text-transform:uppercase;color:#ffe9a6;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+#radio-now.show{opacity:1;transform:translate(-50%,0)}
+#radio-now.hj{background:rgba(40,8,8,.9);border-color:#ff3b30;color:#ffd0c8;font-size:20px;letter-spacing:.16em}
+@media (max-width:640px){#radio-now{bottom:auto;top:calc(146px + env(safe-area-inset-top,0px));font-size:13px}#radio-now.hj{font-size:17px}}
 
 /* ---------- phones ---------- */
 @media (max-width:640px){
@@ -477,6 +486,7 @@ body.kgon #area{bottom:calc(178px + env(safe-area-inset-bottom,0px))}
    <dt>Drive</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows · <kbd>Space</kbd> handbrake drift · click or <kbd>J</kbd> to fire paint · blue pads boost, red ramps launch</dd>
    <dt>Open Island</dt><dd><kbd>E</kbd> or <kbd>F</kbd> get in or out of any car or boat · walk up to traffic to jack it · yellow beacons start missions (walk in and press E, or roll in slowly) · health comes back if you stay out of the paint · swim if you fall in · walk into the Shop and Stop: 15 aisles downstairs, and Bob guards the weapons on the 2nd floor · walk in the right-hand door at 2 Cynthia Lane: Christian keeps a weapons cache in his room upstairs · next to The Box, play big darts with Jinxsee and beat him for a blue 12-pack · everything pays cash: save $5,000 and buy The Box · on a MacBook the trackpad is your joystick (slide where you want to go, slide back to the middle to stop), the arrow keys are your buttons (← shoot, → get in or talk, ↑ jump or climb, ↓ stop or come down), right ⌥ throws grenades, / swaps guns, right ⇧ opens the map and Return pauses · walk into the hospital on Prospect Street to fight three waves of zombies (clear it once for a free Mega Machine Blaster) · fly the MedFlight helicopter off the hospital pad: W fly, A/D turn, Space up, Shift down, click for the guns, G for rockets · pirate flak cannons on the beaches and tall ships in the bay will try to shoot you down · Gunny sells bigger guns from his van in The Box lot · aim assist locks onto enemies near your crosshair · ordinary fast driving is fine, but drive reckless where a cop can see you (25+ over the limit, hitting people or cars) and Officer Bates pulls you over: stop for the ticket, or run and lose them · get caught and Bates cuffs you and drives you to a cell at the police station on Fairgrounds Road: pay him $1,000 on the way to walk free, or do the time (or shoot the lock)</dd>
    <dt>Controller</dt><dd>Xbox or PlayStation · left stick move or steer, push it all the way to run · right stick look · RB/R1 fire · A/✕ jump or drift · RT/R2 gas · LT/L2 brake · Y/△ get in or out · LB/L1 grenade · D-pad up map · D-pad right switch weapons</dd>
+   <dt>Rival Radio</dt><dd>In a car or boat: <kbd>L</kbd> on or off · <kbd>]</kbd> next song · <kbd>[</kbd> previous · controller: left stick click on or off, d-pad left next · VR: left stick click, flick the right stick for the next or previous song</dd>
    <dt>Views</dt><dd><kbd>C</kbd> cycles 6 cameras: chase, far chase, driver’s eyes, hood, god’s eye, cinematic</dd>
    <dt>On foot</dt><dd>Click to lock the mouse · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · click to fire · <kbd>G</kbd> paint grenade · <kbd>Shift</kbd> sprint · <kbd>Space</kbd> jump · <kbd>V</kbd> first / third person · <kbd>1</kbd>–<kbd>4</kbd> or <kbd>X</kbd> switch weapons once you’ve beaten Bob or raided Christian’s stash</dd>
    <dt>Any time</dt><dd><kbd>M</kbd> island map · <kbd>N</kbd> music · <kbd>R</kbd> back on the road · <kbd>Esc</kbd> pause</dd>
@@ -528,6 +538,10 @@ body.kgon #area{bottom:calc(178px + env(safe-area-inset-bottom,0px))}
   <button id="t-swap" class="tb" hidden>SWAP</button>
   <button id="t-fire2" class="tb">FIRE</button>
  </div>
+ <div class="touch drive-only">
+  <button id="t-radio" hidden aria-label="Rival Radio on or off">RADIO</button>
+  <button id="t-rnext" hidden aria-label="Next song">NEXT</button>
+ </div>
  <div class="touch">
   <button id="t-enter" class="tb">ENTER</button>
  </div>
@@ -537,6 +551,7 @@ body.kgon #area{bottom:calc(178px + env(safe-area-inset-bottom,0px))}
 <div id="area"></div>
 <div id="prompt" hidden></div>
 <div id="mcard"><b></b><span></span></div>
+<div id="radio-now" aria-live="polite"></div>
 <div id="wasted" hidden><b>SPLATTED</b></div>
 <div id="busted" hidden><b>BUSTED</b><span></span></div>
 <div id="fade"></div>
@@ -562,7 +577,7 @@ body.kgon #area{bottom:calc(178px + env(safe-area-inset-bottom,0px))}
   <div id="wm-list"></div>
   <p class="wm-foot">Spawning somewhere also makes it where you come back after a wipeout.</p></aside></div></div>
 
-<section id="pause" class="overlay" hidden><div class="card"><p class="eyebrow">Paused · Build 35</p><h2>Take a breather</h2><p class="pause-keys" id="pause-keys">C or CAM changes the camera. M opens the island map. R puts you back on the road. N turns the music on or off.</p><div class="pm"><button id="b-resume" class="btn primary">Resume</button><button id="b-pmap" class="btn">Island map</button><button id="b-pcam" class="btn">Camera</button><button id="b-pmus" class="btn">Music</button><button id="b-ptp" class="btn">Trackpad controls</button><button id="b-pkg" class="btn">Key guide</button><button id="b-preal" class="btn">Realistic characters</button><button id="b-menu2" class="btn">Quit to main menu</button></div></div></section>
+<section id="pause" class="overlay" hidden><div class="card"><p class="eyebrow">Paused · Build 37</p><h2>Take a breather</h2><p class="pause-keys" id="pause-keys">C or CAM changes the camera. M opens the island map. R puts you back on the road. N turns the music on or off. In a car or boat, L switches Rival Radio on or off and [ ] change the song.</p><div class="pm"><button id="b-resume" class="btn primary">Resume</button><button id="b-pmap" class="btn">Island map</button><button id="b-pcam" class="btn">Camera</button><button id="b-pmus" class="btn">Music</button><button id="b-ptp" class="btn">Trackpad controls</button><button id="b-pkg" class="btn">Key guide</button><button id="b-preal" class="btn">Realistic characters</button><button id="b-menu2" class="btn">Quit to main menu</button></div></div></section>
 <section id="results" class="overlay" hidden><div class="card"><p class="eyebrow">Results</p><h2 id="res-title"></h2><div id="res-body"></div><div class="row"><button id="b-again" class="btn primary">Go again</button><button id="b-menu" class="btn">Menu</button></div></div></section>
 
 <script>
@@ -7254,7 +7269,8 @@ function pollPad(){const pads=navigator.getGamepads?navigator.getGamepads():[];l
  if(foot&&!VR.on&&bv(6)>.4){ZOOM=true;GP.ads=true}else if(GP.ads){ZOOM=false;GP.ads=false}
 if(edge(10))GP.run=!GP.run;if(Math.hypot(GP.lx,GP.ly)<.2)GP.run=false;
  if(edge(3)||edge(1))enterInput=true;if(edge(4))nadeInput=true;if(edge(15)||foot&&edge(5))wpnInput='next';
- if(edge(14)&&PL&&PL.inv&&PL.inv.length>1){const i=Math.max(0,PL.inv.indexOf(PL.wpn||'marker'));wpnInput=(i+PL.inv.length-1)%PL.inv.length}
+ if(typeof RADIO!=='undefined')RADIO.pad(edge(10),!VR.on&&edge(14));
+ if(edge(14)&&PL&&PL.inv&&PL.inv.length>1&&!(typeof RADIO!=='undefined'&&RADIO.inRide())){const i=Math.max(0,PL.inv.indexOf(PL.wpn||'marker'));wpnInput=(i+PL.inv.length-1)%PL.inv.length}
  if(edge(16)||edge(13))heliCallInput=true;if(edge(11))camInput=true;if(edge(9)&&MODE!=='menu')togglePause();if((edge(12)||edge(8))&&!VR.on){$('bigmap').hidden=!$('bigmap').hidden;drawBigMap()}
  // right stick: a curve for fine aiming, a little extra speed when held all the way over, slower while aiming down the sights
  if(VR.on){look.dx+=GP.rx*16;look.dy+=GP.ry*11}else{const cv=v=>Math.sign(v)*Math.pow(Math.abs(v),1.6),full=Math.hypot(GP.rx,GP.ry)>.94;GP.hold=full?Math.min(1,(GP.hold||0)+1/36):0;const k=(ZOOM?.5:1)*(1+.55*GP.hold);
@@ -9130,7 +9146,7 @@ function pmLabels(){const set=(id,t,v)=>{const b=$(id);if(b)b.innerHTML=`<span>$
  set('b-pcam','Camera',FOOT()&&PL?(PL.fp?'First person':'Third person'):PCAR?CAMNAMES[CAM]:'');set('b-pmus','Music',SETTINGS.music?'On':'Off');
  set('b-ptp','Trackpad controls',TP.on?'On':'Off');set('b-pkg','Key guide',TP.guide?'On':'Off');set('b-preal','Realistic characters',RXR.on?'On':'Off');set('b-menu2','Quit to main menu','');
  $('b-ptp').hidden=$('b-pkg').hidden=IS_TOUCH;
- $('pause-keys').textContent=IS_TOUCH?'CAM changes the camera. MAP opens the island map.':TP.on?'Slide on the trackpad to move, lift your finger to stop · in a car or boat hold ↑ for gas · ← shoot · → get in or talk · ↑ jump · right ⌥ grenade · / swap guns · right ⇧ map. Pick an option with ↑ ↓ and choose it with Return.':'C changes the camera. M opens the island map. R puts you back on the road. N turns the music on or off. Pick an option with ↑ ↓ and choose it with Return.'}
+ $('pause-keys').textContent=IS_TOUCH?'CAM changes the camera. MAP opens the island map. In a car or boat, RADIO switches Rival Radio on or off and NEXT plays the next song.':TP.on?'Slide on the trackpad to move, lift your finger to stop · in a car or boat hold ↑ for gas · ← shoot · → get in or talk · ↑ jump · right ⌥ grenade · / swap guns · right ⇧ map · L Rival Radio, [ ] change the song. Pick an option with ↑ ↓ and choose it with Return.':'C changes the camera. M opens the island map. R puts you back on the road. N turns the music on or off. In a car or boat, L switches Rival Radio on or off and [ ] change the song. Pick an option with ↑ ↓ and choose it with Return.'}
 function pmOpen(){TP.pm=0;tpReset();$('bigmap').hidden=true;pmLabels();pmDraw()}
 function pmKey(e){const c=e.code,it=pmItems();if(!it.length)return;
  if(c==='ArrowDown'||c==='ArrowUp'){e.preventDefault();TP.pm=(TP.pm+(c==='ArrowDown'?1:it.length-1))%it.length;pmDraw();sfx('beep',.25)}
@@ -10945,7 +10961,129 @@ function musicStart(){const c=AU.ctx;if(!c||MUS.timer)return;MUS.bus=c.createGai
  const ws=c.createWaveShaper(),cur=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;cur[i]=Math.tanh(x*6)}ws.curve=cur;const gb=c.createGain();gb.gain.value=.5;const gl=c.createBiquadFilter();gl.type='lowpass';gl.frequency.value=3200;ws.connect(gl);gl.connect(gb);gb.connect(MUS.bus);MUS.gtr=ws;
  const cs=c.createBufferSource();cs.buffer=AU.noise;cs.loop=true;const cb=c.createBiquadFilter();cb.type='bandpass';cb.frequency.value=820;cb.Q.value=.6;const cg=c.createGain();cg.gain.value=0;cs.connect(cb);cb.connect(cg);cg.connect(lp);cs.start();MUS.crowd=cg;
  MUS.next=c.currentTime+.15;MUS.step=0;MUS.timer=setInterval(musicTick,40)}
-function toggleMusic(){SETTINGS.music=!SETTINGS.music;saveSettings();if(MUS.bus)MUS.bus.gain.setTargetAtTime(SETTINGS.music?.11:0,AU.ctx.currentTime,.1);if(MUS.songG)MUS.songG.gain.setTargetAtTime(SETTINGS.music?SONG_VOL:0,AU.ctx.currentTime,.1);const b=$('b-music');if(b)b.setAttribute('aria-pressed',SETTINGS.music);toast(SETTINGS.music?'Music on':'Music off')}
+function toggleMusic(){SETTINGS.music=!SETTINGS.music;saveSettings();musicLevels(.1);if(typeof RADIO!=='undefined')RADIO.sync();const b=$('b-music');if(b)b.setAttribute('aria-pressed',SETTINGS.music);toast(SETTINGS.music?'Music on':'Music off')}
+// the island music, the band and the party fade out while Rival Radio plays in your ride, and come back when it stops
+function musicLevels(tc){if(!AU.ctx)return;const on=SETTINGS.music&&!(typeof RADIO!=='undefined'&&RADIO.ducking()),t=AU.ctx.currentTime;if(MUS.bus)MUS.bus.gain.setTargetAtTime(on?.11:0,t,tc);if(MUS.songG)MUS.songG.gain.setTargetAtTime(on?SONG_VOL:0,t,tc)}
+/* ---------- Build 37: Rival Radio ---------- */
+/* The owner's own songs (made on his paid Suno plan), as on the Quest game's Rival Radio. It plays in anything you drive: the
+   jeep, any car you take and the boats (not the helicopter or the Moon Snail). One song at a time, streamed from
+   /radio/<file>.mp3 through a single <audio> element (unlocked on the first tap, so it works on iPhone); a file that isn't
+   there yet is skipped quietly. King Stuart opens the show the first time it comes on, a station break follows every song
+   that plays to its end, and every 4-6 breaks the Coatue Pirates or Chad and Brad hijack the station. Day songs sit out at
+   night and night songs by day; at sunset they all play. It's on the first time you get in and remembers on or off; getting
+   out pauses it and getting back in carries on from the same spot. While it plays the island music fades out; N (music off)
+   silences it too. Keys: L on/off, ] next, [ previous. Controller: left stick click on/off, d-pad left next. VR: left stick
+   click on/off, flick the right stick for next or previous. Touch: RADIO and NEXT buttons in a ride.
+   Miss Champagne's "Deal or Disaster" isn't on it: that one plays only inside The Box. */
+const RADIO=(function(){
+ const DIR='/radio/',VOL=.85;
+ // [file, name, 'day' | 'night' | ''] in the order they play
+ const SONGS=[['radio_12_rival_ride','Rival Ride','day'],['radio_13_out_past_the_lighthouse','Out Past the Lighthouse',''],
+  ['radio_20_tropical_horns','Tropical Horns','day'],['radio_23_ghost_ship_bad_boys_of_the_bay','Ghost Ship (Bad Boys of the Bay)',''],
+  ['radio_14_grey_lady_rolling','Grey Lady Rolling',''],['radio_1_year_round_heart','Year-Round Heart',''],
+  ['radio_8_surfside_daydream','Surfside Daydream','day'],['radio_19_party_at_the_cage','Party at the Cage','day'],
+  ['radio_24_two_minutes_in_the_box','Two Minutes in the Box',''],['radio_15_faraway_island_2099','Faraway Island 2099','day'],
+  ['radio_2_old_summer_child','Old Summer Child','day'],['radio_10_madaket_mornings','Madaket Mornings','day'],
+  ['radio_17_half_a_million','Half a Million','day'],['radio_25_rival_ride_beat','Rival Ride (Beat)','day'],
+  ['radio_16_fire_of_46','Fire of ’46','day'],['radio_22_ghost_ship_full_beat','Ghost Ship Loop (Full Beat)',''],
+  ['radio_3_on_the_floor','On the Floor','night'],['radio_11_brant_point_breeze','Brant Point Breeze','night'],
+  ['radio_5_everyone_wants_a_piece','Everyone Wants a Piece',''],['radio_18_night_drive_to_sankaty','Night Drive to Sankaty','night'],
+  ['radio_21_ghost_ship_loop','Ghost Ship Loop','night'],['radio_6_harpoon','Harpoon',''],
+  ['radio_9_sankaty_sunset','Sankaty Sunset','night'],['radio_7_wind_at_my_back','Wind at My Back','']];
+ // station breaks in turn: [file, when] (when: '' any time, 'notnight', 'night' = night only)
+ const BREAKS=[['radio_break_1_surf',''],['radio_ad_1_rooster_cage',''],['radio_break_7_morning_show','notnight'],
+  ['radio_break_6_host_show',''],['radio_break_3_harmony',''],['radio_break_8_traffic_weather',''],['radio_break_5_dj',''],
+  ['radio_ad_3_gunny',''],['radio_break_2_surf',''],['radio_break_9_history_minute',''],['radio_ad_5_rosies',''],
+  ['radio_break_11_station_id',''],['radio_ad_9_tess_whale_watch',''],['radio_break_4_harmony',''],['radio_ad_6_dees',''],
+  ['radio_break_10_after_dark','night'],['radio_ad_7_kingston','']];
+ const HIJACKS=['radio_hijack_1_coatue_pirate_radio','radio_hijack_4_chad_and_brad_take_over','radio_hijack_2_join_the_coatue_crew',
+  'radio_hijack_5_bro_tips_with_chad_and_brad','radio_hijack_3_pirate_traffic_and_weather'];
+ const OPENER='radio_break_5_dj',STATION_ID='radio_break_11_station_id';
+ const R={on:true,el:null,item:null,queue:[],song:-1,brk:0,hij:0,slots:0,hijAt:4+((Math.random()*3)|0),opened:false,missing:new Set(),
+  fails:0,ride:false,want:false,unlocked:false,blocked:false,played:false,duck:false,flickArmed:true,showT:null};
+ try{const v=localStorage.getItem('ack-radio');if(v!==null)R.on=v==='1'}catch(e){}
+ const save=()=>{try{localStorage.setItem('ack-radio',R.on?'1':'0')}catch(e){}};
+
+ // a short WAV made on the spot: silence (to unlock the player on iPhone) and a crackly burst of radio static
+ function wav(sec,fill){const rate=22050,n=Math.floor(rate*sec),b=new ArrayBuffer(44+n*2),d=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)d.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);
+  d.setUint32(24,rate,true);d.setUint32(28,rate*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)d.setInt16(44+i*2,Math.max(-1,Math.min(1,fill(i,n,rate)))*32767|0,true);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+ let SILENT=null,STATIC=null;
+ function staticFill(){let lp=0,crk=0,gate=1;return(i,n,rate)=>{const t=i/n,env=Math.min(1,t*12)*Math.min(1,(1-t)*8);
+  if(i%Math.floor(rate*.045)===0)gate=Math.random()<.22?.25:1;if(Math.random()<.0009)crk=1;crk*=.985;
+  const wn=Math.random()*2-1;lp+=(wn-lp)*.45;const hum=Math.sin(i/rate*TAU*(820+300*Math.sin(t*9)))*.12;
+  return(lp*.55*gate+(Math.random()*2-1)*crk*.8+hum)*env*.8}}
+
+ function el(){if(R.el)return R.el;const a=new Audio();a.preload='auto';a.volume=VOL;a.setAttribute('playsinline','');
+  a.addEventListener('ended',()=>{const it=R.item;if(!it||a.src!==it.url)return;if(it.kind==='unlock'){R.item=null;return}done(it,false)});
+  a.addEventListener('error',()=>{const it=R.item;if(!it||a.src!==it.url)return;if(it.kind==='unlock'){R.item=null;return}if(it.f)R.missing.add(it.f);R.fails++;
+   if(R.fails>80){R.item=null;R.queue=[];return}if(it.kind==='hijack')R.queue=[];done(it,true)});
+  a.addEventListener('playing',()=>{const it=R.item;if(!it||a.src!==it.url)return;R.fails=0;if(it.kind!=='unlock')R.played=true;
+   if(it.kind==='song'&&!it.told){it.told=true;show('Rival Radio: '+it.name,false)}
+   if(it.hijack&&!it.told){it.told=true;show('HIJACKED!',true)}});
+  R.el=a;return a}
+ const urlOf=f=>new URL(DIR+f+'.mp3',location.href).href;
+ function tod(){return SETTINGS.tod==='day'||SETTINGS.tod==='night'?SETTINGS.tod:'sunset'}
+ const songOk=i=>{const t=SONGS[i][2],d=tod();return!R.missing.has(SONGS[i][0])&&(!t||d==='sunset'||t===d)};
+ const breakOk=b=>{const d=tod();return!R.missing.has(b[0])&&(b[1]===''||(b[1]==='notnight'&&d!=='night')||(b[1]==='night'&&d==='night'))};
+
+ function play(it){const a=el();R.item=it;if(it.f&&R.missing.has(it.f)){done(it,true);return}
+  it.url=it.blob||urlOf(it.f);it.told=false;a.src=it.url;try{a.currentTime=0}catch(e){}if(R.want)go()}
+ function go(){const a=R.el;if(!a||!R.item)return;const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError')R.blocked=true})}
+ function done(it,skipped){if(it!==R.item)return;
+  if(R.queue.length){play(R.queue.shift());return}
+  if(it.kind==='song'&&!skipped){stationBreak();return}
+  nextSong(1)}
+ function nextSong(dir){R.queue=[];const n=SONGS.length;for(let k=1;k<=n;k++){const i=((R.song+dir*k)%n+n)%n;
+   if(songOk(i)){R.song=i;play({kind:'song',f:SONGS[i][0],name:SONGS[i][1],i});return}}
+  idle()}
+ function idle(){R.item=null;R.queue=[];if(R.el){R.el.pause();R.el.removeAttribute('src');try{R.el.load()}catch(e){}}}
+ function stationBreak(){R.slots++;
+  if(R.slots>=R.hijAt){R.slots=0;R.hijAt=4+((Math.random()*3)|0);const h=HIJACKS[R.hij++%HIJACKS.length];
+   if(!R.missing.has(h)){if(!STATIC)STATIC=wav(1.3,staticFill());
+    R.queue=[{kind:'hijack',f:h},{kind:'static',blob:STATIC},{kind:'id',f:STATION_ID}];play({kind:'static',blob:STATIC,hijack:true});return}}
+  for(let k=0;k<BREAKS.length;k++){const b=BREAKS[R.brk%BREAKS.length];R.brk++;if(breakOk(b)){play({kind:'break',f:b[0]});return}}
+  nextSong(1)}
+ function start(){if(R.item&&R.item.kind!=='unlock'){go();return}
+  if(!R.opened){R.opened=true;if(!R.missing.has(OPENER)){play({kind:'opener',f:OPENER});return}}
+  nextSong(1)}
+
+ const inRide=()=>MODE!=='menu'&&!!PCAR&&(PCAR.kind==='car'||PCAR.kind==='boat');
+ function sync(){const ride=inRide();R.ride=ride;
+  R.want=ride&&R.on&&!!SETTINGS.music&&!PAUSED&&!document.hidden;
+  if(R.want){if(!R.item||R.item.kind==='unlock')start();else if(R.el&&R.el.paused&&!R.blocked)go()}
+  else if(R.el&&!R.el.paused)R.el.pause();
+  const d=R.want&&R.played&&!!R.item&&R.item.kind!=='unlock';if(d!==R.duck){R.duck=d;if(typeof musicLevels==='function')musicLevels(d?.35:.8)}
+  const t=$('t-radio'),t2=$('t-rnext');if(t){t.hidden=!ride;t2.hidden=!(ride&&R.on);t.classList.toggle('on',R.on)}}
+ function show(text,red){const p=$('radio-now');if(p){p.textContent=text;p.classList.toggle('hj',!!red);p.classList.add('show');clearTimeout(R.showT);
+  R.showT=setTimeout(()=>p.classList.remove('show'),red?2600:3200)}if(VR.on)toast(text)}
+ function toggle(){R.on=!R.on;save();sync();toast(R.on?(SETTINGS.music?'Rival Radio on':'Rival Radio on · music is off (N)'):'Rival Radio off')}
+ function skip(dir){if(!inRide()||!R.on||!SETTINGS.music)return;
+  if(dir<0&&R.item&&R.item.kind!=='song'&&R.song>=0){R.queue=[];R.song=(R.song+1)%SONGS.length}   // in a break, [ plays the song that just ended
+  nextSong(dir);sync()}
+ // the first tap, click or key wakes the player (iPhone only lets a page play sound after the player starts from a tap)
+ function unlock(){const a=el();if(R.blocked){R.blocked=false;if(R.want)go();return}if(R.unlocked)return;R.unlocked=true;
+  if(!R.item){if(!SILENT)SILENT=wav(.12,()=>0);R.item={kind:'unlock',url:SILENT};a.src=SILENT;const p=a.play();
+   if(p&&p.then)p.then(()=>{if(R.item&&R.item.kind==='unlock'){a.pause();R.item=null}}).catch(()=>{R.unlocked=false;if(R.item&&R.item.kind==='unlock')R.item=null})}}
+ ['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
+ addEventListener('keydown',e=>{if(e.repeat||MODE==='menu'||(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)))return;
+  if(e.code==='KeyL')toggle();else if(e.code==='BracketRight')skip(1);else if(e.code==='BracketLeft')skip(-1)});
+ document.addEventListener('visibilitychange',sync);
+ const tb=$('t-radio'),tn=$('t-rnext');
+ if(tb)tb.addEventListener('pointerdown',e=>{e.preventDefault();toggle()});
+ if(tn)tn.addEventListener('pointerdown',e=>{e.preventDefault();skip(1)});
+ setInterval(sync,250);
+ return{sync,toggle,skip,inRide,ducking:()=>R.duck,
+  // controller: left stick click switches it on or off in a ride; d-pad left is next (not in VR)
+  pad(l3,dl){if(!inRide())return;if(l3)toggle();if(dl)skip(1)},
+  // VR: in a car or boat the right stick is free, so a flick right is next and a flick left the one before
+  flick(rx){if(Math.abs(rx)>.7&&R.flickArmed){R.flickArmed=false;skip(rx>0?1:-1)}else if(Math.abs(rx)<.3)R.flickArmed=true},
+  get state(){return{on:R.on,ride:R.ride,want:R.want,duck:R.duck,item:R.item&&{kind:R.item.kind,f:R.item.f||'',name:R.item.name||''},song:R.song,brk:R.brk,slots:R.slots,hijAt:R.hijAt,missing:[...R.missing],paused:R.el?R.el.paused:true,t:R.el?R.el.currentTime:0,bus:MUS.bus?+MUS.bus.gain.value.toFixed(3):null,pill:($('radio-now')||{}).textContent||''}},
+  _force(o){Object.assign(R,o)}}
+})();
+
 function musicTick(){const c=AU.ctx;if(!c||!SETTINGS.music)return;if(c.currentTime-MUS.next>.5){MUS.next=c.currentTime+.05}let guard=0;
  while(MUS.next<c.currentTime+.2&&guard++<32){if(MUS.step%16===0){const want=MUS.liveT>.5?1:MUS.partyT>.5?2:0;if(want!==MUS.live){if(MUS.live===1)songStop();MUS.live=want;MUS.step=0;if(want===1)MUS.t0=MUS.next;if(want===2)MUS.pt0=MUS.next}}
   if(MUS.live===2){partyStep(MUS.step,MUS.next);MUS.next+=60/PARTY_BPM/4}else if(MUS.live){if(MUS.song)songStep(MUS.next);else liveStep(MUS.step,MUS.next);MUS.next+=60/LIVE_BPM/4}else{playStep(MUS.step,MUS.next);MUS.next+=60/92/4*(MUS.step%2?.9:1.1)}MUS.step=(MUS.step+1)%64}}
@@ -11654,7 +11792,8 @@ function step(dt){pollPad();if(camInput){camInput=false;if(FOOT()&&PL)toggleView
   A[0]=ax(L,2);A[1]=ax(L,3);
   // right stick: on foot it turns you (snap by default); in a vehicle your head does the looking
   const rx=ax(R,2);if(foot){if(snap){if(Math.abs(rx)>.7&&st.snapArmed){st.snapArmed=false;look.dx+=Math.sign(rx)*(Math.PI/6)/(IS_TOUCH?.0035:.0024)}else if(Math.abs(rx)<.3)st.snapArmed=true}else A[2]=rx}
-  else if(PCAR&&(PCAR.kind==='heli'||PCAR.kind==='sub'))A[3]=ax(R,3);                 // helicopter: right stick up climbs, down lands
+  else if(PCAR&&(PCAR.kind==='heli'||PCAR.kind==='sub'))A[3]=ax(R,3);
+  else if(PCAR&&typeof RADIO!=='undefined')RADIO.flick(rx);   // car or boat: the right stick is free, so a flick changes the Rival Radio song                 // helicopter: right stick up climbs, down lands
   if(foot)set(7,tR>.2||tL>.2||p(R,1),Math.max(tR,tL,p(R,1)?1:0)); // on foot: either trigger (or right grip) shoots
   else{set(7,tR>.05,tR);set(6,tL>.05,tL);set(5,p(R,1))}       // vehicle: triggers gas / brake, right grip shoots
   set(4,p(L,1));set(0,bA);set(1,bB||(!foot&&bY));set(10,p(L,3));
@@ -11777,7 +11916,7 @@ function step(dt){pollPad();if(camInput){camInput=false;if(FOOT()&&PL)toggleView
  Object.assign(VR,{enter,leave,render,rig,cam,pad,mapOpen,get session(){return session},get supported(){return supported}});
 })();
 buildMenu();setupPreview();if(GFX.stepped)setTimeout(()=>toast('Graphics turned down to '+GFX.stepped[0].toUpperCase()+GFX.stepped.slice(1)+' after a crash'),1200);setRoute(SETTINGS.route in ROUTES?SETTINGS.route:'town');applyTOD(SETTINGS.tod);requestAnimationFrame(frame);
-window.__ack={step,startRace,startBattle,startCTF,startOpen,startHarbor,go,get OPEN(){return OPEN},get POL(){return POL},get PD(){return PD},get CASH(){return CASH},get OWNER(){return OWNER},enter:()=>{enterInput=true},setCam:i=>{CAM=i;camVis()},get PCAR(){return PCAR},get PL(){return PL},keys,TOUCH,look,render:()=>renderFrame(),setSel:i=>{SEL=i;setupPreview()},skipCountdown:()=>{countdown=.001},auto:v=>AUTO=v,get MODE(){return MODE},get raceT(){return raceT},get CARS(){return CARS},get FIGHTERS(){return FIGHTERS},get CTF(){return CTF},applyTOD,get NET(){return NET},setNade:()=>{nadeInput=true},
+window.__ack={step,startRace,startBattle,startCTF,startOpen,startHarbor,go,get OPEN(){return OPEN},get POL(){return POL},get PD(){return PD},get CASH(){return CASH},get OWNER(){return OWNER},enter:()=>{enterInput=true},setCam:i=>{CAM=i;camVis()},get PCAR(){return PCAR},get PL(){return PL},keys,TOUCH,look,render:()=>renderFrame(),setSel:i=>{SEL=i;setupPreview()},skipCountdown:()=>{countdown=.001},auto:v=>AUTO=v,get MODE(){return MODE},get raceT(){return raceT},get CARS(){return CARS},get FIGHTERS(){return FIGHTERS},get CTF(){return CTF},applyTOD,get radio(){return RADIO},get NET(){return NET},setNade:()=>{nadeInput=true},
  portrait:(k,w=1)=>{PAUSED=true;const P=PREVIEW,ch=P.chars;if(!ch.length)return;ch.forEach((q,i)=>{poseIdle(q,0,i);q.head.rotation.set(0,0,0)});const m=ch[w].g.position;const f=V3(-Math.sin(P.a),0,-Math.cos(P.a));if(k===0){camera.position.copy(m).addScaledVector(f,4.2).add(V3(0,1.1,0));camera.lookAt(m.x,m.y+.95,m.z)}else{camera.position.copy(m).addScaledVector(f,1.9).add(V3(0,1.62,0));camera.lookAt(m.x,m.y+1.58,m.z)}camera.fov=k?30:40;camera.updateProjectionMatrix();renderer.render(scene,camera)}};
 
 
